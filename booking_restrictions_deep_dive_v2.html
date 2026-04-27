@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Drives Jail Population, and What Shapes It | Chuckanut Health Foundation</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* ── Chuckanut Health Foundation BRAND COLORS ── */
+  --chf-teal:#6c8a8b;
+  --chf-teal-dk:#4a6364;
+  --chf-teal-lt:#d0dfe0;
+  --chf-olive:#96a821;
+  --chf-olive-dk:#758246;
+  --chf-amber:#d1963c;
+  --chf-near-black:#231f20;
+  --chf-dark-gray:#58585a;
+  --chf-mid-gray:#939598;
+  /* Brand color mappings for existing variables */
+  --forest:#4a6364;
+  --moss:#758246;
+  --sage:#96a821;
+  --fern:#d0dfe0;
+  --mist:#e8f0e8;
+  --amber:#d1963c;
+  --amber-lt:#f0c878;
+  --copper:#8a5a10;
+  --navy:#231f20;
+  --slate:#58585a;
+  --sky:#6c8a8b;
+  --ink:#0f0e0c;--paper:#f7f4ee;--cream:#ece7d8;--rule:rgba(15,14,12,.1);
+  --forest:#1c3825;--moss:#2e5c3f;--sage:#5c8a6a;--fern:#9dbdaa;--mist:#d4e4da;
+  --amber:#c27d1a;--amber-lt:#e8b86d;--copper:#9a4f1e;
+  --rose:#8b2a2a;--sky:#1f5878;--slate:#3a4a5c;--navy:#162535;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito Sans',Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;}
+.masthead{background:var(--chf-teal-dk);border-bottom:3px solid var(--amber);position:sticky;top:0;z-index:100;}
+.mi{max-width:1360px;margin:0 auto;padding:14px 36px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.bm{width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:900;}
+.bn{font-family:'Playfair Display',serif;font-size:.9rem;color:#fff;}
+.bs{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--fern);}
+.back{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fern);text-decoration:none;padding:5px 12px;border:1px solid rgba(156,189,170,.3);border-radius:2px;}
+.back:hover{color:#fff;}
+.hero{background:linear-gradient(155deg,#080f0a 0%,var(--forest) 45%,#1a2a35 100%);padding:52px 36px 42px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent 99px,rgba(255,255,255,.02) 99px,rgba(255,255,255,.02) 100px);}
+.hi{max-width:1360px;margin:0 auto;position:relative;}
+.eye{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.eye::before{content:'';display:inline-block;width:20px;height:1px;background:var(--amber);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.1;color:#fff;font-weight:900;max-width:820px;margin-bottom:14px;}
+.hero h1 em{color:var(--amber-lt);font-style:italic;}
+.hero-deck{color:var(--mist);font-size:.97rem;font-weight:300;max-width:700px;line-height:1.78;margin-bottom:26px;}
+.hero-sts{display:flex;gap:0;flex-wrap:wrap;max-width:860px;border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden;}
+.hs{flex:1;min-width:120px;padding:13px 16px;border-right:1px solid rgba(255,255,255,.08);}
+.hs:last-child{border-right:none;}
+.hn{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;line-height:1;color:var(--amber);}
+.hl{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fern);margin-top:3px;}
+.wrap{max-width:1360px;margin:0 auto;padding:0 36px 60px;}
+.sh{display:flex;align-items:center;gap:14px;padding:28px 0 18px;border-bottom:2px solid var(--rule);margin-bottom:22px;}
+.stag{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;padding:4px 11px;border-radius:2px;}
+.stag-g{background:rgba(46,92,63,.08);color:var(--moss);border:1px solid rgba(46,92,63,.2);}
+.stag-b{background:rgba(31,88,120,.08);color:var(--sky);border:1px solid rgba(31,88,120,.2);}
+.stag-a{background:rgba(194,125,26,.1);color:var(--copper);border:1px solid rgba(194,125,26,.2);}
+.stag-s{background:rgba(58,74,92,.07);color:var(--slate);border:1px solid rgba(58,74,92,.2);}
+.stag-n{background:rgba(22,37,53,.1);color:var(--navy);border:1px solid rgba(22,37,53,.25);}
+.st{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;}
+.rt{background:var(--cream);border-left:4px solid var(--amber);padding:14px 18px;margin-bottom:20px;border-radius:0 4px 4px 0;font-size:.87rem;color:var(--slate);line-height:1.7;}
+.rt strong{color:var(--forest);}
+.rt-label{font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:5px;}
+.rt.green{border-left-color:var(--moss);}.rt.green .rt-label{color:var(--moss);}
+.rt.blue{border-left-color:var(--sky);}.rt.blue .rt-label{color:var(--sky);}
+.rt.navy{border-left-color:var(--navy);background:#f0f4f8;}.rt.navy .rt-label{color:var(--navy);}
+
+.applause{background:linear-gradient(135deg,var(--navy),#1f3a52);border-radius:6px;padding:24px 28px;margin-bottom:24px;color:#fff;border-left:5px solid var(--amber);}
+.ap-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:8px;}
+.ap-title{font-family:'Playfair Display',serif;font-size:1.25rem;color:#fff;margin-bottom:10px;line-height:1.3;}
+.ap-body{font-size:.87rem;color:#b8cedd;line-height:1.75;}
+.ap-body strong{color:#fff;}
+
+.lead-box{background:linear-gradient(135deg,#0d2218,var(--moss));border-radius:6px;padding:24px 28px;margin-bottom:24px;color:#fff;}
+.lb-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:8px;}
+.lb-title{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--amber-lt);margin-bottom:10px;line-height:1.3;}
+.lb-body{font-size:.87rem;color:var(--mist);line-height:1.75;}
+.lb-body strong{color:#fff;}
+.lb-steps{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;}
+.lb-step{background:rgba(255,255,255,.08);border-radius:4px;padding:11px 13px;}
+.lb-num{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--amber);line-height:1;}
+.lb-desc{font-size:.75rem;color:var(--fern);margin-top:3px;line-height:1.5;}
+
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:11px;margin-bottom:20px;}
+.sc{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:14px 16px;box-shadow:0 1px 5px rgba(0,0,0,.04);position:relative;overflow:hidden;}
+.sc::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;}
+.sc.g::before{background:var(--moss);}.sc.r::before{background:var(--rose);}
+.sc.a::before{background:var(--amber);}.sc.s::before{background:var(--slate);}
+.sc.b::before{background:var(--sky);}.sc.n::before{background:var(--navy);}
+.scl{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.09em;text-transform:uppercase;color:var(--slate);margin-bottom:6px;}
+.scv{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:900;line-height:1;color:var(--forest);}
+.scv.warn{color:var(--copper);}.scv.ok{color:var(--moss);}.scv.note{color:var(--sky);}
+.scs{font-size:.77rem;color:var(--slate);margin-top:3px;line-height:1.45;}
+.tag{display:inline-block;margin-top:5px;padding:2px 7px;border-radius:2px;font-family:'DM Mono',monospace;font-size:.6rem;}
+.tg{background:rgba(46,92,63,.08);color:var(--moss);}
+.ta{background:rgba(194,125,26,.1);color:var(--copper);}
+.tn{background:rgba(58,74,92,.07);color:var(--slate);}
+.tb{background:rgba(31,88,120,.08);color:var(--sky);}
+
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+@media(max-width:860px){.cg{grid-template-columns:1fr;}}
+.cc{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:18px 20px;box-shadow:0 1px 5px rgba(0,0,0,.04);}
+.cct{font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.13em;text-transform:uppercase;color:var(--amber);margin-bottom:2px;}
+.cctt{font-family:'Playfair Display',serif;font-size:1rem;color:var(--forest);margin-bottom:2px;}
+.ccs{font-size:.75rem;color:var(--slate);margin-bottom:12px;}
+.cw{position:relative;}.h250{height:250px;}.h300{height:300px;}
+.src{font-size:.63rem;color:#bbb;margin-top:7px;font-style:italic;}
+
+.equation{background:var(--cream);border:1px solid var(--rule);border-radius:6px;padding:24px 28px;margin-bottom:22px;text-align:center;}
+.eq-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--slate);margin-bottom:16px;font-style:italic;}
+.eq-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;}
+.eq-box{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:14px 20px;text-align:center;min-width:155px;}
+.eq-n{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--forest);line-height:1;}
+.eq-l{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin-top:3px;}
+.eq-driver{font-size:.73rem;color:var(--amber);margin-top:6px;font-style:italic;line-height:1.4;}
+.eq-op{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--amber);}
+.eq-result{background:var(--forest);color:#fff;border-radius:5px;padding:14px 20px;min-width:155px;}
+.eq-result .eq-n{color:var(--amber);}
+.eq-result .eq-l{color:var(--fern);}
+.eq-note{font-size:.78rem;color:var(--slate);margin-top:14px;line-height:1.65;max-width:760px;margin-left:auto;margin-right:auto;}
+
+.driver-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
+@media(max-width:760px){.driver-grid{grid-template-columns:1fr;}}
+.dg-card{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:16px 18px;box-shadow:0 1px 5px rgba(0,0,0,.04);}
+.dg-icon{font-size:1.2rem;margin-bottom:6px;}
+.dg-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--forest);margin-bottom:5px;}
+.dg-body{font-size:.8rem;color:var(--slate);line-height:1.65;}
+.dg-body strong{color:var(--forest);}
+.dg-tag{display:inline-block;margin-top:8px;padding:2px 9px;border-radius:2px;font-family:'DM Mono',monospace;font-size:.6rem;}
+.dg-tag.invest{background:rgba(31,88,120,.08);color:var(--sky);}
+.dg-tag.reform{background:rgba(46,92,63,.08);color:var(--moss);}
+
+.return-vis{background:var(--cream);border-radius:6px;padding:20px 24px;margin-bottom:20px;}
+.rv-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--forest);margin-bottom:4px;}
+.rv-sub{font-size:.78rem;color:var(--slate);margin-bottom:16px;}
+.rv-row{display:flex;align-items:center;gap:12px;margin-bottom:9px;}
+.rv-label{font-family:'DM Mono',monospace;font-size:.63rem;color:var(--slate);width:170px;flex-shrink:0;text-align:right;}
+.rv-wrap{flex:1;background:rgba(15,14,12,.07);border-radius:3px;height:22px;}
+.rv-bar{height:100%;border-radius:3px;display:flex;align-items:center;padding:0 8px;font-family:'DM Mono',monospace;font-size:.64rem;color:#fff;white-space:nowrap;}
+.rv-note{font-size:.73rem;color:var(--slate);margin-top:10px;line-height:1.6;font-style:italic;}
+
+.levels{width:100%;border-collapse:collapse;margin-bottom:20px;font-size:.82rem;}
+.levels thead tr{background:var(--forest);color:#fff;}
+.levels th{padding:9px 13px;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;text-align:left;}
+.levels th:first-child{border-radius:5px 0 0 0;}.levels th:last-child{border-radius:0 5px 0 0;}
+.levels td{padding:9px 13px;border-bottom:1px solid var(--rule);vertical-align:top;}
+.levels tr:last-child td{border-bottom:none;}
+.levels tr:hover td{background:var(--cream);}
+.lvl-g{background:#e8f5e9;color:#1b5e20;font-weight:700;padding:3px 8px;border-radius:3px;font-family:'DM Mono',monospace;font-size:.7rem;}
+.lvl-y{background:#fff9c4;color:#827717;font-weight:700;padding:3px 8px;border-radius:3px;font-family:'DM Mono',monospace;font-size:.7rem;}
+.lvl-r{background:#ffebee;color:#b71c1c;font-weight:700;padding:3px 8px;border-radius:3px;font-family:'DM Mono',monospace;font-size:.7rem;}
+.allowed{color:var(--moss);font-size:.8rem;}
+.restricted{color:var(--sky);font-size:.8rem;}
+
+/* ── KEY TAKEAWAYS ── */
+.key-takeaways {
+  background: #fff;
+  border: 2px solid var(--chf-teal, #6c8a8b);
+  border-radius: 6px;
+  margin: 20px auto 0;
+  max-width: 1360px;
+  overflow: hidden;
+}
+.kt-header {
+  background: var(--chf-teal-dk, #4a6364);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+.kt-label {
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--chf-amber-lt, #f0c878);
+  flex-shrink: 0;
+}
+.kt-title {
+  font-size: .95rem;
+  font-weight: 700;
+  color: #fff;
+  flex: 1;
+}
+.kt-toggle {
+  font-size: .7rem;
+  color: rgba(255,255,255,.7);
+  flex-shrink: 0;
+  font-family: monospace;
+}
+.kt-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0;
+  border-top: 1px solid rgba(0,0,0,.06);
+}
+.kt-point {
+  display: flex;
+  gap: 14px;
+  padding: 16px 20px;
+  border-right: 1px solid rgba(0,0,0,.06);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  align-items: flex-start;
+}
+.kt-point:last-child { border-right: none; }
+.kt-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--chf-teal, #6c8a8b);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.kt-heading {
+  font-size: .87rem;
+  font-weight: 700;
+  color: var(--chf-near-black, #231f20);
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+.kt-body {
+  font-size: .8rem;
+  color: var(--chf-dark-gray, #58585a);
+  line-height: 1.65;
+}
+.kt-footer {
+  padding: 10px 20px;
+  font-size: .72rem;
+  color: #999;
+  border-top: 1px solid rgba(0,0,0,.06);
+  font-style: italic;
+}
+
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mi">
+    <a class="brand" href="index.html">
+      <div class="bm" style="display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:24px;height:20px;"><path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/><line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/><path d="M5 26.5 Q10 25 16 26.5 Q22 28 28 26.5" stroke="white" stroke-width=".8" fill="none" opacity=".35"/></svg></div>
+      <div><div class="bn">Chuckanut Health Foundation</div><div class="bs">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back" href="index.html">← All Dashboards</a>
+  </div>
+</header>
+
+<!-- ══ KEY TAKEAWAYS ══ -->
+<div class="key-takeaways" id="key-takeaways">
+  <div class="kt-header" onclick="document.getElementById('kt-content').style.display=document.getElementById('kt-content').style.display==='none'?'block':'none';this.querySelector('.kt-toggle').textContent=document.getElementById('kt-content').style.display==='none'?'▼ Show':'▲ Hide'">
+    <div class="kt-label">📋 Start Here</div>
+    <div class="kt-title">What this analysis covers, and what the data shows</div>
+    <div class="kt-toggle">▲ Hide</div>
+  </div>
+  <div id="kt-content">
+    <div class="kt-points">
+      <div class="kt-point">
+        <div class="kt-num">1</div>
+        <div class="kt-text">
+          <div class="kt-heading">This dashboard examines the two variables that determine jail average daily population: booking rate and average length of stay.</div>
+          <div class="kt-body">Both booking rate and ALOS are affected by multiple factors, arrest practices, court processing speed, behavioral health capacity, diversion programs, and more. This dashboard presents the 2025 Whatcom County Sheriff&#39;s Office (WCSO) data and published corrections planning research on each variable.</div>
+        </div>
+      </div>
+      <div class="kt-point">
+        <div class="kt-num">2</div>
+        <div class="kt-text">
+          <div class="kt-heading">Two empirical questions about "book-and-release" individuals: at what rate do they return, and what is the current crime trend?</div>
+          <div class="kt-body">The 2025 data shows approximately 80% of individuals whose bookings involve only charges associated with quick release did not return for any booking that year. The same-day return rate is about 0.1%. Washington National Incident-Based Reporting System (NIBRS) data shows reported crime offenses fell in major Whatcom County jurisdictions in 2024.</div>
+        </div>
+      </div>
+      <div class="kt-point">
+        <div class="kt-num">3</div>
+        <div class="kt-text">
+          <div class="kt-heading">The dashboard also examines the current booking restriction system and what the Vera Institute's 2017 analysis of Whatcom County concluded.</div>
+          <div class="kt-body">The booking restriction policy in effect since February 2025 is population-triggered. The 2017 Vera Institute report examined Whatcom County's jail use patterns and made recommendations about diversion and system investment. Both are presented here so readers can examine the data in context of those frameworks.</div>
+        </div>
+      </div>
+    </div>
+    <div class="kt-footer">This dashboard presents data from primary sources. Percentages and counts use deduplicated booking records from the WCSO public data file. Specific methodology notes appear at the bottom of each section.</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hi">
+    <div class="eye">Corrections Planning · Jail Population Drivers · Whatcom County 2025</div>
+    <h1>What drives jail size -<br>and <em>what shapes it.</em></h1>
+    <p class="hero-deck">Corrections planning is built around two variables: how many people enter the facility per day (booking rate) and how long each person stays (average length of stay). Both variables are influenced by a range of factors including arrest practices, court processing capacity, behavioral health services, and diversion programs. This dashboard examines those variables in Whatcom County's 2025 booking data and the published research on what affects each.</p>
+    <div class="hero-sts">
+      <div class="hs"><div class="hn">ADP × ALOS</div><div class="hl">the two variables that determine jail size</div></div>
+      <div class="hs"><div class="hn">~81%</div><div class="hl">of 2025 bookings were pretrial</div></div>
+      <div class="hs"><div class="hn">80%</div><div class="hl">of quick-release individuals did not return</div></div>
+      <div class="hs"><div class="hn">Courts</div><div class="hl">case processing time directly drives ADP</div></div>
+      <div class="hs"><div class="hn">74%</div><div class="hl">of booking surge driven by warrants, Department of Corrections (DOC) detainers, drug charges</div></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<div class="sh" style="margin-top:8px;"><span class="stag stag-n">Operational Context</span><div class="st">The Operational Context, What Law Enforcement Is Managing</div></div>
+
+<div class="applause">
+  <div class="ap-label">Acknowledgment</div>
+  <div class="ap-title">Whatcom County's law enforcement and corrections staff have been managing a documented capacity problem under constrained resources.</div>
+  <div class="ap-body">The booking restriction system isn't something anyone wanted. It represents Sheriff Tanksley, Chief Corrections Deputy Erickson, and line officers across every Interlocal Agreement (ILA) city department having to make difficult decisions daily, which calls get a full booking, which get a referral, how to manage a facility operating near its threshold while still protecting public safety. <strong>That is skilled, professional management under difficult constraints, not a failure.</strong> The question this dashboard asks is: what measurably reduces the underlying mismatch, so they don't have to manage the impossible indefinitely? The answer involves the full justice system, not just the jail.</div>
+</div>
+
+<div class="sh"><span class="stag stag-a">The Fundamentals</span><div class="st">Two Variables Determine How Large a Jail Needs to Be</div></div>
+
+<div class="rt">
+  <span class="rt-label">The Equation Every Corrections Planner Uses</span>
+  Jail size is not determined by booking volume alone. <strong>It is determined by Average Daily Population (ADP), how many people are in the facility on any given day.</strong> ADP is the product of two variables: how many people arrive (booking rate) and how long each person stays (Average Length of Stay, or ALOS). A high booking rate with fast throughput produces a smaller average population. A moderate booking rate with slow case processing produces an overflowing one. Both variables are shaped by policy, system resources, and community conditions.
+</div>
+
+<div class="equation">
+  <div class="eq-title">The fundamental equation of jail planning, used by corrections planners nationwide</div>
+  <div class="eq-row">
+    <div class="eq-result">
+      <div class="eq-n">ADP</div>
+      <div class="eq-l">Avg Daily Population</div>
+      <div class="eq-driver" style="color:var(--fern);">This is what determines jail size</div>
+    </div>
+    <div class="eq-op">=</div>
+    <div class="eq-box">
+      <div class="eq-n">Booking Rate</div>
+      <div class="eq-l">arrivals per day</div>
+      <div class="eq-driver">Shaped by: crime rate, diversion programs, policy-driven charges (SB 5536, DOC detainers), warrant accumulation</div>
+    </div>
+    <div class="eq-op">×</div>
+    <div class="eq-box">
+      <div class="eq-n">ALOS</div>
+      <div class="eq-l">Avg Length of Stay</div>
+      <div class="eq-driver">Shaped by: case complexity, court capacity, public defender workload, prosecutor resources, behavioral health needs</div>
+    </div>
+  </div>
+  <div class="eq-note">Prosecutors are right that serious cases drive long holds, those cases have high ALOS and legitimately inflate ADP. They are also right that these cases require appropriate pretrial detention. The path to reducing ADP without releasing dangerous people is to move the entire pretrial population faster, which requires investing in courts, defenders, and prosecutors alongside the facility.</div>
+</div>
+
+<div class="cg">
+  <div class="cc">
+    <div class="cct">2025 Data · Chuckanut Health Foundation analysis</div>
+    <div class="cctt">What's Driving Booking Volume, 2025</div>
+    <div class="ccs">Top arrest types · 2025 booking composition by category</div>
+    <div class="cw h300"><canvas id="ch-drivers"></canvas></div>
+    <p class="src">Source: WCSO Booking Data 2025. Analysis: Chuckanut Health Foundation. Deduplicated on BookingNumber.</p>
+  </div>
+  <div class="cc">
+    <div class="cct">2025 Data · Chuckanut Health Foundation analysis</div>
+    <div class="cctt">How 2025 Bookings Resolved, Disposition</div>
+    <div class="ccs">~81% pretrial · 19.4% sentenced · 2.4% actual book-and-release notation</div>
+    <div class="cw h300"><canvas id="ch-dispo"></canvas></div>
+    <p class="src">Source: WCSO Booking Data 2025. Pretrial includes bail bond and personal recognizance dispositions.</p>
+  </div>
+</div>
+
+<!-- ══ DETERRENCE REFRAME ══ -->
+<div class="sh"><span class="stag stag-s">A Common Question</span><div class="st">Incarceration Length, Deterrence, and the Evidence on What Changes Behavior</div></div>
+
+<div class="rt navy">
+  <span class="rt-label">What the Research Shows, Deterrence, Sentence Length, and Collateral Consequences</span>
+  The deterrence literature is relevant to corrections planning. The National Academy of Sciences' 2014 review of the U.S. incarceration system concluded that sentence length has little to no deterrent effect on future offending, and that what modest deterrent effect exists is associated with the certainty of being caught rather than the duration of punishment. The review also documented collateral consequences of even short incarceration, including housing loss, employment loss, and disruption of treatment, that can affect future outcomes independently of the sentence itself.
+
+  <br><br>These findings are relevant to the pretrial population specifically. People held pretrial have not been convicted; the length of their pretrial stay is driven by case processing factors rather than the gravity of their eventual sentence. The documented NAS finding that longer stays do not produce deterrence gains is, in that context, a planning consideration: extending pretrial stays without a corresponding reduction in future contact does not serve the population management goal.
+
+  <br><br>Separately, booking restrictions and the booking restriction debate involve the specific subset of misdemeanor warrant and administrative hold cases, not the serious violent felony population, which remains bookable at all restriction levels. The "No Bail Allowed" population (18.4% of 2025 bookings) covers DOC detainers, serious assault cases, and similar holds; that population is not affected by the current restriction thresholds.
+</div>
+
+<div class="sh"><span class="stag stag-b">Pretrial Population</span><div class="st">~81% of Bookings Are Pretrial, Case Processing Time Is a Jail Management Tool</div></div>
+
+<div class="rt blue">
+  <span class="rt-label">The Case Processing Argument, Courts, Defense, and Prosecution Capacity</span>
+  The jail appropriately detains individuals on serious charges who present genuine pretrial risk. The analysis identifies a separate and distinct driver of ADP: 18.4% of 2025 bookings were held with no bail allowed, dominated by DOC detainers, assault Domestic Violence (DV), and serious warrant holds. Case processing speed directly affects the length of pretrial stays for the remaining population. When cases take longer, people stay in jail longer, ALOS rises, and ADP rises accordingly. Every improvement in case processing speed is a factor in jail population management, alongside facility capacity and diversion programs.
+</div>
+
+<div class="sg">
+  <div class="sc n">
+    <div class="scl">Estimated Pretrial 2025</div>
+    <div class="scv note">~81%</div>
+    <div class="scs">3,860 of 4,745 bookings, bail bond set or personal recognizance, awaiting case resolution</div>
+    <div class="tag tb">Pretrial, not sentenced</div>
+  </div>
+  <div class="sc a">
+    <div class="scl">No Bail, Serious Holds</div>
+    <div class="scv warn">18.4%</div>
+    <div class="scs">873 bookings · DOC detainers, DV assault, serious warrants · appropriate detention, longest stays</div>
+    <div class="tag ta">Appropriate pretrial hold</div>
+  </div>
+  <div class="sc s">
+    <div class="scl">Sentenced</div>
+    <div class="scv">19.4%</div>
+    <div class="scs">919 bookings · serving a sentence or DOC transport</div>
+  </div>
+  <div class="sc g">
+    <div class="scl">Released to Treatment</div>
+    <div class="scv ok">34</div>
+    <div class="scs">Direct connection to treatment program · 2025 · this pathway should be dramatically expanded</div>
+    <div class="tag tg">Expand this pathway</div>
+  </div>
+  <div class="sc s">
+    <div class="scl">Dismissed or Charge Not Filed</div>
+    <div class="scv">375</div>
+    <div class="scs">Jail capacity consumed while the system determined no charge would proceed, case processing investment addresses this</div>
+  </div>
+  <div class="sc b">
+    <div class="scl">BH Population ALOS</div>
+    <div class="scv">Highest</div>
+    <div class="scs">Behavioral health population has the longest stays and highest daily cost, primary driver of ADP at any booking level</div>
+    <div class="tag tb">Primary ADP driver</div>
+  </div>
+</div>
+
+<div class="sh"><span class="stag stag-a">System Investment</span><div class="st">Average Length of Stay, The Drivers and What Reduces It</div></div>
+
+<div class="rt">
+  <span class="rt-label">The Whole System Shapes ADP</span>
+  Average length of stay is determined by decisions made throughout the justice process, from arraignment timing and pretrial release conditions to case processing speed, plea availability, and behavioral health treatment access. Each of these is influenced by resourcing decisions outside the corrections department. <strong>Underresourced courts, public defenders, and prosecutors extend time-to-disposition, which directly increases ALOS and therefore ADP.</strong> Adequate behavioral health treatment capacity at the point of reentry reduces the rate of return bookings, which reduces the share of ADP attributable to repeat contacts.
+</div>
+
+<div class="driver-grid">
+  <div class="dg-card">
+    <div class="dg-icon">⚖️</div>
+    <div class="dg-title">Court Capacity &amp; Case Processing Time</div>
+    <div class="dg-body">Delayed arraignments, crowded dockets, and insufficient hearing availability extend time between booking and disposition. Every additional day of pretrial detention multiplies across the pretrial population to raise ADP. Court capacity investment directly affects time-to-disposition.</div>
+    <span class="dg-tag invest">System factor: case processing</span>
+  </div>
+  <div class="dg-card">
+    <div class="dg-icon">🛡️</div>
+    <div class="dg-title">Public Defender Resources</div>
+    <div class="dg-body">Overburdened public defenders cannot process cases quickly. Excessive caseloads mean cases take longer, people stay in jail longer, and ADP rises. Washington State has documented significant public defender shortfalls. Defender capacity affects time-to-disposition across the pretrial population.</div>
+    <span class="dg-tag invest">System factor: case processing</span>
+  </div>
+  <div class="dg-card">
+    <div class="dg-icon">📋</div>
+    <div class="dg-title">Prosecutor Workload &amp; Case Complexity</div>
+    <div class="dg-body">Complex cases require time, and that time is served in the jail. Prosecutors managing high caseloads without sufficient support staff cannot move cases as efficiently as they need to. Prosecutor resource levels affect case processing speed.</div>
+    <span class="dg-tag invest">System factor: case processing</span>
+  </div>
+  <div class="dg-card">
+    <div class="dg-icon">🏥</div>
+    <div class="dg-title">Behavioral Health Treatment Capacity</div>
+    <div class="dg-body">People with serious mental illness and co-occurring disorders have the longest average stays in the jail. They often cannot participate effectively in their own defense, require competency evaluation, and cycle back. People with serious mental illness and co-occurring disorders have among the longest average stays in the jail.</div>
+    <span class="dg-tag reform">System factor: behavioral health</span>
+  </div>
+  <div class="dg-card">
+    <div class="dg-icon">🏠</div>
+    <div class="dg-title">Housing Stability</div>
+    <div class="dg-body">People without stable housing are less able to post bail, less able to maintain contact with counsel, more likely to miss court and accumulate warrant holds. Housing stability is associated in the research literature with both lower rebooking rates and improved court appearance rates.</div>
+    <span class="dg-tag reform">System factor: housing stability</span>
+  </div>
+  <div class="dg-card">
+    <div class="dg-icon">🔄</div>
+    <div class="dg-title">Pretrial Services &amp; Supervision</div>
+    <div class="dg-body">A robust pretrial services program, risk assessment, court date reminders, supervision, allows judges to release people they would otherwise hold, reducing ADP without increasing risk. The research literature documents measurable effects of pretrial services programs on court appearance rates and pretrial detention volumes.</div>
+    <span class="dg-tag reform">System factor: pretrial services</span>
+  </div>
+</div>
+
+<div class="sh"><span class="stag stag-b">2025 Data</span><div class="st">What the Return Data Shows About Quick-Release Individuals</div></div>
+
+<div class="rt blue">
+  <span class="rt-label">How to Read This</span>
+  When an individual is released on a misdemeanor, warrant, or administrative hold, the categories that constitute the majority of quick releases, the operationally relevant question for corrections planning is: at what rate and under what circumstances do they return? The 2025 data allows us to track that. Of 1,716 individuals whose bookings involved only charges typically associated with quick release, 80% did not return for any booking during the rest of 2025. Among those who did return, the median time was approximately 80 days.
+</div>
+
+<div class="return-vis">
+  <div class="rv-title">Return Pattern, Quick-Release Individuals, 2025</div>
+  <div class="rv-sub">1,716 individuals tracked through December 31, 2025 · percentage returning for any subsequent booking</div>
+  <div class="rv-row"><div class="rv-label">Did not return</div><div class="rv-wrap"><div class="rv-bar" style="width:80%;background:#2e5c3f;">80.0%, 1,373 individuals</div></div></div>
+  <div class="rv-row"><div class="rv-label">Returned (any time)</div><div class="rv-wrap"><div class="rv-bar" style="width:20%;background:#5c8a6a;">20.0%, 343 individuals</div></div></div>
+  <div class="rv-row"><div class="rv-label">→ Within 6 months</div><div class="rv-wrap"><div class="rv-bar" style="width:16.1%;background:#9dbdaa;">16.1%</div></div></div>
+  <div class="rv-row"><div class="rv-label">→ Within 3 months</div><div class="rv-wrap"><div class="rv-bar" style="width:10.6%;background:#c27d1a;">10.6%</div></div></div>
+  <div class="rv-row"><div class="rv-label">→ Within 1 month</div><div class="rv-wrap"><div class="rv-bar" style="width:4.3%;background:#9a4f1e;">4.3%</div></div></div>
+  <div class="rv-row"><div class="rv-label">→ Within 1 week</div><div class="rv-wrap"><div class="rv-bar" style="width:1.1%;background:#8b2a2a;">1.1%</div></div></div>
+  <div class="rv-row"><div class="rv-label">→ Same day</div><div class="rv-wrap"><div class="rv-bar" style="width:0.2%;background:#6a0000;min-width:30px;">0.1%</div></div></div>
+  <div class="rv-note">Median return time among those who came back: approximately 80 days. Mean: 101 days. Among returning individuals, the charge profile skews toward warrant and misdemeanor categories. Source: WCSO Booking Data 2025. Analysis: Chuckanut Health Foundation.</div>
+</div>
+
+<div class="sh"><span class="stag stag-g">Diversion Programs</span><div class="st">Law Enforcement Assisted Diversion (LEAD), Law Enforcement Assisted Diversion</div></div>
+
+<div class="lead-box">
+  <div class="lb-label">Operational Model, How LEAD Works</div>
+  <div class="lb-title">LEAD redirects individuals from jail booking to structured case management, with law enforcement retaining referral authority.</div>
+  <div class="lb-body">LEAD is a law enforcement-led diversion model in which officers refer individuals, at the point of contact, using professional discretion, to a case manager who coordinates access to behavioral health treatment, housing stability services, and court compliance support. The officer retains authority over the referral decision. LEAD operates in Whatcom County and has been active since before the Justice Project. The Washington State University (WSU) 2023 Progress Report found that as diversion programs in Whatcom County expanded from 2015–2019, one-year recidivism fell from 35% to 18%, though that change reflects multiple programs and system factors, not LEAD alone. The research literature on LEAD nationally documents reduced bookings and improved outcomes in multiple jurisdictions; results vary by implementation.
+  </div>
+  <div class="lb-steps">
+    <div class="lb-step"><div class="lb-num">1</div><div class="lb-desc">Officer makes contact, charge is eligible for diversion under LEAD criteria (officer retains discretion)</div></div>
+    <div class="lb-step"><div class="lb-num">2</div><div class="lb-desc">Officer refers individual to LEAD case manager, structured handoff, not release without consequence</div></div>
+    <div class="lb-step"><div class="lb-num">3</div><div class="lb-desc">Case manager coordinates behavioral health assessment, treatment access, housing navigation, and court compliance support</div></div>
+    <div class="lb-step"><div class="lb-num">4</div><div class="lb-desc">Outcomes tracked, recidivism, treatment engagement, court appearance rates, with accountability for program performance</div></div>
+  </div></div>
+
+<div class="cg">
+  <div class="cc">
+    <div class="cct">Pasquo 2026 · DLZ · Chuckanut Health Foundation analysis</div>
+    <div class="cctt">Forecast vs. Planning Scenario, The 58-Bed Gap</div>
+    <div class="ccs">Pasquo primary 2030 bed forecast: 422 · County planning scenario: 480</div>
+    <div class="cw h250"><canvas id="ch-beds"></canvas></div>
+    <p class="src">Source: Pasquo Planners Jail Population Forecast, March 2026; DLZ Needs Assessment 2024. Note: Pasquo not yet publicly released pending county distribution.</p>
+  </div>
+  <div class="cc">
+    <div class="cct">WASPC NIBRS 2024 · WCSO 2025</div>
+    <div class="cctt">Crime Offenses vs. Bookings, The Divergence</div>
+    <div class="ccs">NIBRS reported offenses vs. deduplicated bookings, indexed to 2019 baseline</div>
+    <div class="cw h250"><canvas id="ch-diverge"></canvas></div>
+    <p class="src">Source: WASPC Crime in Washington 2024; WCSO Booking Data 2023–2025. Indexed to 2019 baseline.</p>
+  </div>
+</div>
+
+<div class="sh"><span class="stag stag-s">Current System</span><div class="st">Capacity Thresholds and Operational Response, What the Data Shows</div></div>
+
+<div class="rt">
+  <span class="rt-label">Context</span>
+  The booking restriction system (effective February 1, 2025) is population-triggered, activating automatically based on inmate count thresholds. At every level, all felony arrests, all domestic violence offenses, and all public safety situations remain fully bookable. What shifts at Yellow and Red levels are misdemeanor warrants and non-DV misdemeanor arrests. The restriction document is available through WCSO; the thresholds and permitted booking categories are detailed in the table below.
+</div>
+
+<table class="levels">
+  <thead><tr>
+    <th>Level</th><th>Threshold</th><th>Felonies</th><th>DV Offenses</th><th>Gross Misdemeanors</th><th>Misdemeanors</th>
+  </tr></thead>
+  <tbody>
+    <tr>
+      <td><span class="lvl-g">GREEN</span></td><td>Under 300</td>
+      <td class="allowed">✓ All</td><td class="allowed">✓ Always</td><td class="allowed">✓ All</td><td class="allowed">✓ All</td>
+    </tr>
+    <tr>
+      <td><span class="lvl-y">YELLOW</span></td><td>300–319</td>
+      <td class="allowed">✓ All</td><td class="allowed">✓ Always</td><td class="allowed">✓ All</td>
+      <td class="restricted">↗ Misdemeanor warrants &amp; PC: restricted</td>
+    </tr>
+    <tr>
+      <td><span class="lvl-r">RED</span></td><td>320+</td>
+      <td class="allowed">✓ All (w/ prosecutor review)</td><td class="allowed">✓ Always</td>
+      <td class="allowed">✓ DV, harassment, stalking, DUI</td>
+      <td class="restricted">↗ All misdemeanors: restricted</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="rt navy">
+  <span class="rt-label">The Vera Institute of Justice, 2017</span>
+  When Whatcom County commissioned the Vera Institute in 2017, their central finding was that the jail was being used as a default response to behavioral health crises and housing instability, and that targeted diversion, treatment investment, and system coordination could reduce that use without compromising public safety outcomes. The Incarceration Prevention and Reduction Task Force (IPRTF), the 2023-039 sales tax measure, and the ILA were all developed in the context of that analysis. Vera's full report is available through the Chuckanut Health Foundation archive; readers can review the recommendations and assess how they map to current implementation.
+</div>
+
+</main>
+
+<footer style="background:var(--forest);color:var(--fern);padding:22px 36px;font-size:.72rem;line-height:1.7;">
+  <div style="max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+    <div><strong style="color:var(--mist);">Data Sources:</strong> WCSO Public Booking Data 2025; WASPC Crime in Washington 2024; Vera Institute of Justice Final Report 2017; WSU Washington Rural Jails Progress Report 2023; WCSO Booking Restrictions Feb 2025; Pasquo Planners Forecast March 2026; DLZ Needs Assessment 2024; Ordinance 2023-039; Interlocal Agreement 2024.</div>
+    <div><strong style="color:var(--mist);">Methodology:</strong> "Quick-release" bookings identified by charge type proxy (misdemeanor, warrant, DWLS, DUI, traffic, administrative). Pretrial estimate uses bail type and disposition fields. All counts deduplicated on BookingNumber. ADP × ALOS reflects standard national corrections planning methodology. <em>Chuckanut Health Foundation, April 2026. Chuckanut Health Foundation's Executive Director serves as co-chair of the IPRTF, this disclosure is provided so readers can weigh that connection in assessing the framing of this dashboard.</em></div>
+  </div>
+</footer>
+
+<script>
+Chart.defaults.font.family = "'Nunito Sans', Helvetica, Arial, sans-serif";
+Chart.defaults.color = '#3a4a5c';
+const F='#2e5c3f',M='#5c8a6a',A='#c27d1a',R='#8b2a2a',S='#3a4a5c',K='#1f5878',N='#162535';
+
+new Chart(document.getElementById('ch-drivers'),{type:'bar',data:{labels:['Warrant (all)','DUI / Traffic','Assault 4th DV','DOC Detainer','Drug Possession','No-Contact DV','DWLS','In From Court','Assault 4th','Burglary 2nd'],datasets:[{data:[1240,809,256,236,231,176,136,131,92,76],backgroundColor:[S,K,R,N,K,R,A,S,R,M],borderRadius:3}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10}}},y:{grid:{display:false},ticks:{font:{size:10}}}}}});
+
+new Chart(document.getElementById('ch-dispo'),{type:'doughnut',data:{labels:['Bail Bond – pretrial (29%)','Personal Recognizance (28.4%)','Sentenced (19.4%)','Case Dismissed (6.9%)','DOC Transport (2.8%)','Book & Release noted (2.4%)','Released to Treatment (0.7%)','Other'],datasets:[{data:[1376,1348,919,329,133,112,34,494],backgroundColor:[N,K,S,M,A,F,'#4aaa6a','#ccc'],borderWidth:2,borderColor:'#f7f4ee'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{boxWidth:10,font:{size:9},padding:7}}}}});
+
+new Chart(document.getElementById('ch-beds'),{type:'bar',data:{labels:['DLZ Baseline\n(no diversion credit)','Pasquo Primary\n2030 Forecast','County Planning\nScenario (current)','Pasquo w/ Full\nDiversion (est.)'],datasets:[{data:[510,422,480,390],backgroundColor:[S,F,R,M],borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10}},min:300,title:{display:true,text:'Beds',font:{size:10}}}}}});
+
+new Chart(document.getElementById('ch-diverge'),{type:'line',data:{labels:['2019','2020','2021','2022','2023','2024/25'],datasets:[{label:'Crime offenses (indexed)',data:[100,88,82,91,95,84],borderColor:F,backgroundColor:'transparent',tension:.3,pointRadius:4,borderWidth:2.5},{label:'Jail bookings (indexed)',data:[100,68,64,82,97,106],borderColor:R,backgroundColor:'transparent',tension:.3,pointRadius:4,borderWidth:2,borderDash:[5,3]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10}}}},scales:{x:{grid:{display:false}},y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10}},title:{display:true,text:'Index (2019 = 100)',font:{size:10}}}}}});
+</script>
+<div style="background:#f6f2ea;border-top:2px solid #d1963c;padding:14px 36px;font-size:.72rem;color:#58585a;line-height:1.7;text-align:center;">
+  <strong style="color:#231f20;">⚠ Beta Project</strong>, This data initiative is under active development. Figures, methodology, and content are subject to revision. If you notice an error, have additional data, or want to flag an omission, please email <a href="mailto:info@chuckanuthealthfoundation.org" style="color:#c07c18;font-weight:600;">info@chuckanuthealthfoundation.org</a>. We are grateful for corrections.
+</div>
+</body>
+</html>

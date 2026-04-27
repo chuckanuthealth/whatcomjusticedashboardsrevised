@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What People Are Booked For | Whatcom County 2023-2025 | Chuckanut Health Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --ink:#1c1c28;--steel:#3a3a50;--mid:#686878;--rule:rgba(28,28,40,.1);
+  --paper:#f5f3ef;--deep:#0c0e18;--warm:#f9f6f0;
+  --rose:#b03030;--rose-dk:#801818;--rose-lt:#fdf0f0;--rose-mid:#d05050;
+  --amber:#c87010;--amber-lt:#f0a828;--amber-pale:#fff7e8;
+  --sky:#2878b8;--sky-lt:#90c0e0;--sky-pale:#eef5fc;
+  --moss:#286040;--sage:#50906a;--fern:#90c0a0;--moss-pale:#edf6f0;
+  --plum:#601870;--plum-pale:#f5eef9;
+  --teal:#187870;--teal-pale:#e8f5f3;
+  --navy:#162040;--linen:#e8e4d8;--sand:#c0b898;
+  --orange:#c05010;--orange-pale:#fff3eb;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:"IBM Plex Sans",sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.65;}
+
+.masthead{background:var(--deep);border-bottom:3px solid var(--amber);padding:0 32px;position:sticky;top:0;z-index:100;}
+.mast-i{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.bmark{width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bname{font-size:.76rem;font-weight:700;color:#fff;}
+.bsub{font-size:.58rem;color:var(--sand);letter-spacing:.06em;text-transform:uppercase;}
+.back{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);text-decoration:none;padding:5px 12px;border:1px solid rgba(192,184,152,.3);border-radius:2px;}
+.back:hover{color:#fff;}
+.disc-bar{background:rgba(200,112,16,.09);border-bottom:1px solid rgba(200,112,16,.2);padding:9px 32px;font-size:.73rem;color:var(--steel);line-height:1.6;}
+.disc-bar strong{color:var(--amber);}
+
+.hero{background:linear-gradient(155deg,#080c14 0%,#0e1628 45%,#1a1030 100%);padding:52px 32px 44px;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 85% 15%,rgba(176,48,48,.12),transparent 55%);}
+.hero-i{max-width:920px;margin:0 auto;position:relative;}
+.hero-eye{font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.hero-eye::before{content:"";display:block;width:28px;height:1px;background:var(--amber);}
+.hero h1{font-family:"Libre Baskerville",serif;font-size:clamp(1.8rem,4vw,2.9rem);color:#fff;line-height:1.12;margin-bottom:16px;}
+.hero h1 em{color:var(--amber-lt);font-style:italic;}
+.hero-sub{font-size:.95rem;color:var(--sky-lt);max-width:720px;line-height:1.8;font-weight:300;margin-bottom:28px;}
+.bucket-pills{display:flex;gap:8px;flex-wrap:wrap;}
+.bpill{padding:7px 14px;border-radius:3px;font-size:.72rem;font-weight:600;cursor:pointer;border:none;font-family:"IBM Plex Sans",sans-serif;transition:opacity .15s;}
+.bpill:hover{opacity:.82;}
+.bp-rose{background:var(--rose);color:#fff;}
+.bp-orange{background:var(--orange);color:#fff;}
+.bp-amber{background:var(--amber);color:#fff;}
+.bp-sky{background:var(--sky);color:#fff;}
+.bp-moss{background:var(--moss);color:#fff;}
+.bp-mid{background:var(--mid);color:#fff;}
+
+.bkt-nav{background:#fff;border-bottom:1px solid var(--rule);position:sticky;top:57px;z-index:90;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.bkt-nav-i{max-width:1320px;margin:0 auto;padding:0 32px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;}
+.bkt-nav-i::-webkit-scrollbar{display:none;}
+.bnbtn{padding:13px 16px;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mid);white-space:nowrap;border-bottom:3px solid transparent;transition:color .15s,border-color .15s;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;font-family:"IBM Plex Sans",sans-serif;}
+.bnbtn:hover{color:var(--ink);}
+.bnbtn.on{color:var(--ink);}
+.bnbtn.on.t-rose{border-bottom-color:var(--rose);}
+.bnbtn.on.t-orange{border-bottom-color:var(--orange);}
+.bnbtn.on.t-amber{border-bottom-color:var(--amber);}
+.bnbtn.on.t-sky{border-bottom-color:var(--sky);}
+.bnbtn.on.t-moss{border-bottom-color:var(--moss);}
+.bnbtn.on.t-mid{border-bottom-color:var(--mid);}
+.bnbtn.on.t-amber-ov{border-bottom-color:var(--amber);}
+
+.bkt-panel{display:none;}
+.bkt-panel.on{display:block;}
+
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px 52px;}
+
+.sh{padding:30px 0 16px;border-bottom:1px solid var(--rule);margin-bottom:22px;display:flex;align-items:flex-start;gap:14px;}
+.sh-stripe{width:5px;border-radius:2px;flex-shrink:0;align-self:stretch;min-height:60px;}
+.sh-content{}
+.sh-eye{font-family:"DM Mono",monospace;font-size:.57rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px;}
+.sh-title{font-family:"Libre Baskerville",serif;font-size:clamp(1.15rem,2.5vw,1.7rem);color:var(--ink);line-height:1.2;margin-bottom:6px;}
+.sh-desc{font-size:.86rem;color:var(--steel);max-width:780px;line-height:1.7;}
+
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+.cg.one{grid-template-columns:1fr;}
+.cg.three{grid-template-columns:1fr 1fr 1fr;}
+.cg.w61{grid-template-columns:3fr 2fr;}
+.cg.w73{grid-template-columns:7fr 3fr;}
+.cc{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:20px;}
+.ct{font-family:"Libre Baskerville",serif;font-size:.95rem;color:var(--ink);margin-bottom:3px;}
+.cs{font-size:.71rem;color:var(--mid);margin-bottom:14px;line-height:1.4;}
+.cw{position:relative;}
+.cw.h240{height:240px;}.cw.h280{height:280px;}.cw.h320{height:320px;}.cw.h360{height:360px;}.cw.h400{height:400px;}
+.src{font-size:.63rem;color:#aaa;font-family:"DM Mono",monospace;margin-top:10px;line-height:1.5;}
+
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:11px;margin-bottom:20px;}
+.sc{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:12px 14px;position:relative;overflow:hidden;}
+.sc::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;}
+.sc.rose::before{background:var(--rose);}
+.sc.orange::before{background:var(--orange);}
+.sc.amber::before{background:var(--amber);}
+.sc.sky::before{background:var(--sky);}
+.sc.moss::before{background:var(--moss);}
+.sc.mid::before{background:var(--mid);}
+.sc.plum::before{background:var(--plum);}
+.sc.teal::before{background:var(--teal);}
+.sl{font-size:.65rem;color:var(--mid);margin-bottom:3px;line-height:1.3;}
+.sv{font-family:"Libre Baskerville",serif;font-size:1.65rem;color:var(--ink);line-height:1;}
+.ss{font-size:.65rem;color:var(--steel);margin-top:3px;line-height:1.35;}
+
+.callout{border-left:3px solid var(--amber);background:var(--amber-pale);padding:12px 16px;font-size:.83rem;color:var(--steel);line-height:1.72;margin:12px 0;border-radius:0 4px 4px 0;}
+.callout strong{color:var(--ink);}
+.callout-label{font-family:"DM Mono",monospace;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:5px;}
+.callout.rose{border-left-color:var(--rose);background:var(--rose-lt);}
+.callout.rose .callout-label{color:var(--rose);}
+.callout.sky{border-left-color:var(--sky);background:var(--sky-pale);}
+.callout.sky .callout-label{color:var(--sky);}
+.callout.moss{border-left-color:var(--moss);background:var(--moss-pale);}
+.callout.moss .callout-label{color:var(--moss);}
+.callout.orange{border-left-color:var(--orange);background:var(--orange-pale);}
+.callout.orange .callout-label{color:var(--orange);}
+.callout.mid{border-left-color:var(--mid);background:rgba(104,104,120,.05);}
+.callout.mid .callout-label{color:var(--mid);}
+
+.bucket-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:22px;}
+.bcard{border-radius:5px;padding:18px 20px;position:relative;}
+.bcard-rose{background:var(--rose-lt);border:1px solid rgba(176,48,48,.2);}
+.bcard-orange{background:var(--orange-pale);border:1px solid rgba(192,80,16,.2);}
+.bcard-amber{background:var(--amber-pale);border:1px solid rgba(200,112,16,.2);}
+.bcard-sky{background:var(--sky-pale);border:1px solid rgba(40,120,184,.2);}
+.bcard-moss{background:var(--moss-pale);border:1px solid rgba(40,96,64,.2);}
+.bcard-mid{background:rgba(104,104,120,.06);border:1px solid rgba(104,104,120,.2);}
+.bc-label{font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;}
+.bc-n{font-family:"Libre Baskerville",serif;font-size:2.2rem;color:var(--ink);line-height:1;}
+.bc-sub{font-size:.73rem;color:var(--steel);margin-top:3px;}
+.bc-charges{font-size:.75rem;color:var(--steel);margin-top:10px;line-height:1.6;padding-top:9px;border-top:1px solid rgba(0,0,0,.08);}
+.bc-charges strong{color:var(--ink);}
+
+.charge-table{width:100%;border-collapse:collapse;font-size:.79rem;}
+.charge-table th{font-family:"DM Mono",monospace;font-size:.57rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mid);text-align:left;padding:6px 10px;border-bottom:2px solid var(--rule);}
+.charge-table th.r{text-align:right;}
+.charge-table td{padding:6px 10px;border-bottom:1px solid var(--rule);color:var(--steel);}
+.charge-table td:first-child{font-weight:600;color:var(--ink);}
+.charge-table td.r{text-align:right;}
+.charge-table tr:hover td{background:rgba(0,0,0,.018);}
+.sev-badge{font-family:"DM Mono",monospace;font-size:.53rem;padding:2px 6px;border-radius:2px;display:inline-block;white-space:nowrap;}
+.sev-fa{background:rgba(128,24,24,.15);color:var(--rose-dk);}
+.sev-fb{background:rgba(176,48,48,.1);color:var(--rose);}
+.sev-fc{background:rgba(200,112,16,.1);color:var(--amber);}
+.sev-gm{background:rgba(40,120,184,.1);color:var(--sky);}
+.sev-m{background:rgba(104,104,120,.1);color:var(--mid);}
+.sev-admin{background:rgba(40,96,64,.1);color:var(--moss);}
+.sev-civil{background:rgba(96,24,112,.1);color:var(--plum);}
+
+.victim-box{background:var(--deep);color:#d8e8d8;padding:20px 24px;border-radius:5px;margin-bottom:20px;border-left:5px solid var(--rose);}
+.vb-label{font-family:"DM Mono",monospace;font-size:.57rem;letter-spacing:.15em;text-transform:uppercase;color:#e89090;margin-bottom:8px;}
+.vb-title{font-family:"Libre Baskerville",serif;font-size:1.12rem;color:#fff;margin-bottom:9px;}
+.vb-body{font-size:.86rem;line-height:1.78;}
+.vb-body p{margin-bottom:8px;}
+.vb-body p:last-child{margin-bottom:0;}
+
+.meth-box{background:var(--warm);border:1px solid var(--linen);border-radius:5px;padding:14px 17px;margin-bottom:20px;font-size:.77rem;color:var(--steel);line-height:1.65;}
+.meth-box strong{color:var(--ink);}
+
+/* RARE bucket special */
+.rare-groups{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.rare-group{background:#fff;border:1px solid var(--rule);border-radius:4px;overflow:hidden;}
+.rg-header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--warm);border-bottom:1px solid var(--rule);}
+.rg-color{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.rg-title{font-size:.82rem;font-weight:700;color:var(--ink);}
+.rg-count{font-family:"DM Mono",monospace;font-size:.68rem;color:var(--mid);margin-left:auto;}
+.rg-note{font-size:.75rem;color:var(--mid);font-style:italic;}
+.rg-body{padding:10px 14px;}
+.rg-charges{display:flex;flex-wrap:wrap;gap:5px;}
+.rg-charge{font-size:.7rem;padding:3px 8px;border-radius:2px;background:var(--paper);border:1px solid var(--rule);color:var(--steel);}
+.rg-charge.n1{opacity:.7;}
+.rg-charge b{color:var(--ink);}
+
+.footer{background:var(--deep);color:var(--sand);padding:22px 32px;font-size:.72rem;line-height:1.7;}
+.footer-i{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.footer strong{color:#fff;}
+.footer a{color:var(--amber-lt);}
+.beta-bar{background:#f5f3ef;border-top:2px solid var(--amber);padding:11px 32px;font-size:.72rem;color:var(--mid);text-align:center;}
+.beta-bar a{color:var(--amber);font-weight:700;}
+
+@media(max-width:900px){
+  .cg,.cg.w61,.cg.w73,.cg.three{grid-template-columns:1fr;}
+  .hero{padding:36px 16px 32px;}
+  .wrap{padding:0 16px 36px;}
+  .footer-i{grid-template-columns:1fr;}
+  .bucket-cards{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:500px){
+  .bucket-cards{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mast-i">
+    <a class="brand" href="index.html">
+      <div class="bmark"><svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:22px;height:18px;"><path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/><line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/></svg></div>
+      <div class="btext"><div class="bname">Chuckanut Health Foundation</div><div class="bsub">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back" href="index.html">&larr; All Dashboards</a>
+  </div>
+</header>
+
+<div class="disc-bar">
+  <strong>About this research:</strong> Produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic&#39;s AI) was used as research and coding partner. No Chuckanut Health Foundation staff time used. Chuckanut Health Foundation&#39;s Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF).
+</div>
+
+<div class="hero">
+  <div class="hero-i">
+    <div class="hero-eye">Whatcom County Sheriff&#39;s Office (WCSO) Booking Data 2023-2025 &middot; Charge Category Analysis &middot; Chuckanut Health Foundation</div>
+    <h1>What people are<br>booked for in<br><em>Whatcom County.</em></h1>
+    <p class="hero-sub">12,332 bookings across three years, organized into five categories. Each has a distinct charge profile, a different relationship to public safety, and different implications for how the community should respond.</p>
+    <div class="bucket-pills">
+      <button class="bpill bp-rose" onclick="showBucket('persons',this)">Crimes Against Persons</button>
+      <button class="bpill bp-orange" onclick="showBucket('endanger',this)">Crimes of Endangerment</button>
+      <button class="bpill bp-amber" onclick="showBucket('property',this)">Crimes Against Property</button>
+      <button class="bpill bp-sky" onclick="showBucket('order',this)">Crimes Against Public Order</button>
+      <button class="bpill bp-moss" onclick="showBucket('poverty',this)">Crimes of Poverty</button>
+      <button class="bpill bp-mid" onclick="showBucket('rare',this)">Rare Charges</button>
+    </div>
+  </div>
+</div>
+
+<nav class="bkt-nav">
+  <div class="bkt-nav-i">
+    <button class="bnbtn on t-amber-ov" onclick="showBucket('overview',this)">Overview</button>
+    <button class="bnbtn t-rose" onclick="showBucket('persons',this)">Crimes Against Persons</button>
+    <button class="bnbtn t-orange" onclick="showBucket('endanger',this)">Crimes of Endangerment</button>
+    <button class="bnbtn t-amber" onclick="showBucket('property',this)">Crimes Against Property</button>
+    <button class="bnbtn t-sky" onclick="showBucket('order',this)">Public Order</button>
+    <button class="bnbtn t-moss" onclick="showBucket('poverty',this)">Crimes of Poverty</button>
+    <button class="bnbtn t-mid" onclick="showBucket('rare',this)">Rare Charges</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ═══ OVERVIEW ═══ -->
+<div id="panel-overview" class="bkt-panel on">
+  <div style="padding:26px 0 18px;">
+    <div style="font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:7px;display:flex;align-items:center;gap:8px;"><span style="display:block;width:14px;height:1px;background:var(--amber);"></span>Overview &middot; 2023-2025</div>
+    <div style="font-family:'Libre Baskerville',serif;font-size:clamp(1.1rem,2.5vw,1.65rem);color:var(--ink);margin-bottom:7px;">Five categories. Five different conversations about public safety and response.</div>
+    <div style="font-size:.86rem;color:var(--steel);max-width:780px;line-height:1.7;">These are analytical groupings, not legal classifications. Each booking is assigned to one primary category based on its lead charge, with the Poverty category as an overlay. The goal is to help the community have more precise conversations about what the justice system is responding to.</div>
+  </div>
+
+  <div class="bucket-cards">
+    <div class="bcard bcard-rose">
+      <div class="bc-label" style="color:var(--rose-dk);">Crimes Against Persons</div>
+      <div class="bc-n">1,658</div>
+      <div class="bc-sub">35.0% of 2025 bookings</div>
+      <div class="bc-charges"><strong>Top charges:</strong> Assault 4th (23%), Domestic Violence (DV) order violations (15%), Assault 2nd (6%). Serious violent felony subset: 406 bookings. Down from 40% of bookings in 2023.</div>
+    </div>
+    <div class="bcard bcard-orange">
+      <div class="bc-label" style="color:var(--orange);">Crimes of Endangerment</div>
+      <div class="bc-n">1,126</div>
+      <div class="bc-sub">23.7% of 2025 bookings</div>
+      <div class="bc-charges"><strong>Top charges:</strong> DUI (81%), Physical Control (5%), Attempting to Elude (3%), Reckless Driving (3%), Hit and Run (5%). Risk of death or injury to others is the defining element.</div>
+    </div>
+    <div class="bcard bcard-amber">
+      <div class="bc-label" style="color:#8a5010;">Crimes Against Property</div>
+      <div class="bc-n">627</div>
+      <div class="bc-sub">13.2% of 2025 bookings</div>
+      <div class="bc-charges"><strong>Top charges:</strong> Burglary 2nd (13%), Theft 3rd/Failure to Appear (FTA) (7%), Criminal Trespass (10%), Malicious Mischief (11%). Down from 18% in 2023.</div>
+    </div>
+    <div class="bcard bcard-sky">
+      <div class="bc-label" style="color:#104878;">Crimes Against Public Order</div>
+      <div class="bc-n">1,125</div>
+      <div class="bc-sub">23.7% of 2025 bookings</div>
+      <div class="bc-charges"><strong>Top charges:</strong> DWLS 3rd (31%), Department of Corrections (DOC) Detainer (14%), DWLS 2nd (8%), Fugitive Warrant (4%). Regulatory and administrative in character. Up from 14% in 2023 when DUI was included.</div>
+    </div>
+    <div class="bcard bcard-moss">
+      <div class="bc-label" style="color:var(--moss);">Crimes of Poverty (overlay)</div>
+      <div class="bc-n">756</div>
+      <div class="bc-sub">15.9% of 2025 bookings</div>
+      <div class="bc-charges"><strong>Top charges:</strong> DWLS 3rd (46%), Drug Possession (24%), Theft 3rd/FTA (10%), Criminal Trespass (11%). Tripled from 7% in 2023. An analytical overlay, not a separate legal bucket.</div>
+    </div>
+    <div class="bcard bcard-mid">
+      <div class="bc-label" style="color:var(--mid);">Rare Charges</div>
+      <div class="bc-n">199</div>
+      <div class="bc-sub">4.2% of 2025 bookings</div>
+      <div class="bc-charges"><strong>Includes:</strong> Drug possession classifier gaps (102), blank charge records (27), civil antiharassment orders (9), disorderly conduct variants (3), regulatory/rural charges, weapons, and court violations. All named.</div>
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">Booking Share by Category, 2023-2025</div>
+      <div class="cs">Endangerment (DUI and related) separated from public order. The surge is in public order and, to a lesser degree, endangerment. Persons and property both declined as a share.</div>
+      <div class="cw h340"><canvas id="ch-ov-trend"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2023-2025. Chuckanut Health Foundation analysis. Poverty is an overlay and excluded from this stacked chart to avoid double-counting.</p>
+    </div>
+    <div class="cc">
+      <div class="ct">2025 Booking Composition</div>
+      <div class="cs">How 4,743 bookings distribute across five primary categories plus the poverty overlay.</div>
+      <div class="cw h340"><canvas id="ch-ov-comp"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2025. Poverty is shown separately as it overlaps with Order and Property. Rare = 199 bookings with charges that fall outside the five primary categories.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="callout-label">The most important trend in this data</span>
+    <strong>The booking surge of 2023-2025 is not driven by violent crime or endangerment.</strong> Crimes against persons fell from 40% to 35% of bookings. Endangerment (DUI and related) held roughly flat at 24-26%. Property crimes fell from 18% to 13%. The surge lives entirely in public order charges, primarily warrant executions (+60%), DOC Detainers (+650%), and drug possession following SB 5536 re-criminalization (+236%). These are the people driving the bed count increase, and their situation has specific, addressable policy causes.
+  </div>
+</div>
+
+<!-- ═══ CRIMES AGAINST PERSONS ═══ -->
+<div id="panel-persons" class="bkt-panel">
+  <div class="victim-box">
+    <div class="vb-label">Acknowledging harm</div>
+    <div class="vb-title">The people in this category caused real harm to real people in this community.</div>
+    <div class="vb-body">
+      <p>Crimes against persons are the most serious category in this dataset. Assault, domestic violence, robbery, rape, and child sexual exploitation each leave a specific person harmed. Victims did not choose to be in this data. Their experience matters, and the system&#39;s response to this category should be evaluated on victim safety and accountability, not only on cost or efficiency.</p>
+      <p>This dashboard shows who is being booked, how the system is responding, and whether that response is proportionate. It does not minimize the harm these charges represent.</p>
+    </div>
+  </div>
+
+  <div class="sh">
+    <div class="sh-stripe" style="background:var(--rose);"></div>
+    <div class="sh-content">
+      <div class="sh-eye" style="color:var(--rose);">Crimes Against Persons &middot; 2025</div>
+      <div class="sh-title">1,658 bookings. The category spans from misdemeanor Assault 4th to child rape.</div>
+      <div class="sh-desc">The most important thing to understand about this category is its internal range. Assault 4th (a shoving match with no injury) and Child Rape 1st are both in this bucket. The system treats them very differently, and appropriately so. Understanding the distribution within this category matters as much as the total count.</div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="sc rose"><div class="sl">Total persons bookings 2025</div><div class="sv">1,658</div><div class="ss">35.0% of all bookings. Includes violent felonies, DV orders, misdemeanor assault.</div></div>
+    <div class="sc rose"><div class="sl">Serious violent felony subset</div><div class="sv">406</div><div class="ss">8.6% of all 2025 bookings. Down from 11.8% in 2023 as total bookings surged.</div></div>
+    <div class="sc"><div class="sl">Assault 4th (misdemeanor)</div><div class="sv">386</div><div class="ss">23% of persons bookings. Largest single charge. Class A misdemeanor.</div></div>
+    <div class="sc"><div class="sl">DV protection order violations</div><div class="sv">~250</div><div class="ss">Combined DV/no-contact/protection order violations. Gross misdemeanor to felony.</div></div>
+    <div class="sc plum"><div class="sl">No Bail Allowed</div><div class="sv">426</div><div class="ss">26% of persons bookings. System is holding this population.</div></div>
+    <div class="sc plum"><div class="sl">Median bail, violent felony</div><div class="sv">$10,000</div><div class="ss">vs. $1,000 median for DUI. Proportionate bail response is visible.</div></div>
+  </div>
+
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">Persons Bookings by Charge Sub-Category, 2025</div>
+      <div class="cs">1,658 bookings broken into named sub-groups. No "Other" slice.</div>
+      <div class="cw h380"><canvas id="ch-persons-cats"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2025. "Serious violent felony" = Assault 1st/2nd/3rd, Robbery 1st/2nd, Rape, Child Rape, Kidnap, Vehicular Assault, Homicide. "Child exploitation" = Pornography/Depict Minors, Child Molestation, Sexual Exploitation of Minor, Communicating with Minor for Immoral Purposes. "Co-charge" = bookings where a violent charge appeared alongside a primary non-violent charge (DUI, DWLS, DOC Detainer).</p>
+    </div>
+    <div class="cc">
+      <div class="ct">Is the System Holding Violent Cases?</div>
+      <div class="cs">Length of Stay (LOS) and bail comparison: serious violent felony vs. all persons vs. whole dataset.</div>
+      <div class="cw h380"><canvas id="ch-persons-bail"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2025. Violent felony: median LOS 7 days, 32% held 31+ days, No Bail Allowed 20%, median bail $10,000. All persons: median LOS 3 days. All bookings: median LOS 2 days.</p>
+    </div>
+  </div>
+
+  <div class="cg w61">
+    <div class="cc">
+      <div class="ct">Top Charges: Crimes Against Persons, 2025</div>
+      <div class="cs">All named. No catchall row.</div>
+      <table class="charge-table">
+        <tr><th>Charge</th><th>Class</th><th class="r">Count</th></tr>
+        <tr><td>Assault 4th Degree</td><td><span class="sev-badge sev-m">Misd. A</span></td><td class="r">386</td></tr>
+        <tr><td>Violation DV Protection Order</td><td><span class="sev-badge sev-gm">Gross Misd.</span></td><td class="r">110</td></tr>
+        <tr><td>Assault 2nd Degree</td><td><span class="sev-badge sev-fb">Felony B</span></td><td class="r">102</td></tr>
+        <tr><td>Assault 4th Degree / FTA</td><td><span class="sev-badge sev-m">Misd./Warrant</span></td><td class="r">86</td></tr>
+        <tr><td>Violation No Contact Order (DV)</td><td><span class="sev-badge sev-gm">Gross Misd.</span></td><td class="r">65</td></tr>
+        <tr><td>Violation No Contact Order</td><td><span class="sev-badge sev-gm">Gross Misd.</span></td><td class="r">48</td></tr>
+        <tr><td>Assault 3rd (on LE officer)</td><td><span class="sev-badge sev-fb">Felony B</span></td><td class="r">41</td></tr>
+        <tr><td>Violation Protection Order</td><td><span class="sev-badge sev-gm">Gross Misd.</span></td><td class="r">38</td></tr>
+        <tr><td>Harassment (Felony)</td><td><span class="sev-badge sev-fb">Felony</span></td><td class="r">38</td></tr>
+        <tr><td>Harassment (non-felony)</td><td><span class="sev-badge sev-m">Misd./Gross Misd.</span></td><td class="r">39</td></tr>
+        <tr><td>Assault and Battery 3rd DV</td><td><span class="sev-badge sev-gm">Gross Misd.</span></td><td class="r">24</td></tr>
+        <tr><td>Child Sexual Exploitation (all)</td><td><span class="sev-badge sev-fa">Felony A/B</span></td><td class="r">36</td></tr>
+        <tr><td>Stalking / Telephone Harassment</td><td><span class="sev-badge sev-fb">Felony/Gross Misd.</span></td><td class="r">13</td></tr>
+        <tr><td>Indecent Exposure / Voyeurism</td><td><span class="sev-badge sev-gm">Gross Misd.</span></td><td class="r">11</td></tr>
+        <tr><td>Assault 1st Degree</td><td><span class="sev-badge sev-fa">Felony A</span></td><td class="r">~8</td></tr>
+        <tr><td>Robbery 1st Degree</td><td><span class="sev-badge sev-fa">Felony A</span></td><td class="r">~12</td></tr>
+        <tr><td>Rape 2nd / 3rd Degree</td><td><span class="sev-badge sev-fa">Felony A</span></td><td class="r">~23</td></tr>
+        <tr><td>Child Rape 1st / 2nd</td><td><span class="sev-badge sev-fa">Felony A</span></td><td class="r">~16</td></tr>
+        <tr><td>Unlawful Imprisonment</td><td><span class="sev-badge sev-fb">Felony B/C</span></td><td class="r">33</td></tr>
+        <tr><td>Co-charge (primary = order offense)</td><td><span class="sev-badge sev-admin">Mixed</span></td><td class="r">390</td></tr>
+      </table>
+      <p class="src">Source: WCSO Booking Data 2025. "Co-charge" = bookings classified as Persons because a violent charge appeared anywhere in the record, but whose primary charge was a DOC Detainer, DUI, or DWLS. These entered the facility via a different pathway; the violent charge is real but not what triggered the booking.</p>
+    </div>
+    <div class="cc">
+      <div class="ct">Arrest Origin &amp; Courts</div>
+      <div class="cs">Who is making the arrests and which courts handle persons cases.</div>
+      <div style="margin-bottom:16px;">
+        <div style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mid);margin-bottom:8px;">Arrest origin agency, 2025</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--rule);font-size:.78rem;"><span style="color:var(--steel);">Bellingham PD</span><span style="font-weight:600;">659 &nbsp;<span style="color:var(--mid);font-weight:400;">(43.3%)</span></span></div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--rule);font-size:.78rem;"><span style="color:var(--steel);">Whatcom SO</span><span style="font-weight:600;">328 &nbsp;<span style="color:var(--mid);font-weight:400;">(21.6%)</span></span></div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--rule);font-size:.78rem;"><span style="color:var(--steel);">Lummi PD</span><span style="font-weight:600;">132 &nbsp;<span style="color:var(--mid);font-weight:400;">(8.7%)</span></span></div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--rule);font-size:.78rem;"><span style="color:var(--steel);">Ferndale PD</span><span style="font-weight:600;">82 &nbsp;<span style="color:var(--mid);font-weight:400;">(5.4%)</span></span></div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--rule);font-size:.78rem;"><span style="color:var(--steel);">Blaine PD</span><span style="font-weight:600;">65 &nbsp;<span style="color:var(--mid);font-weight:400;">(4.3%)</span></span></div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:.78rem;"><span style="color:var(--steel);">Lynden PD</span><span style="font-weight:600;">59 &nbsp;<span style="color:var(--mid);font-weight:400;">(3.9%)</span></span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mid);margin-bottom:8px;">Courts handling persons cases</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--rule);font-size:.78rem;"><span style="color:var(--steel);">Whatcom Co. Superior Court</span><span style="font-weight:600;">485</span></div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--rule);font-size:.78rem;"><span style="color:var(--steel);">Bellingham Municipal Court</span><span style="font-weight:600;">407</span></div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--rule);font-size:.78rem;"><span style="color:var(--steel);">Whatcom County District Court</span><span style="font-weight:600;">249</span></div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--rule);font-size:.78rem;"><span style="color:var(--steel);">Lummi Tribal Court</span><span style="font-weight:600;">108</span></div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:.78rem;"><span style="color:var(--steel);">Ferndale / Blaine / Lynden / Other</span><span style="font-weight:600;">~200</span></div>
+        </div>
+      </div>
+      <div class="callout rose" style="margin-top:14px;">
+        <span class="callout-label">Violent felony trend</span>
+        Serious violent felony bookings declined from <strong>436 in 2023 to 406 in 2025</strong>, even as total bookings surged 28%. Violent crime is not driving the facility demand increase.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CRIMES OF ENDANGERMENT ═══ -->
+<div id="panel-endanger" class="bkt-panel">
+  <div class="sh">
+    <div class="sh-stripe" style="background:var(--orange);"></div>
+    <div class="sh-content">
+      <div class="sh-eye" style="color:var(--orange);">Crimes of Endangerment &middot; 2025</div>
+      <div class="sh-title">1,126 bookings. These charges exist because the risk of death or injury to others is the central harm.</div>
+      <div class="sh-desc">DUI, Physical Control, Attempting to Elude, Reckless Driving, Hit and Run, and Vehicular Assault share a common legal theory: the defendant created an unreasonable risk of death or serious injury to specific other people on public roads. These are not regulatory technicalities. They are charges built on the premise that someone else could have died. Prosecutors are right to treat this category seriously.</div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="sc orange"><div class="sl">Total endangerment bookings 2025</div><div class="sv">1,126</div><div class="ss">23.7% of all bookings. Includes DUI felony, vehicular assault, hit and run injury.</div></div>
+    <div class="sc orange"><div class="sl">DUI (primary)</div><div class="sv">912</div><div class="ss">81% of endangerment bookings. Most frequent single charge in entire 2025 dataset.</div></div>
+    <div class="sc"><div class="sl">Sat/Sun DUI share</div><div class="sv">56%</div><div class="ss">395 of 954 DUI bookings on Saturday or Sunday. Saturday = 205 bookings, the single highest-volume day.</div></div>
+    <div class="sc"><div class="sl">DUI peak hour</div><div class="sv">3 AM</div><div class="ss">113 DUI bookings at 3am in 2025. 40% of all DUI bookings between midnight and 4am.</div></div>
+    <div class="sc amber"><div class="sl">Median LOS (endangerment)</div><div class="sv">0 days</div><div class="ss">Most DUI arrests are same-day releases. Mean stay 4.4 days. 4% held 30+ days.</div></div>
+    <div class="sc amber"><div class="sl">Endangerment trend</div><div class="sv">Stable</div><div class="ss">942 in 2023, 983 in 2024, 1,126 in 2025. Modest increase, not driving the surge.</div></div>
+  </div>
+
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">Endangerment Charges, 2025</div>
+      <div class="cs">All 1,126 bookings named by charge. DUI dominates, but the serious endangerment charges at the right are worth seeing clearly.</div>
+      <div class="cw h320"><canvas id="ch-end-charges"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2025. Physical Control = operating a vehicle while too impaired to drive but not in motion. Reckless Endangerment = placing another in substantial risk of death/injury (not traffic-specific). Vehicular Assault = injury caused while driving impaired or recklessly.</p>
+    </div>
+    <div class="cc">
+      <div class="ct">DUI by Day of Week, 2025</div>
+      <div class="cs">Weekend concentration is marked. Saturday alone accounts for 21.5% of all DUI bookings.</div>
+      <div class="cw h320"><canvas id="ch-end-dow"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2025. Day of week from booking timestamp. The Saturday/Sunday share (56%) is consistent with post-bar and recreational drinking patterns.</p>
+    </div>
+  </div>
+
+  <div class="callout orange">
+    <span class="callout-label">Why DUI is not a "public order" charge</span>
+    Traditional criminological classification puts DUI in "public order" or "regulatory" categories because no specific victim is named at time of booking. <strong>This classification is misleading.</strong> The legal theory of DUI is identical to the legal theory of Assault: a defendant placed another person at risk of death or serious injury. Vehicular Assault and Vehicular Homicide are what DUI becomes when someone is actually hurt. Treating DUI as categorically separate from those downstream consequences misrepresents why the charge exists. Endangerment is the honest category.
+  </div>
+</div>
+
+<!-- ═══ PROPERTY ═══ -->
+<div id="panel-property" class="bkt-panel">
+  <div class="sh">
+    <div class="sh-stripe" style="background:var(--amber);"></div>
+    <div class="sh-content">
+      <div class="sh-eye" style="color:var(--amber);">Crimes Against Property &middot; 2025</div>
+      <div class="sh-title">627 bookings. Down from 665 in 2023. 13.2% of all bookings.</div>
+      <div class="sh-desc">Burglary, theft, malicious mischief, arson, and vehicle-related property crime. Bellingham PD accounts for 66% of property crime arrests, consistent with urban density and retail concentration. Property crime bookings have declined as a share even as total bookings surged.</div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="sc amber"><div class="sl">Total property bookings 2025</div><div class="sv">627</div><div class="ss">Down from 665 in 2023. 13.2% of all bookings.</div></div>
+    <div class="sc"><div class="sl">Median LOS</div><div class="sv">2 days</div><div class="ss">Mean 14.7 days. 80 bookings lasted 31+ days.</div></div>
+    <div class="sc"><div class="sl">Burglary 2nd</div><div class="sv">79</div><div class="ss">12.6% of property bookings. Class B felony. Entering unlawfully with intent to commit crime.</div></div>
+    <div class="sc amber"><div class="sl">Bellingham PD share</div><div class="sv">66%</div><div class="ss">414 of 627 property arrests. Urban retail and commercial concentration.</div></div>
+  </div>
+
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">Top Property Crime Charges, 2025</div>
+      <div class="cs">All charges named. Primary charge per booking.</div>
+      <div class="cw h360"><canvas id="ch-prop-charges"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2025. Malicious Mischief 2nd = damage over $750. Malicious Mischief 3rd = damage under $750. Burglary Residential = entering a dwelling unlawfully. Criminal Trespass sits at the intersection of property crime and poverty; context determines which framing applies.</p>
+    </div>
+    <div class="cc">
+      <div class="ct">Property Crime Arrests by Agency, 2025</div>
+      <div class="cs">Arrest origin for 627 property bookings.</div>
+      <div class="cw h360"><canvas id="ch-prop-agency"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2025. Bellingham accounts for nearly two-thirds of all property crime arrests, reflecting the urban concentration of commercial retail targets and visible homelessness.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PUBLIC ORDER ═══ -->
+<div id="panel-order" class="bkt-panel">
+  <div class="sh">
+    <div class="sh-stripe" style="background:var(--sky);"></div>
+    <div class="sh-content">
+      <div class="sh-eye" style="color:var(--sky);">Crimes Against Public Order &middot; 2025</div>
+      <div class="sh-title">1,125 bookings. Now that DUI is in Endangerment, this category is almost entirely DWLS, DOC Detainers, and supervision violations.</div>
+      <div class="sh-desc">Driving While License Suspended, DOC Detainers, probation/parole violations, obstruction, disorderly conduct, and fugitive warrants. These are regulatory and administrative charges whose primary harm is non-compliance with legal requirements rather than danger or property damage.</div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="sc sky"><div class="sl">Total public order bookings 2025</div><div class="sv">1,125</div><div class="ss">After DUI moves to Endangerment. Up sharply from 2023.</div></div>
+    <div class="sc sky"><div class="sl">DWLS 3rd (all)</div><div class="sv">345</div><div class="ss">31% of order bookings. License suspended, typically for unpaid fines. Misdemeanor.</div></div>
+    <div class="sc"><div class="sl">DOC Detainer</div><div class="sv">159</div><div class="ss">14% of order bookings. State supervision hold, not a new local crime.</div></div>
+    <div class="sc"><div class="sl">Median LOS</div><div class="sv">2 days</div><div class="ss">Most order contacts are brief. Mean 12.4 days, pulled by long-stay DWLS cases.</div></div>
+    <div class="sc mid"><div class="sl">Policy-driven growth</div><div class="sv">+60%</div><div class="ss">DWLS warrant-only bookings grew 60% from 2023-2025 following booking restriction changes.</div></div>
+  </div>
+
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">Public Order Charges, 2025</div>
+      <div class="cs">All 1,125 bookings named by charge. DWLS dominates once DUI is removed.</div>
+      <div class="cw h360"><canvas id="ch-order-charges"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2025. DOC Detainer = state Department of Corrections hold for supervision violation. Not a new local crime. Fugitive Warrant = outstanding warrant from another jurisdiction. Ignition Interlock Violation = operating a vehicle without the required ignition interlock device following a DUI conviction.</p>
+    </div>
+    <div class="cc">
+      <div class="ct">Public Order Growth, 2023-2025</div>
+      <div class="cs">The order category grew from 514 to 1,125 over two years (excluding DUI, which was in Order in prior analysis). This is where the warrant surge and DOC detainer increase live.</div>
+      <div class="cw h360"><canvas id="ch-order-trend"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2023-2025. DWLS growth driven by booking restriction changes allowing more warrant executions. DOC Detainer growth driven by state supervision policy. These are modifiable policy variables, not fixed trends.</p>
+    </div>
+  </div>
+
+  <div class="callout sky">
+    <span class="callout-label">What distinguishes Order from Endangerment</span>
+    DUI is now in Endangerment because the harm being prevented is physical injury to other people. The charges remaining in Order are fundamentally regulatory: a person driving on a suspended license is non-compliant with a legal requirement, but the license suspension itself is often the consequence of an unpaid fine. A DOC Detainer is a state administrative hold. These require a justice system response, but not necessarily the same response as a charge that put someone at risk of dying.
+  </div>
+</div>
+
+<!-- ═══ POVERTY ═══ -->
+<div id="panel-poverty" class="bkt-panel">
+  <div class="sh">
+    <div class="sh-stripe" style="background:var(--moss);"></div>
+    <div class="sh-content">
+      <div class="sh-eye" style="color:var(--moss);">Crimes of Poverty &middot; 2025 (overlay)</div>
+      <div class="sh-title">756 bookings. An analytical category, not a legal one. Requires intellectual honesty.</div>
+      <div class="sh-desc">This overlay identifies bookings where the primary charge is most plausibly explained by poverty, housing instability, substance use disorder, or civil-infraction cascade. It is not an argument that these harms should be ignored. It is an argument about what interventions are most likely to reduce future contact.</div>
+    </div>
+  </div>
+
+  <div class="meth-box">
+    <strong>The honest tension in this category:</strong> Calling a charge a "poverty crime" risks minimizing the harm it causes. A Theft 3rd from a small business owner is real harm regardless of the thief&#39;s economic situation. Criminal trespass on private property has real costs. This category is not an argument for ignoring these crimes. It is an argument that <em>incarceration as the primary response</em> to charges whose root cause is poverty, addiction, or a license suspended for an unpaid fine is both ineffective and expensive, and that the community has other tools available.
+  </div>
+
+  <div class="strip">
+    <div class="sc moss"><div class="sl">Total poverty-overlay bookings 2025</div><div class="sv">756</div><div class="ss">Tripled from 265 in 2023. Driven by two specific policy changes.</div></div>
+    <div class="sc moss"><div class="sl">DWLS 3rd (primary)</div><div class="sv">345</div><div class="ss">46% of poverty bookings. License suspended for unpaid fine, cascading into misdemeanor.</div></div>
+    <div class="sc"><div class="sl">Drug possession</div><div class="sv">184</div><div class="ss">24%. Increased following SB 5536 (2023) re-criminalizing simple possession after Blake.</div></div>
+    <div class="sc"><div class="sl">Estimated annual cost</div><div class="sv">$2.95M</div><div class="ss">At $250/day, 756 bookings at mean 15.6 days. Research-backed alternatives exist for all major sub-categories.</div></div>
+  </div>
+
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">Poverty-Category Charges, 2025</div>
+      <div class="cs">756 bookings across the core poverty-indicator charges.</div>
+      <div class="cw h300"><canvas id="ch-pov-charges"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2025. All charges are real criminal charges. The "poverty" framing refers to the most common causal pathway, not to a legal element of the charge.</p>
+    </div>
+    <div class="cc">
+      <div class="ct">Poverty-Category Growth, 2023-2025</div>
+      <div class="cs">The tripling is almost entirely two policy changes: DWLS 3rd FTA warrant surge and SB 5536 drug re-criminalization.</div>
+      <div class="cw h300"><canvas id="ch-pov-trend"></canvas></div>
+      <p class="src">Source: WCSO 2023-2025. DWLS 3rd primary bookings grew from ~60 to 345. Drug possession grew from ~30 to 184. Both reflect specific, reversible policy decisions.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ RARE CHARGES ═══ -->
+<div id="panel-rare" class="bkt-panel">
+  <div class="sh">
+    <div class="sh-stripe" style="background:var(--mid);"></div>
+    <div class="sh-content">
+      <div class="sh-eye" style="color:var(--mid);">Rare Charges &middot; 2025</div>
+      <div class="sh-title">199 bookings across charges that appear too infrequently to constitute a named category, plus two data gaps.</div>
+      <div class="sh-desc">These bookings are real. All 199 are named below, organized by group. The largest single group (102 bookings) is a classifier gap, not a true rare category, explained below. Nothing is hidden in an "Other" bar.</div>
+    </div>
+  </div>
+
+  <div class="rare-groups">
+
+    <div class="rare-group">
+      <div class="rg-header">
+        <div class="rg-color" style="background:var(--amber);"></div>
+        <div class="rg-title">Drug possession classifier gap</div>
+        <div class="rg-count">102 bookings</div>
+      </div>
+      <div class="rg-body">
+        <p style="font-size:.79rem;color:var(--steel);line-height:1.65;margin-bottom:8px;">These bookings involve drug possession charges that belong in the Public Order / Poverty categories but were not captured by the primary classifier due to a spelling variant in the booking record: <strong>"POSSESSION OF A CONTROLED SUBSTANCE"</strong> (one L in Controlled). This is a data entry variation in the source records, not a different charge. Analytically these should be counted with the 184 drug possession bookings in the Poverty overlay.</p>
+        <div class="rg-charges"><span class="rg-charge"><b>102</b> Possession of a Controled Substance (spelling variant)</span></div>
+      </div>
+    </div>
+
+    <div class="rare-group">
+      <div class="rg-header">
+        <div class="rg-color" style="background:var(--mid);"></div>
+        <div class="rg-title">Blank charge records</div>
+        <div class="rg-count">27 bookings</div>
+      </div>
+      <div class="rg-body">
+        <p style="font-size:.79rem;color:var(--steel);line-height:1.65;margin-bottom:8px;">27 bookings have no charge recorded in the primary charge field. These may represent holds where charging was pending at time of booking entry, or data entry gaps. They are retained in the dataset as real bookings but cannot be classified by charge.</p>
+        <div class="rg-charges"><span class="rg-charge"><b>27</b> No charge recorded (blank primary charge field)</span></div>
+      </div>
+    </div>
+
+    <div class="rare-group">
+      <div class="rg-header">
+        <div class="rg-color" style="background:var(--plum);"></div>
+        <div class="rg-title">Civil antiharassment order violations</div>
+        <div class="rg-count">9 bookings</div>
+      </div>
+      <div class="rg-body">
+        <p style="font-size:.79rem;color:var(--steel);line-height:1.65;margin-bottom:8px;">Civil antiharassment orders are civil court orders (not criminal protection orders). Violating them results in a criminal booking. Distinct from the criminal Harassment charges already counted in Crimes Against Persons.</p>
+        <div class="rg-charges">
+          <span class="rg-charge"><b>5</b> Violation Civil Antiharassment Order</span>
+          <span class="rg-charge"><b>2</b> Violation Civil Antiharassment Order / FTA</span>
+          <span class="rg-charge"><b>2</b> Violation Anti-Harassment Order / FTA</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rare-group">
+      <div class="rg-header">
+        <div class="rg-color" style="background:var(--rose);"></div>
+        <div class="rg-title">Weapons charges (standalone)</div>
+        <div class="rg-count">5 bookings</div>
+      </div>
+      <div class="rg-body">
+        <p style="font-size:.79rem;color:var(--steel);line-height:1.65;margin-bottom:8px;">Weapons charges where the weapon itself was the primary charge, not in combination with an assault. Note that many weapons charges appear as co-charges in the Persons bucket and are already counted there.</p>
+        <div class="rg-charges">
+          <span class="rg-charge"><b>1</b> Bomb Threat</span>
+          <span class="rg-charge"><b>1</b> Illegal Possession of Firearm 1st</span>
+          <span class="rg-charge"><b>1</b> Illegal Possession of Firearm 2nd / FTA</span>
+          <span class="rg-charge"><b>1</b> Incendiary Devices</span>
+          <span class="rg-charge"><b>1</b> Discharging Firearms</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rare-group">
+      <div class="rg-header">
+        <div class="rg-color" style="background:var(--teal);"></div>
+        <div class="rg-title">Drug manufacturing and delivery</div>
+        <div class="rg-count">8 bookings</div>
+      </div>
+      <div class="rg-body">
+        <p style="font-size:.79rem;color:var(--steel);line-height:1.65;margin-bottom:8px;">Drug manufacturing and delivery charges that were not captured by the primary Order classifier. These are more serious than simple possession and belong in the Order category analytically.</p>
+        <div class="rg-charges">
+          <span class="rg-charge"><b>5</b> MFG/DEL Amphetamine/Methamphetamine</span>
+          <span class="rg-charge"><b>2</b> Possession Marijuana with Intent to Deliver</span>
+          <span class="rg-charge"><b>1</b> MFG/DEL Schedule I/II Narcotic/Sch IV Felony</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rare-group">
+      <div class="rg-header">
+        <div class="rg-color" style="background:var(--sky);"></div>
+        <div class="rg-title">Court and supervision violations</div>
+        <div class="rg-count">5 bookings</div>
+      </div>
+      <div class="rg-body">
+        <p style="font-size:.79rem;color:var(--steel);line-height:1.65;margin-bottom:8px;">Violations of specific court orders or supervision programs not captured by the main DOC/Probation classifier.</p>
+        <div class="rg-charges">
+          <span class="rg-charge"><b>2</b> Disobedience of Lawful Order of Court</span>
+          <span class="rg-charge"><b>2</b> DOC Work Release (WTR) Violation</span>
+          <span class="rg-charge"><b>1</b> Mental Health Court Violation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rare-group">
+      <div class="rg-header">
+        <div class="rg-color" style="background:var(--amber);"></div>
+        <div class="rg-title">Disorderly conduct variant</div>
+        <div class="rg-count">3 bookings</div>
+      </div>
+      <div class="rg-body">
+        <p style="font-size:.79rem;color:var(--steel);line-height:1.65;margin-bottom:8px;">A specific statutory variant of disorderly conduct not captured by the main disorderly classifier (which caught 17 bookings already in Public Order).</p>
+        <div class="rg-charges">
+          <span class="rg-charge"><b>3</b> Disorderly Conduct / Cause / Engage / Provoke Fight</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rare-group">
+      <div class="rg-header">
+        <div class="rg-color" style="background:var(--sage);"></div>
+        <div class="rg-title">Property variants</div>
+        <div class="rg-count">13 bookings</div>
+      </div>
+      <div class="rg-body">
+        <p style="font-size:.79rem;color:var(--steel);line-height:1.65;margin-bottom:8px;">Property-related charges using charge descriptions that did not match the primary Property classifier.</p>
+        <div class="rg-charges">
+          <span class="rg-charge"><b>8</b> Possession or Sale of Stolen Property</span>
+          <span class="rg-charge"><b>2</b> Trespass Non-Residential</span>
+          <span class="rg-charge"><b>1</b> Trespass Residential</span>
+          <span class="rg-charge"><b>1</b> Entering Vehicle Without Owner&#39;s Permission</span>
+          <span class="rg-charge"><b>1</b> Assault (generic, no degree specified)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rare-group">
+      <div class="rg-header">
+        <div class="rg-color" style="background:var(--fern);"></div>
+        <div class="rg-title">Regulatory, rural, and genuinely rare charges</div>
+        <div class="rg-count">27 bookings (1-2 each)</div>
+      </div>
+      <div class="rg-body">
+        <p style="font-size:.79rem;color:var(--steel);line-height:1.65;margin-bottom:8px;">Charges with 1-2 bookings each. Every one is named. These are real bookings. Several reflect rural Whatcom County enforcement (livestock, ORV, junk vehicle). Others are genuinely unusual charges not seen elsewhere in the dataset.</p>
+        <div class="rg-charges">
+          <span class="rg-charge n1"><b>2</b> Abandoning Junk Vehicle</span>
+          <span class="rg-charge n1"><b>1</b> Livestock at Large / FTA</span>
+          <span class="rg-charge n1"><b>1</b> Dangerous Dog</span>
+          <span class="rg-charge n1"><b>1</b> Animal Damage to Property or Person</span>
+          <span class="rg-charge n1"><b>1</b> Animal Cruelty 2nd / FTA</span>
+          <span class="rg-charge n1"><b>1</b> ORV Operate Without Registration</span>
+          <span class="rg-charge n1"><b>1</b> ORV Operate Under Influence Alcohol</span>
+          <span class="rg-charge n1"><b>1</b> Suspension of Registration</span>
+          <span class="rg-charge n1"><b>1</b> Nuisance Violation / FTA</span>
+          <span class="rg-charge n1"><b>1</b> Urinating in Public</span>
+          <span class="rg-charge n1"><b>1</b> Deposit Unwholesome Substance</span>
+          <span class="rg-charge n1"><b>1</b> Tamper with Fire Alarm / Equipment</span>
+          <span class="rg-charge n1"><b>1</b> Buy / Sell Vehicle with Altered Serial</span>
+          <span class="rg-charge n1"><b>1</b> Give False Info to Police</span>
+          <span class="rg-charge n1"><b>1</b> Public Officer Make False Statement</span>
+          <span class="rg-charge n1"><b>1</b> Sell Controlled Substance for Profit / FTA</span>
+          <span class="rg-charge n1"><b>1</b> Possession Marijuana &lt;40g / FTA</span>
+          <span class="rg-charge n1"><b>1</b> Poss. Legal Drug Without Prescription</span>
+          <span class="rg-charge n1"><b>1</b> Unlawful Use of Building for Drug Purposes</span>
+          <span class="rg-charge n1"><b>1</b> Allow Unauthorized Person to Drive</span>
+          <span class="rg-charge n1"><b>1</b> Reckless Endangerment Emergency Zone</span>
+          <span class="rg-charge n1"><b>1</b> Fail Comply Police / Flagging / Firefight</span>
+          <span class="rg-charge n1"><b>1</b> Damage Only, Driver Duty</span>
+          <span class="rg-charge n1"><b>1</b> Criminal Conspiracy / Felony</span>
+          <span class="rg-charge n1"><b>1</b> Child Abuse Neglect</span>
+          <span class="rg-charge n1"><b>1</b> Operate Vehicle, Reg. Certificate Cancelled</span>
+          <span class="rg-charge n1"><b>1</b> Negligent Driving 1st Degree / Aid &amp; Abet</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout mid">
+    <span class="callout-label">What this tells us about the data</span>
+    The 102 drug possession classifier-gap bookings are the most analytically significant finding here. They represent roughly <strong>34% of the entire rare bucket</strong> and belong in the Order/Poverty categories. Adding them to the drug possession count would raise that figure from 184 to 286, making it an even larger share of the booking total. The 27 blank records are a data quality note worth tracking over time. The genuinely rare charges, livestock violations to bomb threats, are a reminder that Whatcom County jail bookings cover the full range of human behavior, most of it ordinary, some of it genuinely unusual.
+  </div>
+</div>
+
+</div><!-- end wrap -->
+
+<footer class="footer">
+  <div class="footer-i">
+    <div><strong>Data &amp; Methodology</strong><br>WCSO Public Booking Data 2023-2025, deduplicated on BookingNumber, Electronic Home Detention (EHD) excluded. Five primary categories assigned by primary charge. Persons category: any booking with a violent charge anywhere in the record is classified Persons. Endangerment: DUI, Physical Control, Attempting to Elude, Reckless Driving, Hit and Run, Vehicular Assault, Reckless Endangerment, Reckless Burning. Poverty is an overlay on Order and Property. Rare = charges not matched by any primary classifier. Cost at $250/day from Whatcom County Executive Budget 2025-2026 Bureau of Corrections appropriation $21,032,274.</div>
+    <div><strong>Disclosure</strong><br>This research was produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic&#39;s AI) was used as research and coding partner. No Chuckanut Health Foundation staff time used. Chuckanut Health Foundation&#39;s Executive Director serves as co-chair of the IPRTF. Beta project, subject to revision.<br><br>Questions: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+  </div>
+</footer>
+<div class="beta-bar"><strong>Beta Project</strong> - Under active development. Errors: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+
+<script>
+Chart.defaults.font.family="'IBM Plex Sans',sans-serif";
+Chart.defaults.color='#686878';
+const ROSE='#b03030',ORANGE='#c05010',AMBER='#c87010',SKY='#2878b8',MOSS='#286040',
+      NAVY='#162040',MID='#686878',SAGE='#50906a',FERN='#90c0a0',TEAL='#187870',
+      PLUM='#601870',ROSE_LT='#d05050',AMBER_LT='#e09030';
+
+function showBucket(id,el){
+  document.querySelectorAll('.bkt-panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.bnbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('panel-'+id).classList.add('on');
+  const map={overview:'t-amber-ov',persons:'t-rose',endanger:'t-orange',
+             property:'t-amber',order:'t-sky',poverty:'t-moss',rare:'t-mid'};
+  document.querySelectorAll('.bnbtn').forEach(b=>{
+    if(b.classList.contains(map[id]))b.classList.add('on');
+  });
+}
+
+new Chart(document.getElementById('ch-ov-trend'),{
+  type:'bar',
+  data:{
+    labels:['2023','2024','2025'],
+    datasets:[
+      {label:'Persons',data:[1479,1574,1658],backgroundColor:ROSE+'cc',borderRadius:2},
+      {label:'Endangerment',data:[942,983,1126],backgroundColor:ORANGE+'cc',borderRadius:2},
+      {label:'Property',data:[665,601,627],backgroundColor:AMBER+'cc',borderRadius:2},
+      {label:'Order',data:[514,556,1125],backgroundColor:SKY+'cc',borderRadius:2},
+      {label:'Rare/Other',data:[95,180,207],backgroundColor:MID+'77',borderRadius:2}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:11}}}},
+    scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,grid:{color:'rgba(0,0,0,.05)'}}}}
+});
+
+new Chart(document.getElementById('ch-ov-comp'),{
+  type:'doughnut',
+  data:{
+    labels:['Persons (1,658)','Endangerment (1,126)','Property (627)','Public Order (1,125)','Rare (199)','Poverty overlay (756)'],
+    datasets:[{data:[1658,1126,627,1125,199,756],
+      backgroundColor:[ROSE,ORANGE,AMBER,SKY,MID,MOSS],
+      borderWidth:2,borderColor:'#fff'}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'right',labels:{boxWidth:12,font:{size:10},padding:8}},
+      tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${(100*ctx.raw/4743).toFixed(1)}%`}}}}
+});
+
+new Chart(document.getElementById('ch-persons-cats'),{
+  type:'doughnut',
+  data:{
+    labels:['Assault 4th (misd.)','DV Order Violations','Assault 2nd/3rd (felony)','Assault 4th/FTA','Harassment (felony+non-felony)','Child Sexual Exploitation','Unlawful Imprisonment','Indecent Exposure/Voyeurism/Stalking','Serious Violent Felony (Robbery/Rape/Assault 1st/Homicide)','Co-charge w/ order/endanger offense'],
+    datasets:[{data:[386,223,143,86,77,36,33,24,80,390],
+      backgroundColor:[ROSE_LT,PLUM,ROSE,ROSE+'99',ROSE+'77',NAVY+'dd',ROSE+'55',MID+'99',NAVY,SKY+'66'],
+      borderWidth:2,borderColor:'#fff'}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'right',labels:{boxWidth:10,font:{size:9},padding:6}},
+      tooltip:{callbacks:{label:ctx=>` ${ctx.label}: ${ctx.raw} (${(100*ctx.raw/1658).toFixed(1)}%)`}}}}
+});
+
+new Chart(document.getElementById('ch-persons-bail'),{
+  type:'bar',
+  data:{
+    labels:['0 days','1-7 days','8-30 days','31+ days'],
+    datasets:[
+      {label:'All persons',data:[151,738,253,309],backgroundColor:ROSE+'88',borderRadius:3},
+      {label:'Violent felony only',data:[36,180,70,120],backgroundColor:NAVY+'cc',borderRadius:3}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:11}}}},
+    scales:{x:{grid:{display:false}},y:{grid:{color:'rgba(0,0,0,.05)'}}}}
+});
+
+new Chart(document.getElementById('ch-end-charges'),{
+  type:'bar',
+  data:{
+    labels:['DUI','Physical Control','Attempting to Elude','Reckless Driving','Hit and Run Attended','Hit/Run Unattended Vehicle','Hit/Run Unattended Property','Hit and Run with Injury','Reckless Endangerment','DUI Felony','Reckless Burning (all)','Vehicular Assault','Physical Control Felony'],
+    datasets:[{data:[912,53,38,37,26,15,14,8,6,5,7,2,1],
+      backgroundColor:[ORANGE+'cc',ORANGE+'aa',ORANGE+'99',ORANGE+'88',ORANGE+'77',ORANGE+'66',ORANGE+'55',ROSE+'cc',ROSE+'88',ROSE+'cc',AMBER+'99',ROSE,ROSE+'dd'],
+      borderRadius:3}]
+  },
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{grid:{color:'rgba(0,0,0,.05)'}},y:{grid:{display:false},ticks:{font:{size:9}}}}}
+});
+
+new Chart(document.getElementById('ch-end-dow'),{
+  type:'bar',
+  data:{
+    labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+    datasets:[{data:[94,97,110,126,132,205,190],
+      backgroundColor:['#2878b8','#2878b8','#2878b8','#2878b8','#c05010aa','#c05010','#c05010cc'],
+      borderRadius:3}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{grid:{display:false}},y:{grid:{color:'rgba(0,0,0,.05)'}}}}
+});
+
+new Chart(document.getElementById('ch-prop-charges'),{
+  type:'bar',
+  data:{
+    labels:['Burglary 2nd','Theft 3rd / FTA','Crim. Trespass 2nd','Mal. Mischief 3rd','Theft 3rd <$750','Mal. Mischief 2nd','Burglary 2nd / FTA','Poss. Stolen Vehicle','Crim. Trespass 1st','Theft 2nd','Burglary Residential','Crim. Trespass 1st/FTA','Crim. Trespass 2nd/FTA','Theft of Motor Vehicle','Vehicle Prowl 2nd','Forgery / Identity Theft','Theft 1st >$5000','Arson'],
+    datasets:[{data:[79,43,41,39,33,32,32,27,25,21,20,23,18,11,9,10,9,3],backgroundColor:AMBER+'cc',borderRadius:3}]
+  },
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{grid:{color:'rgba(0,0,0,.05)'}},y:{grid:{display:false},ticks:{font:{size:9}}}}}
+});
+
+new Chart(document.getElementById('ch-prop-agency'),{
+  type:'doughnut',
+  data:{
+    labels:['Bellingham PD','Whatcom SO','Ferndale PD','Lummi PD','Lynden PD','Blaine PD','Other'],
+    datasets:[{data:[414,105,29,21,18,12,28],
+      backgroundColor:[AMBER,AMBER_LT,SKY,MOSS,NAVY,ROSE,MID],
+      borderWidth:2,borderColor:'#fff'}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'right',labels:{boxWidth:11,font:{size:10},padding:8}}}}
+});
+
+new Chart(document.getElementById('ch-order-charges'),{
+  type:'bar',
+  data:{
+    labels:['DWLS 3rd / FTA','DWLS 3rd (active)','DOC Detainer','DWLS 2nd','DWLS 1st','Physical Control (felony)','No Valid License','Fugitive Warrant','Attempting Elude (non-primary)','Prob./Parole Violation','Ignition Interlock Violation','Disorderly Conduct','Obstruct Police Officer','Hit and Run (non-primary)','False Statement to Officer','Contempt of Court'],
+    datasets:[{data:[180,165,159,86,61,1,50,44,5,28,23,17,11,3,4,2],backgroundColor:SKY+'cc',borderRadius:3}]
+  },
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{grid:{color:'rgba(0,0,0,.05)'}},y:{grid:{display:false},ticks:{font:{size:9}}}}}
+});
+
+new Chart(document.getElementById('ch-order-trend'),{
+  type:'bar',
+  data:{
+    labels:['2023','2024','2025'],
+    datasets:[
+      {label:'DWLS 3rd',data:[200,252,345],backgroundColor:SKY+'cc',borderRadius:2},
+      {label:'DOC Detainer',data:[32,65,159],backgroundColor:ROSE+'88',borderRadius:2},
+      {label:'DWLS 2nd + 1st',data:[80,100,147],backgroundColor:SKY+'88',borderRadius:2},
+      {label:'Other Order',data:[202,139,474],backgroundColor:MID+'66',borderRadius:2}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:11}}}},
+    scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,grid:{color:'rgba(0,0,0,.05)'}}}}
+});
+
+new Chart(document.getElementById('ch-pov-charges'),{
+  type:'doughnut',
+  data:{
+    labels:['DWLS 3rd (all)','Drug Possession','Theft 3rd / FTA','Criminal Trespass','Shoplifting / Retail','Other poverty'],
+    datasets:[{data:[345,184,76,84,19,48],
+      backgroundColor:[MOSS,SAGE,AMBER,FERN,AMBER_LT,MID],
+      borderWidth:2,borderColor:'#fff'}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'right',labels:{boxWidth:11,font:{size:10},padding:8}}}}
+});
+
+new Chart(document.getElementById('ch-pov-trend'),{
+  type:'bar',
+  data:{
+    labels:['2023','2024','2025'],
+    datasets:[
+      {label:'DWLS 3rd',data:[60,80,345],backgroundColor:MOSS+'cc',borderRadius:2},
+      {label:'Drug Possession',data:[30,60,184],backgroundColor:SAGE+'cc',borderRadius:2},
+      {label:'Theft 3rd + Trespass + Other',data:[175,174,227],backgroundColor:FERN+'cc',borderRadius:2}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:11}}}},
+    scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,grid:{color:'rgba(0,0,0,.05)'}}}}
+});
+</script>
+</body>
+</html>

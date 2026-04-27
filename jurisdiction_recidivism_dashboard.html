@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Repeat Contacts by Jurisdiction | Whatcom County 2023-2025 | Chuckanut Health Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#1a1e28;--steel:#3c4456;--mid:#6a7288;--rule:rgba(26,30,40,.1);
+  --paper:#f4f2ee;--cream:#fdfbf7;--deep:#111828;--navy:#1a2a4a;
+  --blue:#1e4a80;--sky:#2870b8;--sky-lt:#88b8e0;--amber:#c87820;
+  --amber-lt:#f0a840;--rose:#b03030;--moss:#286040;--fern:#589870;
+  --plum:#682880;--teal:#187880;--sand:#c8b890;--linen:#e8e0d0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Work Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.65;}
+.masthead{background:var(--deep);border-bottom:3px solid var(--amber);padding:0 32px;position:sticky;top:0;z-index:100;}
+.mast-i{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.bmark{width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bname{font-size:.76rem;font-weight:700;color:#fff;}
+.bsub{font-size:.58rem;color:var(--sand);letter-spacing:.06em;text-transform:uppercase;}
+.back{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);text-decoration:none;padding:5px 12px;border:1px solid rgba(200,184,144,.3);border-radius:2px;}
+.back:hover{color:#fff;}
+.disclosure-bar{background:rgba(200,120,32,.1);border-bottom:1px solid rgba(200,120,32,.25);padding:10px 32px;font-size:.75rem;color:var(--steel);line-height:1.6;}
+.disclosure-bar strong{color:var(--amber);}
+.hero{background:linear-gradient(155deg,#080c14 0%,#111828 45%,var(--navy) 100%);padding:52px 32px 44px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 70% at 88% 12%,rgba(30,74,128,.2),transparent 55%);}
+.hero-i{max-width:900px;margin:0 auto;position:relative;}
+.hero-eye{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.hero-eye::before{content:'';display:block;width:28px;height:1px;background:var(--amber);}
+.hero h1{font-family:'Spectral',serif;font-size:clamp(1.9rem,4vw,3.1rem);color:#fff;line-height:1.12;margin-bottom:16px;}
+.hero h1 em{color:var(--amber-lt);font-style:italic;}
+.hero-sub{font-size:.95rem;color:var(--sky-lt);max-width:680px;line-height:1.8;font-weight:300;margin-bottom:28px;}
+.hero-kpis{display:flex;gap:16px;flex-wrap:wrap;}
+.hkpi{padding:12px 18px;min-width:120px;border-left:3px solid var(--amber);background:rgba(255,255,255,.06);}
+.hkpi-n{font-family:'Spectral',serif;font-size:1.8rem;color:#fff;line-height:1;}
+.hkpi-l{font-size:.66rem;color:var(--sky-lt);margin-top:3px;line-height:1.3;}
+.jur-nav{background:#fff;border-bottom:1px solid var(--rule);position:sticky;top:57px;z-index:90;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.jur-nav-i{max-width:1320px;margin:0 auto;padding:0 32px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;}
+.jur-nav-i::-webkit-scrollbar{display:none;}
+.jbtn{padding:13px 14px;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mid);white-space:nowrap;border-bottom:3px solid transparent;transition:color .15s,border-color .15s;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;font-family:'Work Sans',sans-serif;}
+.jbtn:hover{color:var(--ink);}
+.jbtn.on{color:var(--ink);border-bottom-color:var(--amber);}
+.main{max-width:1320px;margin:0 auto;padding:20px 32px 48px;}
+.jpanel{display:none;}
+.jpanel.on{display:block;}
+.jpanel-hdr{padding:24px 0 16px;border-bottom:1px solid var(--rule);margin-bottom:20px;display:flex;align-items:flex-start;gap:16px;}
+.jpanel-badge{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Spectral',serif;font-size:1.3rem;font-weight:700;color:#fff;flex-shrink:0;}
+.jpanel-title{font-family:'Spectral',serif;font-size:1.5rem;color:var(--ink);}
+.jpanel-sub{font-size:.8rem;color:var(--mid);margin-top:3px;}
+.note-box{background:rgba(40,112,184,.07);border:1px solid rgba(40,112,184,.2);border-radius:4px;padding:12px 16px;margin-bottom:16px;font-size:.81rem;color:var(--steel);line-height:1.65;}
+.note-box strong{color:var(--ink);}
+.person-cards{display:flex;flex-direction:column;gap:18px;}
+.pcard{background:#fff;border:1px solid var(--rule);border-radius:5px;overflow:hidden;}
+.pcard-header{display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;transition:background .12s;user-select:none;}
+.pcard-header:hover{background:rgba(200,120,32,.03);}
+.pcard-rank{font-family:'Spectral',serif;font-size:2rem;color:var(--linen);flex-shrink:0;line-height:1;min-width:36px;}
+.pcard-meta{flex:1;}
+.pcard-label{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:2px;}
+.pcard-summary{font-family:'Spectral',serif;font-size:1rem;color:var(--ink);line-height:1.3;}
+.pcard-tags{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap;}
+.ptag{font-family:'DM Mono',monospace;font-size:.56rem;padding:2px 7px;border-radius:2px;font-weight:500;}
+.ptag-b{background:rgba(30,74,128,.08);color:var(--blue);}
+.ptag-r{background:rgba(176,48,48,.08);color:var(--rose);}
+.ptag-a{background:rgba(200,120,32,.08);color:var(--amber);}
+.ptag-g{background:rgba(40,96,64,.08);color:var(--moss);}
+.ptag-p{background:rgba(104,40,128,.08);color:var(--plum);}
+.los-dots{display:flex;gap:3px;align-items:flex-end;flex-shrink:0;}
+.los-dot{border-radius:2px;width:9px;flex-shrink:0;}
+.pcard-toggle{font-size:.72rem;color:var(--mid);flex-shrink:0;margin-left:6px;min-width:50px;text-align:right;}
+.pcard-body{display:none;border-top:1px solid var(--rule);}
+.pcard-body.open{display:block;}
+.tl-desc{font-size:.83rem;color:var(--steel);line-height:1.75;padding:14px 18px 10px;max-width:800px;border-bottom:1px solid var(--rule);}
+.timeline{padding:14px 18px 18px 42px;position:relative;}
+.timeline::before{content:'';position:absolute;left:22px;top:14px;bottom:14px;width:1px;background:var(--linen);}
+.tl-ev{position:relative;margin-bottom:11px;}
+.tl-dot-t{position:absolute;left:-24px;top:4px;width:9px;height:9px;border-radius:50%;border:2px solid var(--paper);}
+.tl-head{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;}
+.tl-date{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.08em;color:var(--amber);min-width:72px;flex-shrink:0;padding-top:3px;}
+.tl-agency-t{font-size:.7rem;color:var(--mid);min-width:110px;flex-shrink:0;padding-top:3px;}
+.tl-charge-t{font-size:.83rem;font-weight:600;color:var(--ink);}
+.tl-more{font-size:.7rem;color:var(--mid);}
+.tl-foot{display:flex;gap:7px;margin-top:3px;align-items:center;flex-wrap:wrap;}
+.tl-disp-t{font-family:'DM Mono',monospace;font-size:.59rem;padding:1px 7px;border-radius:2px;background:var(--linen);color:var(--steel);}
+.tl-disp-t.sent{background:rgba(176,48,48,.1);color:var(--rose);}
+.tl-disp-t.dis{background:rgba(40,96,64,.1);color:var(--moss);}
+.tl-disp-t.pr{background:rgba(30,74,128,.1);color:var(--blue);}
+.tl-disp-t.treat{background:rgba(104,40,128,.1);color:var(--plum);}
+.tl-los-t{font-family:'DM Mono',monospace;font-size:.59rem;color:var(--mid);}
+.tl-los-t b{color:var(--rose);}
+.pcard-insight{background:rgba(200,120,32,.06);border-left:3px solid var(--amber);margin:0 18px 18px;padding:11px 14px;font-size:.8rem;color:var(--steel);line-height:1.65;border-radius:0 3px 3px 0;}
+.pcard-insight strong{color:var(--ink);}
+.los-legend{display:flex;gap:14px;font-size:.67rem;color:var(--mid);margin-bottom:14px;flex-wrap:wrap;align-items:center;padding:9px 14px;background:rgba(0,0,0,.03);border-radius:3px;}
+.los-legend strong{color:var(--ink);font-size:.7rem;}
+.los-sw{width:9px;height:9px;border-radius:2px;flex-shrink:0;display:inline-block;margin-right:3px;vertical-align:middle;}
+.footer{background:var(--deep);color:var(--sand);padding:22px 32px;font-size:.72rem;line-height:1.7;}
+.footer-i{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.footer strong{color:#fff;}
+.footer a{color:var(--amber-lt);}
+.beta-bar{background:#f4f2ee;border-top:2px solid var(--amber);padding:12px 32px;font-size:.72rem;color:var(--mid);text-align:center;}
+.beta-bar a{color:var(--amber);font-weight:600;}
+@media(max-width:768px){.hero{padding:36px 16px 32px;}.main{padding:14px;}.footer-i{grid-template-columns:1fr;}.jbtn{padding:10px 8px;font-size:.62rem;}.tl-agency-t{display:none;}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-i">
+    <a class="brand" href="index.html">
+      <div class="bmark"><svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:22px;height:18px;"><path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/><line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/></svg></div>
+      <div class="btext"><div class="bname">Chuckanut Health Foundation</div><div class="bsub">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back" href="index.html">&larr; All Dashboards</a>
+  </div>
+</header>
+<div class="disclosure-bar">
+  <strong>About this research:</strong> Produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic's AI) was used as a research and coding partner. No Chuckanut Health Foundation staff time was used. Chuckanut Health Foundation's Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF).
+</div>
+<div class="hero">
+  <div class="hero-i">
+    <div class="hero-eye">Whatcom County Sheriff&#39;s Office (WCSO) Booking Data 2023-2025 &middot; Jurisdiction Profiles &middot; Chuckanut Health Foundation</div>
+    <h1>Repeat contacts,<br>by <em>jurisdiction.</em></h1>
+    <p class="hero-sub">For each law enforcement jurisdiction in Whatcom County, this dashboard shows the five individuals with the most bookings across 2023-2025, with every booking's charges, disposition, and estimated length of stay. First names are used as identifiers. The goal is to help each jurisdiction understand what repeated contact actually looks like in the data.</p>
+    <div class="hero-kpis">
+      <div class="hkpi"><div class="hkpi-n">7,557</div><div class="hkpi-l">unique individuals booked 2023-2025</div></div>
+      <div class="hkpi"><div class="hkpi-n">8</div><div class="hkpi-l">jurisdictions profiled</div></div>
+      <div class="hkpi"><div class="hkpi-n">3 years</div><div class="hkpi-l">2023, 2024, 2025</div></div>
+    </div>
+  </div>
+</div>
+<nav class="jur-nav">
+  <div class="jur-nav-i">
+    <button class="jbtn on" onclick="showJur('bpd',this)">Bellingham PD</button>
+    <button class="jbtn" onclick="showJur('wcso',this)">Whatcom SO</button>
+    <button class="jbtn" onclick="showJur('fpd',this)">Ferndale PD</button>
+    <button class="jbtn" onclick="showJur('lpd',this)">Lynden PD</button>
+    <button class="jbtn" onclick="showJur('blaine',this)">Blaine PD</button>
+    <button class="jbtn" onclick="showJur('everson',this)">Everson/Nooksack</button>
+    <button class="jbtn" onclick="showJur('lummi',this)">Lummi PD</button>
+    <button class="jbtn" onclick="showJur('wsp',this)">Washington State Patrol (WSP)</button>
+  </div>
+</nav>
+<div class="main">
+<div class="los-legend">
+  <strong>Dot height = estimated jail stay:</strong>
+  <span><span class="los-sw" style="background:var(--linen);"></span>0 days</span>
+  <span><span class="los-sw" style="background:var(--fern);"></span>1-3 days</span>
+  <span><span class="los-sw" style="background:var(--sky);"></span>4-14 days</span>
+  <span><span class="los-sw" style="background:var(--amber);"></span>15-30 days</span>
+  <span><span class="los-sw" style="background:var(--rose);"></span>31+ days</span>
+  <span><span class="los-sw" style="background:var(--mid);"></span>unknown</span>
+</div>
+<div id="p-bpd" class="jpanel on"></div>
+<div id="p-wcso" class="jpanel"></div>
+<div id="p-fpd" class="jpanel"></div>
+<div id="p-lpd" class="jpanel"></div>
+<div id="p-blaine" class="jpanel"></div>
+<div id="p-everson" class="jpanel"></div>
+<div id="p-lummi" class="jpanel"></div>
+<div id="p-wsp" class="jpanel"></div>
+</div>
+<footer class="footer">
+  <div class="footer-i">
+    <div><strong>Data &amp; Methodology</strong><br>WCSO Public Booking Data 2023-2025, deduplicated on BookingNumber, Electronic Home Detention (EHD) excluded. Individuals identified by NameID field. Primary agency = most common arrest-origin across all bookings. Length of Stay (LOS) estimated from case-level release date vs. booking date; directional only. First names used as identifiers from the booking record.</div>
+    <div><strong>Disclosure</strong><br>This research was produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic's AI) was used as research and coding partner. No Chuckanut Health Foundation staff time used. Chuckanut Health Foundation's Executive Director co-chairs the IPRTF. Beta project. Questions: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+  </div>
+</footer>
+<div class="beta-bar"><strong>Beta Project</strong> - Under active development. Errors or omissions: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+<script>
+function showJur(id, btn) {
+  document.querySelectorAll('.jpanel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.jbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+function toggleCard(h) {
+  const b=h.nextElementSibling, t=h.querySelector('.pcard-toggle');
+  const o=b.classList.toggle('open');
+  t.innerHTML=o?'&#9650; Hide':'&#9660; Show';
+}
+function losH(d){if(d===null)return 7;if(d===0)return 5;if(d<=1)return 9;if(d<=3)return 13;if(d<=7)return 18;if(d<=14)return 24;if(d<=30)return 32;if(d<=60)return 42;return 52;}
+function losCl(d){if(d===null)return 'var(--mid)';if(d===0)return 'var(--linen)';if(d<=3)return 'var(--fern)';if(d<=14)return 'var(--sky)';if(d<=30)return 'var(--amber)';return 'var(--rose)';}
+function dotCl(d){if(d===null)return 'var(--mid)';if(d===0)return 'var(--linen)';if(d<=3)return 'var(--fern)';if(d<=14)return 'var(--sky)';if(d<=30)return 'var(--amber)';return 'var(--rose)';}
+function dispCl(d){if(!d)return '';if(d.includes('Sentenced'))return 'sent';if(d.includes('Dismissed')||d.includes('Not Guilty')||d.includes('Not Found'))return 'dis';if(d.includes('Personal Recognizance'))return 'pr';if(d.includes('Treatment')||d.includes('Drug Court'))return 'treat';return '';}
+function agencyShort(a){
+  const m={'BELLINGHAM POLICE DEPARTMENT':'Bellingham PD','WHATCOM COUNTY SHERIFFS OFFICE':'Whatcom SO','WASHINGTON STATE PATROL':'WSP','FERNDALE POLICE DEPARTMENT':'Ferndale PD','LYNDEN POLICE DEPARTMENT':'Lynden PD','LUMMI POLICE DEPARTMENT':'Lummi PD','BLAINE POLICE DEPARTMENT':'Blaine PD','DEPT OF CORRECTIONS':'DOC','EVERSON POLICE DEPARTMENT':'Everson PD','WHATCOM PROSECUTOR':'Whatcom Prosecutor','WA DEPT OF FISH & WILDLIFE':'WA Fish & Wildlife'};
+  return m[a]||(a?a.slice(0,18):'Unknown');
+}
+function patternTags(bks){
+  const cs=bks.map(b=>b.ch[0]);
+  const tags=[];
+  if(cs.some(c=>c.includes('DUI')||c.includes('PHYSICAL CONTROL')))tags.push('<span class="ptag ptag-b">DUI pattern</span>');
+  if(cs.some(c=>c.includes('VIOL')&&(c.includes('Domestic Violence (DV)')||c.includes('CONTACT')||c.includes('PROT ORDER'))))tags.push('<span class="ptag ptag-r">DV orders</span>');
+  if(cs.some(c=>c.includes('ASSAULT')&&!c.includes('VIOL')))tags.push('<span class="ptag ptag-r">Assault</span>');
+  if(cs.some(c=>c.includes('BURGLARY')||c.includes('THEFT')))tags.push('<span class="ptag ptag-a">Property crime</span>');
+  if(cs.some(c=>c.includes('Department of Corrections (DOC)')))tags.push('<span class="ptag ptag-p">DOC supervision</span>');
+  if(cs.some(c=>c.includes('DWLS')))tags.push('<span class="ptag ptag-b">License issues</span>');
+  return tags.slice(0,3).join('');
+}
+function buildCard(rank, p) {
+  const dots = p.bks.map(b=>`<div class="los-dot" style="height:${losH(b.los)}px;background:${losCl(b.los)}" title="${b.d}: ${b.los!==null?b.los+'d':'?'}"></div>`).join('');
+  const tl = p.bks.map(b=>{
+    const more=b.ch.length>1?`<span class="tl-more">+${b.ch.length-1}</span>`:'';
+    const dc=dispCl(b.disp);
+    const dc2=dotCl(b.los);
+    return `<div class="tl-ev">
+      <div class="tl-dot-t" style="background:${dc2}"></div>
+      <div class="tl-head">
+        <div class="tl-date">${b.d.slice(0,7)}</div>
+        <div class="tl-agency-t">${agencyShort(b.ag)}</div>
+        <div><span class="tl-charge-t">${b.ch[0]}</span> ${more}
+          <div class="tl-foot">
+            <span class="tl-disp-t ${dc}">${b.disp||'not recorded'}</span>
+            <span class="tl-los-t">LOS: <b>${b.los!==null?b.los+'d':'?'}</b></span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  return `<div class="pcard">
+    <div class="pcard-header" onclick="toggleCard(this)">
+      <div class="pcard-rank">${rank}</div>
+      <div class="pcard-meta">
+        <div class="pcard-label">Repeat contact profile</div>
+        <div class="pcard-summary">${p.name} &nbsp;&middot;&nbsp; ${p.n} bookings &nbsp;&middot;&nbsp; ${p.yrs.join(', ')}</div>
+        <div class="pcard-tags">${patternTags(p.bks)}</div>
+      </div>
+      <div class="los-dots">${dots}</div>
+      <div class="pcard-toggle">&#9660; Show</div>
+    </div>
+    <div class="pcard-body">
+      <div class="tl-desc">${p.desc}</div>
+      <div class="timeline">${tl}</div>
+      ${p.insight?`<div class="pcard-insight"><strong>Pattern:</strong> ${p.insight}</div>`:''}
+    </div>
+  </div>`;
+}
+function buildPanel(panelId, badge, title, sub, people, noteHtml) {
+  const el = document.getElementById('p-'+panelId);
+  let html = `<div class="jpanel-hdr"><div class="jpanel-badge" style="background:${badge}">${title[0]}</div><div><div class="jpanel-title">${title}</div><div class="jpanel-sub">${sub}</div></div></div>`;
+  if(noteHtml) html += `<div class="note-box">${noteHtml}</div>`;
+  html += '<div class="person-cards">';
+  people.forEach((p,i)=>{ html += buildCard(i+1, p); });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+// ── DATA ──────────────────────────────────────────────────────
+const JD = {
+bpd: { badge:'#1e4a80', title:'Bellingham Police Department', sub:'Top 5 most-booked, 2023-2025', note:'', people: [
+  { name:'Ashley', n:13, yrs:['2023','2024','2025'],
+    desc:'Thirteen bookings dominated by Assault 3rd on a Law Enforcement Officer, Disorderly Conduct, and Criminal Trespass. Two consecutive-day bookings in July 2023. Multiple sentences alongside repeated PR releases. Charge severity decreases across 2025, with the final booking dismissed.',
+    insight:'Behavioral health crisis pattern. Repeated contacts in public spaces, physical altercations with officers, cycles of short holds and PR releases without apparent connection to sustained care.',
+    bks:[
+      {d:'2023-01-15',ag:'WASHINGTON STATE PATROL',ch:['DWLS 3RD DEGREE Failure to Appear (FTA)/FTC','BURGLARY 1ST','DISORDERLY CONDUCT'],disp:'Bail Bond',los:4},
+      {d:'2023-05-08',ag:'LYNDEN POLICE DEPARTMENT',ch:['DWLS 3RD DEGREE','ASSAULT 3RD/LE OFFICER','BURGLARY RESIDENTIAL','CRIMINAL TRESPASS 2ND'],disp:'Personal Recognizance',los:80},
+      {d:'2023-07-30',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['ASSAULT 3RD/LE OFFICER','DISORDERLY CONDUCT'],disp:'Book and Release',los:0},
+      {d:'2023-07-31',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['MAL MISCH 2ND','CRIMINAL TRESPASS 1ST','DISORDERLY CONDUCT'],disp:'Personal Recognizance',los:0},
+      {d:'2023-09-05',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['ASSAULT 3RD/LE OFFICER','ASSAULT 3RD/LE OFFICER/FTA','DISORDERLY CONDUCT'],disp:'Sentenced',los:24},
+      {d:'2023-10-13',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['ASSAULT 3RD/LE OFFICER/FTA'],disp:'Personal Recognizance',los:5},
+      {d:'2024-02-02',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['ASSAULT 3RD/LE OFFICER'],disp:'Personal Recognizance',los:1},
+      {d:'2024-02-14',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['ASSAULT 3RD/LE OFFICER/FTA','CRIMINAL TRESPASS 1ST/FTA'],disp:'Sentenced',los:21},
+      {d:'2024-04-14',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['CRIMINAL TRESPASS 2ND','DISORDERLY CONDUCT'],disp:'Personal Recognizance',los:3},
+      {d:'2024-07-02',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['DISORDERLY CONDUCT/FTA'],disp:'Book and Release',los:0},
+      {d:'2024-07-27',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['DISORDERLY CONDUCT'],disp:'Personal Recognizance',los:1},
+      {d:'2025-08-04',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['CRIMINAL TRESPASS 1ST','DISORDERLY CONDUCT'],disp:'Book and Release',los:0},
+      {d:'2025-08-10',ag:'WHATCOM PROSECUTOR',ch:['DISORDERLY CONDUCT','CRIMINAL TRESPASS 1ST/FTA'],disp:'Case Dismissed',los:37}
+    ]},
+  { name:'Jacob', n:13, yrs:['2023','2024','2025'],
+    desc:'A mixed pattern spanning serious charges (Felony DUI, Assault 3rd, Harassment) in 2023-2024 to frequent lower-level Bellingham contacts in 2025 including sitting/lying violations, obstruction, and trespass. Several large case-dismissed LOS values in 2023-2024 suggest extended pretrial holds.',
+    insight:'Pattern shifts across years from serious charges to high-frequency lower-level contacts. Large LOS values on dismissed cases (87d, 135d, 209d) indicate extended pretrial holds that ultimately did not result in conviction.',
+    bks:[
+      {d:'2023-07-15',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['HARASSMENT/FEL'],disp:'Case Dismissed',los:87},
+      {d:'2023-10-15',ag:'WASHINGTON STATE PATROL',ch:['DUI','DWLS 1ST DEGREE','DUI - FELONY','OPER VEH. W/OUT IGNITION INTER'],disp:'Case Dismissed',los:135},
+      {d:'2024-06-22',ag:'WA DEPT OF FISH & WILDLIFE',ch:['HUNT WHILE REVOKED 1ST'],disp:'Book and Release',los:0},
+      {d:'2024-07-02',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['ASSAULT 3RD','HARASSMENT','MAL MISCH 3RD'],disp:'Case Dismissed',los:209},
+      {d:'2025-01-31',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['TELEPHONE HARASSMENT'],disp:'Personal Recognizance',los:3},
+      {d:'2025-03-02',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['SITTING OR LYING ON PUBLIC SIDEWALKS'],disp:'Personal Recognizance',los:1},
+      {d:'2025-03-07',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['RESISTING ARREST','DISORDERLY CONDUCT'],disp:'Personal Recognizance',los:3},
+      {d:'2025-03-20',ag:'WASHINGTON STATE PATROL',ch:['CRIMINAL TRESPASS 2ND'],disp:'Book and Release',los:0},
+      {d:'2025-03-25',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['OBSTRUCT POLICE OFFICER','DISORDERLY CONDUCT'],disp:'Bail Bond',los:8},
+      {d:'2025-04-11',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['OBSTRUCT POLICE OFFICER'],disp:'Bail Bond',los:null},
+      {d:'2025-11-20',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND'],disp:'Bail Bond',los:1},
+      {d:'2025-12-13',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['TELEPHONE HARASSMENT'],disp:'Bail Bond',los:4},
+      {d:'2025-12-22',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['CRIMINAL TRESPASS 2ND'],disp:'Personal Recognizance',los:2}
+    ]},
+  { name:'Jordan', n:12, yrs:['2023','2024','2025'],
+    desc:'Burglary and theft cycling in 2023 (mostly book-and-release), a sentenced Lummi booking in 2024, then a shift entirely to DOC Detainers in 2025. Five of the last six bookings are DOC holds, each transporting to state custody. A clear local-to-state supervision pipeline.',
+    insight:'Classic DOC supervision pipeline. Local charges and book-and-release cycle in 2023, a conviction in 2024, and by 2025 every contact is a DOC Detainer. The local jail becomes a transit point in state supervision.',
+    bks:[
+      {d:'2023-01-02',ag:'LUMMI POLICE DEPARTMENT',ch:['POSSESSION OF CONTROLLED SUBSTANCE','BURGLARY RESIDENTIAL','BURGLARY 2ND/FTA','CRIMINAL TRESPASS 1ST/FTA'],disp:'Case Dismissed',los:105},
+      {d:'2023-08-25',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND','THEFT 1ST/SHOPLIFTING'],disp:'Book and Release',los:0},
+      {d:'2023-09-12',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND/FTA','OBSTRUCT POLICE OFFICER','THEFT 3RD'],disp:'Sentenced',los:23},
+      {d:'2023-11-17',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND','THEFT 3RD'],disp:'Book and Release',los:0},
+      {d:'2023-12-07',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND','THEFT 3RD'],disp:'Book and Release',los:0},
+      {d:'2023-12-23',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND/FTA'],disp:'Personal Recognizance',los:4},
+      {d:'2024-04-28',ag:'LUMMI POLICE DEPARTMENT',ch:['TRESPASS NON-RESIDENTIAL','POSSESSION OF CONTROLLED SUBSTANCE'],disp:'Sentenced',los:86},
+      {d:'2025-04-28',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['DOC DETAINER'],disp:'Transport to DOC',los:1},
+      {d:'2025-06-02',ag:'DEPT OF CORRECTIONS',ch:['DOC DETAINER'],disp:'Transport to DOC',los:1},
+      {d:'2025-07-30',ag:'DEPT OF CORRECTIONS',ch:['DOC DETAINER','THEFT 3RD','OBSTRUCT POLICE OFFICER','RESISTING ARREST'],disp:'Transport to DOC',los:5},
+      {d:'2025-09-06',ag:'DEPT OF CORRECTIONS',ch:['DOC DETAINER','SHOPLIFTING'],disp:'Sentenced',los:5},
+      {d:'2025-11-18',ag:'DEPT OF CORRECTIONS',ch:['DOC DETAINER','POSSESSION OF CONTROLLED SUBSTANCE','THEFT 3RD/FTA','RESISTING ARREST'],disp:'Sentenced',los:34}
+    ]},
+  { name:'Shannon', n:12, yrs:['2023','2025'],
+    desc:'Eight bookings in five months in late 2023, almost all book-and-release the same day on burglary and theft charges. A full 18-month gap in 2024 with no bookings recorded. Pattern resumes in 2025 with drug possession added to the charge mix.',
+    insight:'Survival crime cycling. Same-day book-and-release without intervention returns the person to identical circumstances. The 18-month 2024 gap is notable and unexplained by the data. Each 2025 booking shows more charge complexity.',
+    bks:[
+      {d:'2023-08-14',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND','THEFT 3RD'],disp:'Book and Release',los:0},
+      {d:'2023-09-24',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['THEFT 3RD/FTA','BURGLARY 2ND','THEFT 3RD'],disp:'Book and Release',los:0},
+      {d:'2023-10-11',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND'],disp:'Book and Release',los:0},
+      {d:'2023-10-13',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND','THEFT 3RD/FTA','OBSTRUCT POLICE OFFICER'],disp:'Book and Release',los:0},
+      {d:'2023-12-11',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['THEFT 3RD/FTA','OBSTRUCTING','SHOPLIFTING'],disp:'Book and Release',los:0},
+      {d:'2023-12-14',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND','CRIMINAL TRESPASS 1ST','THEFT 3RD'],disp:'Book and Release',los:0},
+      {d:'2023-12-19',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND','THEFT 3RD'],disp:'Book and Release',los:0},
+      {d:'2023-12-24',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND','CRIMINAL TRESPASS 1ST','THEFT 3RD'],disp:'Case Dismissed',los:169},
+      {d:'2025-04-11',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND'],disp:'Book and Release',los:null},
+      {d:'2025-05-21',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND/FTA','URINATING IN PUBLIC'],disp:'Personal Recognizance',los:0},
+      {d:'2025-06-11',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND/FTA','URINATING IN PUBLIC'],disp:'Sentenced',los:40},
+      {d:'2025-12-16',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['POSSESSION OF CONTROLLED SUBSTANCE','CRIMINAL TRESPASS 1ST/FTA'],disp:'Personal Recognizance',los:1}
+    ]},
+  { name:'Levi', n:11, yrs:['2023','2024','2025'],
+    desc:'Persistent burglary and retail theft cycling 2023-2024, mostly book-and-release. A significant 2024 assault sentence (78 days). A 2025 booking disposed as Release to Drug Court. Final 2025 booking sentenced.',
+    insight:'Property crime cycling with escalating severity. The Release to Drug Court disposition in May 2025 is notable as an intervention point. Whether it changed the trajectory is beyond what this data can show.',
+    bks:[
+      {d:'2023-01-16',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['MAL MISCH 2ND','BURGLARY 2ND','BURGLARY 2ND/FTA','THEFT 3RD','RETAIL THEFT'],disp:'Book and Release',los:0},
+      {d:'2023-09-06',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND','RETAIL THEFT'],disp:'Book and Release',los:0},
+      {d:'2023-09-26',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND/FTA','RETAIL THEFT'],disp:'Book and Release',los:0},
+      {d:'2023-10-07',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['RETAIL THEFT','THEFT 3RD'],disp:'Bail Bond',los:38},
+      {d:'2024-04-24',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND/FTA','CRIMINAL TRESPASS 1ST/FTA','RETAIL THEFT'],disp:'Bail Bond',los:35},
+      {d:'2024-06-12',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['ASSAULT 2ND'],disp:'Sentenced',los:78},
+      {d:'2024-10-22',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['THEFT 2ND > $750'],disp:'Book and Release',los:0},
+      {d:'2024-12-31',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND','THEFT 2ND','THEFT 3RD'],disp:'Book and Release',los:0},
+      {d:'2025-01-25',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND','BURGLARY 2ND/FTA','RETAIL THEFT 2ND','CRIMINAL IMPERSONATION 1ST'],disp:'Probable Cause Not Found',los:79},
+      {d:'2025-05-15',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND/FTA','THEFT 2ND/FTA','RETAIL THEFT'],disp:'Release to Drug Court',los:34},
+      {d:'2025-06-30',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['ASSAULT 4TH','BURGLARY 2ND/FTA','THEFT 2ND/FTA','RETAIL THEFT'],disp:'Sentenced',los:53}
+    ]}
+]},
+
+wcso: { badge:'#187880', title:'Whatcom County Sheriff\'s Office', sub:'Top 5 most-booked, 2023-2025', note:'', people: [
+  { name:'William', n:11, yrs:['2023','2024','2025'],
+    desc:'Theft charges in mid-2023, then DV protection order violations and assault through 2024-2025. Crosses multiple agencies including Ferndale PD. Consistent bail bond dispositions. Escalating from property crime to DV-related contact.',
+    insight:'Transition pattern from property crime to DV order violations. Multiple bail bond dispositions suggest the person can make bail but does not resolve underlying case conditions.',
+    bks:[
+      {d:'2023-06-02',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['THEFT 1ST > $5000'],disp:'Bail Bond',los:3},
+      {d:'2023-06-30',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['THEFT 1ST > $1500/FTA'],disp:'Bail Bond',los:3},
+      {d:'2023-09-28',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL NO CONTACT ORDER','VIOL NO CONTACT ORDER/DV'],disp:'Case Dismissed',los:4},
+      {d:'2024-01-07',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['ASSAULT 4TH'],disp:'Bail Bond',los:9},
+      {d:'2024-01-20',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL PROTECTION ORDER'],disp:'Bail Bond',los:4},
+      {d:'2024-08-24',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL NO CONTACT ORDER/DV','ASSAULT 4TH/FTA'],disp:'Bail Bond',los:9},
+      {d:'2024-11-18',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL PROTECTION ORDER/FTA','MAL MISCH 2ND/FTA','THEFT 1ST'],disp:'Bail Bond',los:7},
+      {d:'2025-01-16',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL DV PROT ORDER','HARASSMENT/FEL/FTA','OBSTRUCT POLICE OFFICER'],disp:'Case Dismissed',los:8},
+      {d:'2025-03-12',ag:'FERNDALE POLICE DEPARTMENT',ch:['DWLS 3RD DEGREE FTA/FTC','THEFT 3RD'],disp:'Bail Bond',los:1},
+      {d:'2025-04-14',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['ASSAULT 4TH','RESISTING ARREST'],disp:'Bail Bond',los:2},
+      {d:'2025-05-26',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['BURGLARY 2ND','CRIMINAL TRESPASS 2ND','THEFT 2ND'],disp:'Bail Bond',los:20}
+    ]},
+  { name:'Person B', n:10, yrs:['2023','2024','2025'],
+    desc:'Two quick 2023 contacts, then a sustained 2024 pattern of escalating DV charges. Assault 4th escalates to Violation DV Protection Order with Two Prior Convictions. A 180-day case dismissed LOS in 2025 indicates a very long pretrial hold.',
+    insight:'DV escalation pattern. Charges move up the statutory ladder across successive bookings. The 2025 booking with 180-day dismissed LOS represents significant pretrial incarceration without a conviction.',
+    bks:[
+      {d:'2023-05-21',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['ASSAULT 4TH'],disp:'Personal Recognizance',los:1},
+      {d:'2023-06-04',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL NO CONTACT ORDER'],disp:'Personal Recognizance',los:1},
+      {d:'2024-01-02',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['ASSAULT 4TH'],disp:'Bail Bond',los:1},
+      {d:'2024-06-05',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['ASSAULT 4TH'],disp:'Bail Bond',los:9},
+      {d:'2024-06-17',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL DV PROT ORDER'],disp:'Personal Recognizance',los:1},
+      {d:'2024-06-19',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL NO CONTACT ORDER','VIOL NO CONTACT ORDER/DV'],disp:'Bail Bond',los:13},
+      {d:'2024-07-07',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER'],disp:'Sentenced',los:19},
+      {d:'2024-08-06',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['VIOL DV PROT W/TWO PREV CONV'],disp:'Bail Bond',los:28},
+      {d:'2024-09-13',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['ASSAULT 4TH'],disp:'Bail Bond',los:7},
+      {d:'2025-03-01',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL NO CONTACT ORDER/DV','VIOL PROTECTION ORDER'],disp:'Case Dismissed',los:180}
+    ]},
+  { name:'Person C', n:9, yrs:['2023','2024','2025'],
+    desc:'DV contact pattern with mostly short holds, frequent PR and bail bond dispositions. A 46-day case dismissed in January 2025. Short stays across most bookings suggest this person can make bail or is released on recognizance but continues to have repeat contacts.',
+    insight:'Persistent DV order contact pattern. Mostly 1-3 day holds, rapid cycling with no apparent interruption across three years.',
+    bks:[
+      {d:'2023-06-30',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['ASSAULT 2ND','MAL MISCH 3RD'],disp:'Bail Bond',los:2},
+      {d:'2023-10-01',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['ASSAULT 4TH'],disp:'Personal Recognizance',los:1},
+      {d:'2023-11-20',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL DV PROT ORDER','MAL MISCH 2ND','THEFT 3RD'],disp:'Bail Bond',los:1},
+      {d:'2023-12-02',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL NO CONTACT ORDER/DV'],disp:'Personal Recognizance',los:2},
+      {d:'2024-06-16',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL PROTECTION ORDER','OBSTRUCT POLICE OFFICER','FALSE STATEMENT'],disp:'Personal Recognizance',los:1},
+      {d:'2024-11-18',ag:'WHATCOM PROSECUTOR',ch:['VIOL NO CONTACT ORDER/DV','VIOL DV PROT ORDER','HIT/RUN UNATTENDED'],disp:'Bail Bond',los:3},
+      {d:'2025-01-09',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL NO CONTACT ORDER/DV','DWLS 3RD DEGREE','VIOL PROTECTION ORDER'],disp:'Case Dismissed',los:46},
+      {d:'2025-06-05',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['HIT/RUN UNATTENDED VEHICLE','MAL MISCH 2ND'],disp:'Personal Recognizance',los:1},
+      {d:'2025-06-07',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['SHOPLIFTING'],disp:'Bail Bond',los:1}
+    ]},
+  { name:'Person D', n:8, yrs:['2023','2024','2025'],
+    desc:'DV protection order violations with weapon possession, escalating through 2023-2024. A June 2025 booking disposed as Released to Treatment after 145 days, a notable intervention point at the end of the record.',
+    insight:'DV contact with weapon charges. Escalating legal situation across 2023-2024. The 145-day hold ending in Released to Treatment in 2025 may represent a significant intervention.',
+    bks:[
+      {d:'2023-02-24',ag:'WASHINGTON STATE PATROL',ch:['VIOL NO CONTACT ORDER'],disp:'Bail Bond',los:2},
+      {d:'2023-04-10',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL DV PROT ORDER/FTA','POSS DANGEROUS WEAPON/FTA','VIOL PROTECTION ORDER'],disp:'Personal Recognizance',los:38},
+      {d:'2023-06-20',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['PROB/PAROLE VIOL','VIOL PROTECTION ORDER/DV','ASSAULT 4TH'],disp:'Sentenced',los:29},
+      {d:'2023-11-04',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['ASSAULT 4TH'],disp:'Bail Bond',los:3},
+      {d:'2023-12-31',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL NO CONTACT ORDER/FTA','VIOL PROTECTION ORDER','VIOL DV PROT ORDER'],disp:'Bail Bond',los:31},
+      {d:'2024-06-17',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL PROTECTION ORDER','VIOL DV PROT ORDER/FTA','ASSAULT 4TH'],disp:'Bail Bond',los:26},
+      {d:'2025-04-14',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['ASSAULT 4TH/FTA'],disp:'Sentenced',los:1},
+      {d:'2025-06-12',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['ASSAULT 4TH/FTA'],disp:'Released to Treatment',los:145}
+    ]},
+  { name:'Person E', n:8, yrs:['2023','2024','2025'],
+    desc:'DUI and assault mix across three years and multiple agencies. License escalates from DWLS 2nd to ignition interlock violations. DV protection order appears in 2024 alongside the DUI pattern.',
+    insight:'DUI plus DV plus escalating license issues. Multiple distinct legal situations (DUI recidivism, DV contact, traffic charges) occurring simultaneously.',
+    bks:[
+      {d:'2023-03-02',ag:'WASHINGTON STATE PATROL',ch:['DUI','OBSTRUCT POLICE OFFICER','RESISTING ARREST'],disp:'Personal Recognizance',los:1},
+      {d:'2023-07-01',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['ASSAULT 4TH'],disp:'Personal Recognizance',los:2},
+      {d:'2023-11-21',ag:'WASHINGTON STATE PATROL',ch:['DUI','ASSAULT 4TH/FTA','OBSTRUCT PUBLIC SERVANT/FTA'],disp:'Personal Recognizance',los:1},
+      {d:'2024-06-13',ag:'UNKNOWN',ch:['DWLS 2ND DEGREE','DUI','ASSAULT 4TH'],disp:'Bail Bond',los:2},
+      {d:'2024-07-05',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL DV PROT ORDER'],disp:'Bail Bond',los:3},
+      {d:'2024-07-13',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['DWLS 2ND DEGREE','DUI','RESISTING ARREST'],disp:'Bail Bond',los:5},
+      {d:'2024-11-30',ag:'LYNDEN POLICE DEPARTMENT',ch:['OBSTRUCT POLICE OFFICER','DWLS 2ND DEGREE','OPER VEH. W/OUT IGNITION INTER'],disp:'Bail Bond',los:17},
+      {d:'2025-05-13',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['ASSAULT 4TH'],disp:'Sentenced',los:0}
+    ]}
+]},
+
+fpd: { badge:'#286040', title:'Ferndale Police Department', sub:'Top 5 most-booked, 2023-2025', note:'', people: [
+  { name:'Person A', n:9, yrs:['2023','2024','2025'],
+    desc:'DV protection order violations escalating in severity, with charges from both Bellingham PD (Assault 4th) and Ferndale PD (protection order violations). Sentenced multiple times. December 2025 booking on 48-day hold suggests an ongoing serious case.',
+    insight:'DV order violation escalation across jurisdictions. Each Ferndale booking brings more serious charges or additional FTA counts from prior orders.',
+    bks:[
+      {d:'2023-12-26',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['ASSAULT 4TH'],disp:'Personal Recognizance',los:1},
+      {d:'2024-02-21',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['ASSAULT 4TH/FTA'],disp:'Sentenced',los:16},
+      {d:'2024-06-30',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['ASSAULT 4TH/FTA'],disp:'Personal Recognizance',los:1},
+      {d:'2024-10-11',ag:'FERNDALE POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER','ASSAULT 4TH/FTA','THEFT 3RD/FTA'],disp:'Personal Recognizance',los:10},
+      {d:'2024-11-26',ag:'FERNDALE POLICE DEPARTMENT',ch:['VIOL PROTECTION ORDER/FTA'],disp:'Personal Recognizance',los:7},
+      {d:'2025-01-29',ag:'FERNDALE POLICE DEPARTMENT',ch:['VIOL PROTECTION ORDER/FTA','THEFT 3RD/FTA'],disp:'Sentenced',los:7},
+      {d:'2025-02-28',ag:'FERNDALE POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER'],disp:'Sentenced',los:18},
+      {d:'2025-05-11',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER','VIOL DV PROT ORDER','PROB/PAROLE VIOL'],disp:'Sentenced',los:75},
+      {d:'2025-12-14',ag:'FERNDALE POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER','VIOL PROTECTION ORDER/DV'],disp:'Bail Bond',los:48}
+    ]},
+  { name:'Person B', n:8, yrs:['2023','2024','2025'],
+    desc:'DUI and assault pattern. Two quick same-day DUI releases in late 2023, then assault and escape charges in 2024-2025. Driving charges escalate with DWLS 2nd and ignition interlock violations appearing alongside DUI in later bookings.',
+    insight:'DUI recidivism with escalating driving and assault charges. Each contact adds complexity.',
+    bks:[
+      {d:'2023-10-14',ag:'LYNDEN POLICE DEPARTMENT',ch:['ASSAULT 2ND','HARASSMENT/FEL'],disp:'Bail Bond',los:3},
+      {d:'2023-12-30',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['DUI'],disp:'Personal Recognizance',los:0},
+      {d:'2024-10-13',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['DUI'],disp:'Sentenced',los:0},
+      {d:'2024-12-24',ag:'FERNDALE POLICE DEPARTMENT',ch:['ASSAULT 4TH','ESCAPE 3RD'],disp:'Bail Bond',los:3},
+      {d:'2025-03-14',ag:'FERNDALE POLICE DEPARTMENT',ch:['PROB/PAROLE VIOL'],disp:'Bail Bond',los:0},
+      {d:'2025-04-24',ag:'FERNDALE POLICE DEPARTMENT',ch:['ASSAULT 4TH/FTA'],disp:'Bail Bond',los:0},
+      {d:'2025-10-03',ag:'WASHINGTON STATE PATROL',ch:['DWLS 2ND DEGREE','ASSAULT 4TH/FTA','ESCAPE 3RD/FTA'],disp:'Case Dismissed',los:27},
+      {d:'2025-12-05',ag:'WASHINGTON STATE PATROL',ch:['VIOL NO CONTACT ORDER','DWLS 3RD DEGREE','OPER VEH. W/OUT IGNITION INTER'],disp:'Sentenced',los:42}
+    ]},
+  { name:'Person C', n:8, yrs:['2024','2025'],
+    desc:'Assault 4th and DV protection order pattern starting mid-2024, spreading across Ferndale PD, Whatcom SO, and Lummi PD. Mostly short holds with PR or sentenced dispositions.',
+    insight:'DV contact pattern beginning 2024 and accelerating through 2025, with cross-jurisdiction bookings.',
+    bks:[
+      {d:'2024-09-03',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['ASSAULT 4TH','INTERFERE W/REPORT OF DV'],disp:'Personal Recognizance',los:1},
+      {d:'2024-09-27',ag:'FERNDALE POLICE DEPARTMENT',ch:['ASSAULT 4TH'],disp:'Time Completed',los:1},
+      {d:'2024-12-20',ag:'FERNDALE POLICE DEPARTMENT',ch:['VIOL PROTECTION ORDER/FTA'],disp:'Bail Bond',los:0},
+      {d:'2025-01-10',ag:'FERNDALE POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER/FTC'],disp:'Bail Bond',los:0},
+      {d:'2025-02-07',ag:'FERNDALE POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER/DV','ASSAULT 4TH'],disp:'Sentenced',los:0},
+      {d:'2025-03-28',ag:'LUMMI POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER','DWLS 3RD DEGREE','VIOL PROTECTION ORDER'],disp:'Personal Recognizance',los:6},
+      {d:'2025-07-07',ag:'LUMMI POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER/FTA'],disp:'Personal Recognizance',los:3},
+      {d:'2025-07-11',ag:'FERNDALE POLICE DEPARTMENT',ch:['ASSAULT 4TH'],disp:'Sentenced',los:null}
+    ]},
+  { name:'Person D', n:8, yrs:['2024','2025'],
+    desc:'DV protection order violations and property crime. A November 2024 booking on serious property charges (Malicious Mischief 1st, Burglary 2nd) with a 49-day hold. Ferndale PD contacts continue through 2025 on DV orders.',
+    insight:'Mixed property crime and DV pattern. The large 49-day hold in November 2024 reflects the seriousness of the property charges even as DV orders dominate subsequent contacts.',
+    bks:[
+      {d:'2024-11-03',ag:'FERNDALE POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER'],disp:'Personal Recognizance',los:2},
+      {d:'2024-11-17',ag:'LUMMI POLICE DEPARTMENT',ch:['OBSTRUCT POLICE OFFICER','RESISTING ARREST'],disp:'Book and Release',los:0},
+      {d:'2024-11-18',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['MAL MISCH 1ST >$5000','BURGLARY 2ND','THEFT 3RD'],disp:'Bail Bond',los:49},
+      {d:'2025-04-15',ag:'FERNDALE POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER/DV','VIOL NO CONTACT ORDER/FTA'],disp:'Personal Recognizance',los:7},
+      {d:'2025-04-27',ag:'FERNDALE POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER'],disp:'Sentenced',los:2},
+      {d:'2025-07-24',ag:'FERNDALE POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER','OBSTRUCT PUBLIC SERVANT/FTA'],disp:'Personal Recognizance',los:5},
+      {d:'2025-08-21',ag:'FERNDALE POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER','RESISTING ARREST'],disp:'Sentenced',los:19},
+      {d:'2025-12-04',ag:'LYNDEN POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER','OBSTRUCT PUBLIC SERVANT/FTA','RESISTING ARREST'],disp:'Bail Bond',los:13}
+    ]},
+  { name:'Person E', n:7, yrs:['2023','2024','2025'],
+    desc:'Reckless driving and stolen vehicle pattern crossing Ferndale, Lummi, and Bellingham. Two significant sentences (44 days in 2023 reckless/assault, 88 days in 2024 for stolen vehicle). A July 2025 booking adds DUI and FTA warrants to the charge mix.',
+    insight:'Driving and property crime across multiple jurisdictions. Long sentences in 2023 and 2024 have not resolved the pattern.',
+    bks:[
+      {d:'2023-07-05',ag:'FERNDALE POLICE DEPARTMENT',ch:['RECKLESS DRIVING','ASSAULT 2ND'],disp:'Personal Recognizance',los:44},
+      {d:'2023-12-14',ag:'LUMMI POLICE DEPARTMENT',ch:['RECKLESS DRIVING','POSSESSION OF STOLEN VEHICLE'],disp:'Bail Bond',los:5},
+      {d:'2024-02-08',ag:'FERNDALE POLICE DEPARTMENT',ch:['POSSESSION OF STOLEN VEHICLE'],disp:'Bail Bond',los:0},
+      {d:'2024-07-05',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['DWLS 3RD DEGREE','ATTEMPTING ELUDE','RECKLESS DRIVING'],disp:'Bail Bond',los:1},
+      {d:'2024-09-13',ag:'LUMMI POLICE DEPARTMENT',ch:['RECKLESS DRIVING','POSSESSION OF STOLEN VEHICLE','TAKE MV W/O PERMISSION'],disp:'Sentenced',los:88},
+      {d:'2025-07-10',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['DWLS 3RD DEGREE','RECKLESS DRIVING','DUI','ASSAULT 2ND/FTA'],disp:'Release to Pay Fines',los:4},
+      {d:'2025-07-23',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['ASSAULT 2ND/FTA','ASSAULT 4TH/FTA','POSS STOLEN FIREARM'],disp:'Sentenced',los:34}
+    ]}
+]},
+
+lpd: { badge:'#682880', title:'Lynden Police Department', sub:'Top 5 most-booked, 2023-2025', note:'', people: [
+  { name:'Devan', n:11, yrs:['2023','2024','2025'],
+    desc:'DV order violations escalating from Assault 4th and DWLS in early 2023 to Violation DV Protection Order with Two Prior Convictions in 2024. Moves into DOC supervision by late 2024. A 185-day hold on a DOC Detainer in fall 2024. Final 2025 booking is a DOC transport.',
+    insight:'DV escalation to DOC supervision. Washington statute escalates DV protection order charges with each prior conviction. This person reached the highest tier by 2024. DOC supervision now drives all contacts.',
+    bks:[
+      {d:'2023-02-07',ag:'BLAINE POLICE DEPARTMENT',ch:['DWLS 3RD DEGREE','PROB/PAROLE VIOL','ASSAULT 4TH'],disp:'Release to Pay Fines',los:10},
+      {d:'2023-05-10',ag:'LYNDEN POLICE DEPARTMENT',ch:['ASSAULT 4TH','INTERFERE W/REPORT OF DV','BURGLARY RESIDENTIAL'],disp:'Bail Bond',los:4},
+      {d:'2023-06-21',ag:'LYNDEN POLICE DEPARTMENT',ch:['ASSAULT 4TH/FTA','BURGLARY 1ST'],disp:'Sentenced',los:106},
+      {d:'2023-10-31',ag:'LYNDEN POLICE DEPARTMENT',ch:['DWLS 3RD DEGREE','OPER VEH. W/OUT IGNITION INTER','VIOL NO CONTACT ORDER'],disp:'Personal Recognizance',los:2},
+      {d:'2024-01-13',ag:'LUMMI POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER','VIOL ANTIHARASSMENT ORDR/FTA'],disp:'Bail Bond',los:15},
+      {d:'2024-02-06',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL PROTECTION ORDER'],disp:'Bail Bond',los:12},
+      {d:'2024-03-16',ag:'UNKNOWN',ch:['VIOL NO CONTACT ORDER/DV','VIOL DV PROT ORDER','VIOL DV PROT ORDER/FTA'],disp:'Sentenced',los:31},
+      {d:'2024-04-22',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL NO CONTACT ORDER/DV','VIOL ANTIHARASSMENT ORDR','MAL MISCH 3RD'],disp:'Bail Bond',los:17},
+      {d:'2024-05-16',ag:'WHATCOM PROSECUTOR',ch:['VIOL PROTECTION ORDER','VIOL DV PROT ORDER W/ASLT','VIOL DV PROT W/TWO PREV CONV'],disp:'Bail Bond',los:56},
+      {d:'2024-09-30',ag:'DEPT OF CORRECTIONS',ch:['DOC DETAINER','VIOL PROTECTION ORDER/FTA','OP VEH W/O IGNITION INTERLK','VIOL DV PROT ORDER W/ASLT'],disp:'Transport to DOC',los:185},
+      {d:'2025-11-28',ag:'DEPT OF CORRECTIONS',ch:['DOC DETAINER'],disp:'Transport to DOC',los:null}
+    ]},
+  { name:'Person B', n:10, yrs:['2023','2024','2025'],
+    desc:'Theft 2nd FTA warrants cycling alongside DWLS and stolen property charges. Mostly short holds, mostly bail bond or book-and-release. Pattern persists across all three years without apparent resolution.',
+    insight:'Accumulated FTA warrant cycling. The same Theft 2nd/FTA charge appears across multiple years without resolution, each time producing a new booking.',
+    bks:[
+      {d:'2023-09-06',ag:'LYNDEN POLICE DEPARTMENT',ch:['THEFT 2ND/FTA'],disp:'Book and Release',los:0},
+      {d:'2023-11-14',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['DWLS 3RD DEGREE FTA/FTC','THEFT 2ND/FTA'],disp:'Book and Release',los:0},
+      {d:'2024-02-07',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['DWLS 3RD DEGREE FTA/FTC','DWLS 3RD DEGREE','THEFT 2ND/FTA'],disp:'Bail Bond',los:1},
+      {d:'2024-02-15',ag:'WHATCOM PROSECUTOR',ch:['DWLS 3RD DEGREE','THEFT 2ND','POSSESSION OF STOLEN VEHICLE'],disp:'Case Dismissed',los:2},
+      {d:'2024-07-02',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['THEFT 2ND/FTA','POSSESSION OF STOLEN VEHICLE'],disp:'Bail Bond',los:2},
+      {d:'2024-12-18',ag:'LYNDEN POLICE DEPARTMENT',ch:['THEFT 2ND/FTA','POSSESSION OF STOLEN VEHICLE'],disp:'Bail Bond',los:5},
+      {d:'2025-01-04',ag:'LYNDEN POLICE DEPARTMENT',ch:['THEFT 2ND/FTA','POSSESSION OF STOLEN VEHICLE'],disp:'Bail Bond',los:3},
+      {d:'2025-04-06',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['THEFT 2ND','POSS STOLEN PROP 2ND','FORGERY'],disp:'Bail Bond',los:4},
+      {d:'2025-07-09',ag:'LUMMI POLICE DEPARTMENT',ch:['DWLS 3RD DEGREE FTA/FTC'],disp:'Sentenced',los:0},
+      {d:'2025-07-16',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['POSS STOLEN PROP 2ND','FORGERY'],disp:'Book and Release',los:0}
+    ]},
+  { name:'Person C', n:5, yrs:['2024','2025'],
+    desc:'Property crime and vehicle-related charges with mostly 0-1 day holds. All bookings result in bail bond or PR. Pattern involves stolen property and DWLS charges across Lynden, Bellingham, Ferndale, and Whatcom SO.',
+    insight:'Property crime and vehicle theft cycling with very short holds and consistent bail bond resolutions.',
+    bks:[
+      {d:'2024-12-05',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['THEFT 1ST > $5000','POSSESSION OF STOLEN VEHICLE'],disp:'Bail Bond',los:1},
+      {d:'2025-02-13',ag:'LYNDEN POLICE DEPARTMENT',ch:['DWLS 3RD DEGREE','THEFT 3RD/FTA'],disp:'Personal Recognizance',los:1},
+      {d:'2025-06-16',ag:'LYNDEN POLICE DEPARTMENT',ch:['DWLS 3RD DEGREE FTA/FTC','POSS STOLEN PROP 2ND'],disp:'Personal Recognizance',los:1},
+      {d:'2025-09-25',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['POSS STOLEN PROP 1ST>$5000','RETAIL THEFT 2ND','TRAFFICKING STOLEN PROPERTY'],disp:'Bail Bond',los:1},
+      {d:'2025-10-10',ag:'FERNDALE POLICE DEPARTMENT',ch:['THEFT 3RD'],disp:'Bail Bond',los:0}
+    ]},
+  { name:'Person D', n:5, yrs:['2025'],
+    desc:'Five Lynden PD bookings all in 2025 on DV assault charges. Charges include Assault 4th DV with Prior Conviction, suggesting a history predating this data window. Stays range from 2 to 33 days.',
+    insight:'DV assault pattern appearing entirely in 2025 with escalating charge severity. Prior conviction language indicates this person has a DV history predating our 2023 window.',
+    bks:[
+      {d:'2025-02-27',ag:'LYNDEN POLICE DEPARTMENT',ch:['ASSAULT 4TH DV PRIOR CONVICTION','INTERFERE W/REPORT OF DV'],disp:'Personal Recognizance',los:5},
+      {d:'2025-06-15',ag:'LYNDEN POLICE DEPARTMENT',ch:['ASSAULT 4TH','INTERFERE W/REPORT OF DV'],disp:'Bail Bond',los:2},
+      {d:'2025-09-26',ag:'LYNDEN POLICE DEPARTMENT',ch:['ASSAULT 4TH DV PRIOR CONVICTION'],disp:'Bail Bond',los:33},
+      {d:'2025-11-01',ag:'LYNDEN POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER'],disp:'Bail Bond',los:2},
+      {d:'2025-11-05',ag:'LYNDEN POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER/DV','VIOL PROTECTION ORDER','ASSAULT 4TH'],disp:'Sentenced',los:13}
+    ]},
+  { name:'Person E', n:4, yrs:['2023','2024','2025'],
+    desc:'DUI and reckless driving pattern. Early contacts in 2023 are brief (0-1 day). By 2024-2025, the DUI has produced significant consequences including Physical Control charge and DWLS 2nd, resulting in longer sentences.',
+    insight:'DUI escalation from brief early contacts to longer sentenced holds as driving-related consequences compound.',
+    bks:[
+      {d:'2023-04-15',ag:'LYNDEN POLICE DEPARTMENT',ch:['HIT AND RUN ATTENDED VEHICLE','RECKLESS DRIVING','DUI'],disp:'Bail Bond',los:0},
+      {d:'2023-05-12',ag:'WASHINGTON STATE PATROL',ch:['RECKLESS DRIVING','DUI'],disp:'Bail Bond',los:1},
+      {d:'2024-10-31',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['PHYSICAL CONTROL'],disp:'Sentenced',los:25},
+      {d:'2025-05-25',ag:'BLAINE POLICE DEPARTMENT',ch:['DWLS 2ND DEGREE','HIT/RUN UNATTENDED','RECKLESS DRIVING'],disp:'Sentenced',los:18}
+    ]}
+]},
+
+blaine: { badge:'#b03030', title:'Blaine Police Department', sub:'Top 5 most-booked, 2023-2025', note:'', people: [
+  { name:'Person A', n:8, yrs:['2023','2024','2025'],
+    desc:'Malicious mischief and protection order violation pattern. Multiple sentences. A Released to Treatment disposition in August 2025 may represent a shift.',
+    insight:'Property damage and protection order cycling with consistent sentencing. The 2025 Released to Treatment disposition is the first indication of a services-based response in this record.',
+    bks:[
+      {d:'2023-02-21',ag:'BLAINE POLICE DEPARTMENT',ch:['MAL MISCH 3RD <$750','VEHICLE PROWL 1ST'],disp:'Personal Recognizance',los:2},
+      {d:'2023-03-10',ag:'BLAINE POLICE DEPARTMENT',ch:['VIOL PROTECTION ORDER'],disp:'Sentenced',los:4},
+      {d:'2023-06-26',ag:'BLAINE POLICE DEPARTMENT',ch:['MAL MISCH 3RD >$50/FTA'],disp:'Sentenced',los:24},
+      {d:'2024-10-03',ag:'OTHER WA COUNTY',ch:['MAL MISCH 2ND >$750'],disp:'Transport to other County',los:1},
+      {d:'2024-11-04',ag:'BLAINE POLICE DEPARTMENT',ch:['ASSAULT 4TH','MAL MISCH 3RD','MAL MISCH 3RD <$50/FTA'],disp:'Sentenced',los:36},
+      {d:'2025-01-08',ag:'BLAINE POLICE DEPARTMENT',ch:['VIOL PROTECTION ORDER'],disp:'Sentenced',los:20},
+      {d:'2025-07-04',ag:'BLAINE POLICE DEPARTMENT',ch:['ASSAULT 4TH/FTA','THEFT 3RD/FTA'],disp:'Sentenced',los:12},
+      {d:'2025-08-21',ag:'BLAINE POLICE DEPARTMENT',ch:['MAL MISCH 2ND >$750','RESISTING ARREST'],disp:'Released to Treatment',los:null}
+    ]},
+  { name:'Person B', n:6, yrs:['2023','2024','2025'],
+    desc:'DV protection order pattern with very long holds. A 65-day hold in 2023, 47-day sentenced in 2024, and 96-day hold in 2025. Charges involve interference with DV reporting and criminal mistreatment.',
+    insight:'Serious DV pattern with long pretrial holds. The 96-day bail bond hold in 2025 represents significant pretrial incarceration.',
+    bks:[
+      {d:'2023-03-08',ag:'BLAINE POLICE DEPARTMENT',ch:['VIOL PROTECTION ORDER','VIOL ANTIHARASSMENT ORDR/FTA'],disp:'Bail Bond',los:65},
+      {d:'2024-03-18',ag:'WHATCOM PROSECUTOR',ch:['VIOL DV PROT ORDER'],disp:'Sentenced',los:1},
+      {d:'2024-05-10',ag:'WHATCOM PROSECUTOR',ch:['VIOL PROTECTION ORDER'],disp:'Sentenced',los:0},
+      {d:'2024-07-22',ag:'BLAINE POLICE DEPARTMENT',ch:['ASSAULT 4TH','INTERFERE W/REPORT OF DV','CRIM MISTREATMENT 4TH'],disp:'Personal Recognizance',los:1},
+      {d:'2024-08-22',ag:'BLAINE POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER','INTERFERE W/REPORT OF DV','RESISTING ARREST'],disp:'Sentenced',los:47},
+      {d:'2025-08-10',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER/DV'],disp:'Bail Bond',los:96}
+    ]},
+  { name:'Person C', n:6, yrs:['2023','2024','2025'],
+    desc:'DWLS and identity theft pattern with some eluding. A 2025 warrant quashed booking. Charges cross Blaine PD, Lynden PD, and Whatcom SO.',
+    insight:'License-related charges compounded by identity theft. The warrant quash in 2025 is an unusual disposition indicating the warrant was resolved without a full booking.',
+    bks:[
+      {d:'2023-08-07',ag:'BLAINE POLICE DEPARTMENT',ch:['DWLS 3RD DEGREE FTA/FTC','DWLS 3RD DEGREE','OPER VEH. W/OUT IGNITION INTER'],disp:'Bail Bond',los:7},
+      {d:'2024-03-29',ag:'BLAINE POLICE DEPARTMENT',ch:['DWLS 3RD DEGREE','IDENTITY THEFT','CRIMINAL TRESPASS 2ND'],disp:'Sentenced',los:18},
+      {d:'2024-08-24',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['OPER VEH. W/OUT IGNITION INTER','IDENTITY THEFT 2ND/FTA'],disp:'Bail Bond',los:0},
+      {d:'2025-03-23',ag:'LYNDEN POLICE DEPARTMENT',ch:['DWLS 3RD DEGREE FTA/FTC','DWLS 2ND DEGREE','OPER VEH. W/OUT IGNITION INTER'],disp:'Personal Recognizance',los:2},
+      {d:'2025-04-22',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['ROBBERY 2ND/FTA'],disp:'Warrant Quashed',los:0},
+      {d:'2025-12-15',ag:'UNKNOWN',ch:['DWLS 3RD DEGREE FTA/FTC','SHOPLIFTING','CRIMINAL TRESPASS'],disp:'Sentenced',los:24}
+    ]},
+  { name:'Person D', n:6, yrs:['2023','2025'],
+    desc:'Disorderly conduct and harassment pattern in Blaine. Gap in 2024. Returns in 2025 with more frequent contacts and escalating to assault charges. Final 2025 booking includes lewd acts.',
+    insight:'Behavioral health-adjacent disorderly conduct pattern. No 2024 contacts. 2025 pattern shows escalation in frequency and charge severity.',
+    bks:[
+      {d:'2023-11-26',ag:'BLAINE POLICE DEPARTMENT',ch:['DISORDERLY CONDUCT','HARASSMENT','HARASSMENT/FEL'],disp:'Bail Bond',los:1},
+      {d:'2025-04-01',ag:'BLAINE POLICE DEPARTMENT',ch:['CRIMINAL TRESPASS 1ST'],disp:'Bail Bond',los:2},
+      {d:'2025-04-21',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['DISORDERLY CONDUCT'],disp:'Personal Recognizance',los:1},
+      {d:'2025-04-24',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['CRIMINAL TRESPASS 2ND'],disp:'Personal Recognizance',los:1},
+      {d:'2025-12-13',ag:'BLAINE POLICE DEPARTMENT',ch:['ASSAULT 4TH','HARASSMENT/FEL','DISORDERLY CONDUCT'],disp:'Personal Recognizance',los:2},
+      {d:'2025-12-20',ag:'BLAINE POLICE DEPARTMENT',ch:['DISORDERLY CONDUCT','RESISTING ARREST','LEWD ACTS'],disp:'Sentenced',los:24}
+    ]},
+  { name:'Person E', n:6, yrs:['2024','2025'],
+    desc:'DV protection order violations with drug paraphernalia and weapons charges. Six bookings in 15 months, consistently sentenced. Pattern of driving-adjacent charges (refusing to comply, resisting) alongside DV orders.',
+    insight:'DV protection order cycling with escalating severity and drug involvement. Consistent sentencing has not resolved the pattern.',
+    bks:[
+      {d:'2024-09-08',ag:'BLAINE POLICE DEPARTMENT',ch:['VIOL PROTECTION ORDER'],disp:'Personal Recognizance',los:0},
+      {d:'2025-01-08',ag:'BLAINE POLICE DEPARTMENT',ch:['VIOL PROTECTION ORDER/FTA','POSS DRUG PARAPHERNALIA/FTA','CRIMINAL TRESPASS'],disp:'Personal Recognizance',los:6},
+      {d:'2025-01-26',ag:'BLAINE POLICE DEPARTMENT',ch:['VIOL PROTECTION ORDER','HARASSMENT','HARASSMENT/FEL'],disp:'Sentenced',los:23},
+      {d:'2025-02-23',ag:'LYNDEN POLICE DEPARTMENT',ch:['VEH OPR-REFUSE COMPLY POLICE','RESISTING PUBLIC OFFICERS'],disp:'Personal Recognizance',los:2},
+      {d:'2025-03-09',ag:'BLAINE POLICE DEPARTMENT',ch:['VIOL PROTECTION ORDER','CARRY/EXHIBIT/DRAW WEAPON'],disp:'Sentenced',los:16},
+      {d:'2025-07-22',ag:'BLAINE POLICE DEPARTMENT',ch:['RESISTING ARREST','VIOL PROTECTION ORDER','POSSESSION OF CONTROLLED SUBSTANCE'],disp:'Sentenced',los:28}
+    ]}
+]},
+
+everson: { badge:'#c87820', title:'Everson / Nooksack Police Department', sub:'Top 5 most-booked, 2023-2025', note:'', people: [
+  { name:'Person A', n:10, yrs:['2023','2024'],
+    desc:'DV no-contact order violations dominating 2023 contacts, with multiple case-dismissed outcomes on long holds. An Assault 2nd booking in September 2024 held 191 days and dismissed. No 2025 bookings in the record.',
+    insight:'Persistent DV order violations with frequent case dismissals on long holds. The 191-day dismissed hold for Assault 2nd in 2024 represents significant pretrial incarceration without a conviction.',
+    bks:[
+      {d:'2023-03-19',ag:'EVERSON POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER','OBSTRUCT POLICE OFFICER'],disp:'Personal Recognizance',los:2},
+      {d:'2023-03-21',ag:'EVERSON POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER','VIOL DV PROT ORDER','OBSTRUCT POLICE OFFICER'],disp:'Personal Recognizance',los:14},
+      {d:'2023-04-15',ag:'LYNDEN POLICE DEPARTMENT',ch:['THEFT 3RD'],disp:'Book and Release',los:0},
+      {d:'2023-04-16',ag:'EVERSON POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER','VIOL PROTECTION ORDER','OBSTRUCT POLICE OFFICER'],disp:'Case Dismissed',los:23},
+      {d:'2023-05-16',ag:'BLAINE POLICE DEPARTMENT',ch:['NO VALID OPER LICENSE','DUI','HARASSMENT','CRIMINAL TRESPASS'],disp:'Case Dismissed',los:141},
+      {d:'2023-10-15',ag:'EVERSON POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER','OBSTRUCT POLICE OFFICER'],disp:'Personal Recognizance',los:9},
+      {d:'2023-10-24',ag:'EVERSON POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER/DV'],disp:'Case Dismissed',los:14},
+      {d:'2024-03-09',ag:'LYNDEN POLICE DEPARTMENT',ch:['ASSAULT 4TH','MAL MISCH 3RD <$750'],disp:'Case Dismissed',los:94},
+      {d:'2024-08-03',ag:'EVERSON POLICE DEPARTMENT',ch:['CRIMINAL TRESPASS 1ST','THEFT 2ND','OBSTRUCT POLICE OFFICER'],disp:'Book and Release',los:0},
+      {d:'2024-09-10',ag:'EVERSON POLICE DEPARTMENT',ch:['ASSAULT 2ND'],disp:'Case Dismissed',los:191}
+    ]},
+  { name:'Person B', n:8, yrs:['2023','2024','2025'],
+    desc:'DV protection order violations escalating in severity and stay length. 2023 contacts are brief. By 2025, single bookings result in 75 and 107-day holds. The pattern shows progressive charge severity alongside progressively longer incarceration.',
+    insight:'DV order escalation with dramatically increasing LOS. The 107-day hold in July 2025 on Personal Recognizance suggests a complex pretrial situation.',
+    bks:[
+      {d:'2023-06-26',ag:'EVERSON POLICE DEPARTMENT',ch:['ASSAULT 4TH'],disp:'Personal Recognizance',los:1},
+      {d:'2023-12-13',ag:'EVERSON POLICE DEPARTMENT',ch:['VIOL PROTECTION ORDER/DV'],disp:'Bail Bond',los:1},
+      {d:'2024-05-18',ag:'EVERSON POLICE DEPARTMENT',ch:['VIOL PROTECTION ORDER/FTA','ASSAULT 4TH/FTA','VIOL NO CONTACT ORDER'],disp:'Sentenced',los:3},
+      {d:'2024-07-14',ag:'EVERSON POLICE DEPARTMENT',ch:['VIOL PROTECTION ORDER/FTA','ASSAULT 4TH'],disp:'Sentenced',los:9},
+      {d:'2024-08-27',ag:'EVERSON POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER/FTA','VIOL PROTECTION ORDER/FTA','ASSAULT 4TH'],disp:'Sentenced',los:11},
+      {d:'2025-01-04',ag:'EVERSON POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER','VIOL PROTECTION ORDER/FTA','ASSAULT 4TH'],disp:'Sentenced',los:75},
+      {d:'2025-04-26',ag:'EVERSON POLICE DEPARTMENT',ch:['ASSAULT 4TH/FTA'],disp:'Personal Recognizance',los:10},
+      {d:'2025-07-16',ag:'EVERSON POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER/FTA','POSS LEG DRUG NO SCRIPT','ASSAULT 4TH'],disp:'Personal Recognizance',los:107}
+    ]},
+  { name:'Person C', n:4, yrs:['2023','2024','2025'],
+    desc:'DUI pattern across three years. Early contacts brief. 2025 adds DWLS 2nd and ignition interlock violation, showing the DUI-to-license-escalation pipeline.',
+    insight:'DUI recidivism escalating to license consequences. Each contact adds a new legal dimension to the original DUI pattern.',
+    bks:[
+      {d:'2023-05-21',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['HIT/RUN UNATTENDED PROPERTY','DUI','VEHICULAR ASSAULT','RESISTING ARREST'],disp:'Bail Bond',los:1},
+      {d:'2024-07-22',ag:'EVERSON POLICE DEPARTMENT',ch:['DUI'],disp:'Bail Bond',los:0},
+      {d:'2025-02-28',ag:'EVERSON POLICE DEPARTMENT',ch:['DUI'],disp:'Personal Recognizance',los:4},
+      {d:'2025-11-28',ag:'WASHINGTON STATE PATROL',ch:['DWLS 2ND DEGREE','OPER VEH. W/OUT IGNITION INTER','DUI'],disp:'Bail Bond',los:0}
+    ]},
+  { name:'Person D', n:4, yrs:['2023','2024'],
+    desc:'DWLS and DUI charges in 2023-2024. A 63-day PR hold on DWLS 2nd in October 2024. No 2025 bookings in record.',
+    insight:'License-related charges escalating from DWLS 3rd to DWLS 2nd with a significant hold despite a PR disposition.',
+    bks:[
+      {d:'2023-07-07',ag:'EVERSON POLICE DEPARTMENT',ch:['DUI'],disp:'Personal Recognizance',los:0},
+      {d:'2024-02-28',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['DWLS 3RD DEGREE','DUI','FALSE STATEMENT TO OFFICER'],disp:'Bail Bond',los:1},
+      {d:'2024-09-28',ag:'EVERSON POLICE DEPARTMENT',ch:['DWLS 3RD DEGREE','OPER VEH. W/OUT IGNITION INTER','RECKLESS DRIVING'],disp:'Bail Bond',los:6},
+      {d:'2024-10-24',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['DWLS 2ND DEGREE','NO VALID OPER LICENSE','DWLS 3RD DEGREE'],disp:'Personal Recognizance',los:63}
+    ]},
+  { name:'Person E', n:4, yrs:['2023','2024'],
+    desc:'Reckless driving and DUI. One Released to Treatment disposition in June 2024 on a DUI-Felony booking, a notable intervention.',
+    insight:'DUI escalating to felony level, ending with Released to Treatment. This is the kind of disposition that diversion advocates point to as an opportunity to break the cycle.',
+    bks:[
+      {d:'2023-07-27',ag:'EVERSON POLICE DEPARTMENT',ch:['RECKLESS DRIVING'],disp:'Sentenced',los:0},
+      {d:'2023-09-28',ag:'EVERSON POLICE DEPARTMENT',ch:['DUI'],disp:'Bail Bond',los:1},
+      {d:'2024-04-18',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['POSSESSION OF CONTROLLED SUBSTANCE','POSS DRUG PARAPHERNALIA'],disp:'Bail Bond',los:0},
+      {d:'2024-06-23',ag:'EVERSON POLICE DEPARTMENT',ch:['DWLS 2ND DEGREE','DUI','DUI - FELONY','FORGERY/FTA'],disp:'Released to Treatment',los:5}
+    ]}
+]},
+
+lummi: { badge:'#2870b8', title:'Lummi Police Department', sub:'Top 5 most-booked, 2023-2025',
+  note:'<strong>Sovereignty and data context:</strong> Lummi Nation is a sovereign nation. The profiles below reflect only instances in the WCSO public booking file where Lummi PD made an arrest resulting in booking at Whatcom County Jail. Lummi Nation has its own Tribal Court system. This is an incomplete and partial picture of Lummi Nation\'s justice landscape.',
+  people: [
+  { name:'Maurice', n:11, yrs:['2023','2024','2025'],
+    desc:'Exclusion order violations, serious assault, weapons, and sex offender registration charges across three years. Multiple serious charges dismissed over long holds. Unlawful possession of firearm charges appear across 2025 bookings.',
+    insight:'Complex and serious charge pattern. Multiple long holds ending in case dismissal. Weapons charges appear repeatedly in 2025. This record reflects ongoing serious legal jeopardy.',
+    bks:[
+      {d:'2023-04-04',ag:'LUMMI POLICE DEPARTMENT',ch:['VIOLATION OF EXCLUSION ORDER','ASSAULT 1ST','RESISTING ARREST'],disp:'Sentenced',los:44},
+      {d:'2023-10-14',ag:'LUMMI POLICE DEPARTMENT',ch:['ATTEMPTING ELUDE POLICE VEHICL','RECKLESS DRIVING','VIOLATION OF EXCLUSION ORDER'],disp:'Personal Recognizance',los:7},
+      {d:'2024-02-13',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['SEX OFFEND REG/FELONY'],disp:'Bail Bond',los:2},
+      {d:'2024-02-29',ag:'UNKNOWN',ch:['VIOLATION OF EXCLUSION ORDER','ASSAULT 4TH','HARASSMENT/FEL'],disp:'Case Dismissed',los:70},
+      {d:'2024-07-24',ag:'LUMMI POLICE DEPARTMENT',ch:['ROBBERY','ASSAULT 1ST','HARASSMENT/FEL','OBSTRUCT POLICE OFFICER'],disp:'Case Dismissed',los:55},
+      {d:'2024-11-25',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER/DV','VIOL DV PROT ORDER W/ASLT','RAPE 2ND'],disp:'Bail Bond',los:28},
+      {d:'2024-12-29',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['DISORDERLY CONDUCT','CONT SUB KNOWN POSS','POSS DANGEROUS WEAPON'],disp:'Bail Bond',los:1},
+      {d:'2025-03-15',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['DWLS 3RD DEGREE','UNLAWFUL POSS OF FIREARM','DISORDERLY CONDUCT/FTA'],disp:'Charge not Filed',los:17},
+      {d:'2025-04-09',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['DISORDERLY CONDUCT','ASSAULT AND BATTERY 3RD DV','UNLAWFUL POSS OF FIREARM'],disp:'Sentenced',los:85},
+      {d:'2025-09-16',ag:'LUMMI POLICE DEPARTMENT',ch:['DUI','UNLAWFUL POSS OF FIREARM','DISORDERLY CONDUCT'],disp:'Bail Bond',los:53},
+      {d:'2025-11-25',ag:'LUMMI POLICE DEPARTMENT',ch:['POSSESSION OF CONTROLLED SUBSTANCE','POSS DRUG PARAPHERNALIA','MAN/DEL/POSS NARCOTIC DRUG'],disp:'Bail Bond',los:43}
+    ]},
+  { name:'Person B', n:9, yrs:['2023','2024'],
+    desc:'Stalking, harassment, and court order violations concentrated in 2023-2024, all from Lummi PD. Mostly short holds with PR or bail bond. No 2025 bookings recorded.',
+    insight:'Stalking and harassment pattern with multiple Lummi jurisdiction contacts. Mostly short holds, frequent bail bond resolutions.',
+    bks:[
+      {d:'2023-10-29',ag:'LUMMI POLICE DEPARTMENT',ch:['RECKLESS DRIVING','DUI'],disp:'Personal Recognizance',los:0},
+      {d:'2023-11-23',ag:'LUMMI POLICE DEPARTMENT',ch:['STALKING','VEHICLE PROWL 2ND','THEFT 3RD'],disp:'Personal Recognizance',los:5},
+      {d:'2023-12-20',ag:'LUMMI POLICE DEPARTMENT',ch:['HARASSMENT','CRIMINAL TRESPASS 2ND'],disp:'Book and Release',los:0},
+      {d:'2024-03-27',ag:'LUMMI POLICE DEPARTMENT',ch:['STALKING','HARASSMENT','CRIMINAL TRESPASS 1ST'],disp:'Bail Bond',los:6},
+      {d:'2024-04-13',ag:'LUMMI POLICE DEPARTMENT',ch:['ASSAULT AND BATTERY 3RD DV'],disp:'Case Dismissed',los:3},
+      {d:'2024-04-19',ag:'LUMMI POLICE DEPARTMENT',ch:['DISORDERLY CONDUCT','HARASSMENT'],disp:'Bail Bond',los:4},
+      {d:'2024-05-01',ag:'LUMMI POLICE DEPARTMENT',ch:['DISOBEDIENCE OF LAWFUL ORDER OF COURT','MAL MISCH 3RD'],disp:'Personal Recognizance',los:9},
+      {d:'2024-06-04',ag:'LUMMI POLICE DEPARTMENT',ch:['DISOBEDIENCE OF LAWFUL ORDER OF COURT','THEFT OF MOTOR VEHICLE'],disp:'Not recorded',los:null},
+      {d:'2024-06-25',ag:'LYNDEN POLICE DEPARTMENT',ch:['DUI'],disp:'Personal Recognizance',los:1}
+    ]},
+  { name:'Person C', n:8, yrs:['2023','2024','2025'],
+    desc:'Assault and DV order violations across three years, entirely within Lummi jurisdiction. Mostly 1-9 day holds with bail bond dispositions. Consistent pattern without significant escalation.',
+    insight:'Persistent DV-adjacent assault pattern within Lummi jurisdiction. Short holds, bail bond dispositions, no apparent resolution across three years.',
+    bks:[
+      {d:'2023-01-04',ag:'LUMMI POLICE DEPARTMENT',ch:['ASSAULT AND BATTERY 2ND','MAL MISCH 3RD'],disp:'Personal Recognizance',los:1},
+      {d:'2023-01-31',ag:'LUMMI POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER'],disp:'Personal Recognizance',los:2},
+      {d:'2023-09-28',ag:'LUMMI POLICE DEPARTMENT',ch:['ASSAULT AND BATTERY 3RD DV','HARASSMENT'],disp:'Bail Bond',los:5},
+      {d:'2024-10-02',ag:'LUMMI POLICE DEPARTMENT',ch:['ASSAULT 3RD'],disp:'Bail Bond',los:6},
+      {d:'2025-04-13',ag:'LUMMI POLICE DEPARTMENT',ch:['ASSAULT AND BATTERY 3RD DV'],disp:'Bail Bond',los:2},
+      {d:'2025-05-10',ag:'LUMMI POLICE DEPARTMENT',ch:['VIOL PROTECTION ORDER','ASSAULT BATTERY 3RD'],disp:'Bail Bond',los:4},
+      {d:'2025-06-19',ag:'LUMMI POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER'],disp:'Bail Bond',los:5},
+      {d:'2025-07-05',ag:'LUMMI POLICE DEPARTMENT',ch:['VIOL NO CONTACT ORDER/DV','IIL VIO IGNITION INTERLK DRIVER LIC'],disp:'Bail Bond',los:9}
+    ]},
+  { name:'Person D', n:8, yrs:['2023','2024','2025'],
+    desc:'Drug paraphernalia and no-contact order violations in early 2023, then a long hold in 2024 for no-contact order violations. Burglary and theft pattern in late 2024-2025. A December 2025 booking for DUI and Assault 1st.',
+    insight:'Complex pattern shifting from DV-adjacent charges to property crime, with a serious DUI/Assault 1st appearing at the end of the record.',
+    bks:[
+      {d:'2023-01-24',ag:'LUMMI POLICE DEPARTMENT',ch:['POSS DRUG PARAPHERNALIA','HARASSMENT'],disp:'Personal Recognizance',los:2},
+      {d:'2023-02-09',ag:'LUMMI POLICE DEPARTMENT',ch:['THEFT 3RD','VIOL NO CONTACT ORDER/DV','BURGLARY RESIDENTIAL'],disp:'Personal Recognizance',los:5},
+      {d:'2024-05-27',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL NO CONTACT ORDER','VIOL NO CONTACT ORDER/FTA','ASSAULT 4TH'],disp:'Filed with Other Charge',los:58},
+      {d:'2024-11-18',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['BURGLARY 2ND','THEFT 3RD','THEFT 3RD/FTA'],disp:'Book and Release',los:0},
+      {d:'2024-11-20',ag:'UNKNOWN',ch:['BURGLARY 2ND','THEFT 3RD','RETAIL THEFT'],disp:'Sentenced',los:117},
+      {d:'2025-08-03',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['PARAPHERNALIA/USE/FTA','MAL MISCH 3RD','BURGLARY 2ND'],disp:'Case Dismissed',los:17},
+      {d:'2025-09-24',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['HIT/RUN UNATTENDED VEHICLE','HIT AND RUN ATTENDED VEHICLE'],disp:'Sentenced',los:19},
+      {d:'2025-12-25',ag:'LUMMI POLICE DEPARTMENT',ch:['DWLS 2ND DEGREE','DUI','ASSAULT 1ST'],disp:'Personal Recognizance',los:16}
+    ]},
+  { name:'Person E', n:8, yrs:['2023','2024','2025'],
+    desc:'DV protection order violations and assault pattern across all three years, entirely within Lummi jurisdiction. Holds ranging from 11 to 88 days. Several long holds ending in case dismissal.',
+    insight:'Persistent DV pattern within Lummi jurisdiction. Long holds with mixed outcomes. The data cannot show what, if anything, changed between contacts.',
+    bks:[
+      {d:'2023-06-09',ag:'LUMMI POLICE DEPARTMENT',ch:['ASSAULT'],disp:'Transfer to Chehalis',los:11},
+      {d:'2023-10-17',ag:'LUMMI POLICE DEPARTMENT',ch:['ASSAULT/FTA'],disp:'Personal Recognizance',los:14},
+      {d:'2023-11-09',ag:'LUMMI POLICE DEPARTMENT',ch:['ASSAULT/FTA'],disp:'Not Guilty',los:29},
+      {d:'2024-10-31',ag:'LUMMI POLICE DEPARTMENT',ch:['ASSAULT AND BATTERY 3RD DV'],disp:'Personal Recognizance',los:5},
+      {d:'2025-01-09',ag:'LUMMI POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER'],disp:'Sentenced',los:35},
+      {d:'2025-05-06',ag:'LUMMI POLICE DEPARTMENT',ch:['VIOL PROTECTION ORDER','DISOBEDIENCE OF LAWFUL ORDER OF COURT'],disp:'Sentenced',los:31},
+      {d:'2025-09-07',ag:'LUMMI POLICE DEPARTMENT',ch:['VIOL DV PROT ORDER','ASSAULT AND BATTERY 3RD DV','HARASSMENT'],disp:'Case Dismissed',los:88},
+      {d:'2025-12-07',ag:'LUMMI POLICE DEPARTMENT',ch:['DISORDERLY CONDUCT','DISOBEDIENCE OF LAWFUL ORDER OF COURT'],disp:'Case Dismissed',los:60}
+    ]}
+]},
+
+wsp: { badge:'#3c4456', title:'Washington State Patrol', sub:'Top 5 most-booked, 2023-2025',
+  note:'<strong>WSP context:</strong> WSP is a traffic enforcement agency. Its repeat-booking individuals tend to be DUI recidivists or people with patterns of eluding and traffic felonies. WSP bookings are not geographically tied to a municipality.',
+  people: [
+  { name:'Person A', n:8, yrs:['2023','2025'],
+    desc:'Attempting to elude and DUI pattern in 2023, then a gap, then two serious 2025 bookings involving burglary and DV charges with a combined 130+ days across two holds.',
+    insight:'Traffic felony (eluding) pattern in 2023 shifting to more serious combined charges in 2025. Long pretrial holds on 2025 bookings.',
+    bks:[
+      {d:'2023-03-21',ag:'UNKNOWN',ch:['ATTEMPTING ELUDE POLICE VEHICL','DUI','IDENTITY THEFT 2ND/FTA'],disp:'Bail Bond',los:29},
+      {d:'2023-05-25',ag:'WASHINGTON STATE PATROL',ch:['ATTEMPTING ELUDE POLICE VEHICL','IDENTITY THEFT 2ND/FTA','BURGLARY 2ND/FTA'],disp:'Bail Bond',los:7},
+      {d:'2023-07-18',ag:'WASHINGTON STATE PATROL',ch:['RECKLESS DRIVING','DUI'],disp:'Bail Bond',los:0},
+      {d:'2023-09-05',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['THEFT 2ND > $750'],disp:'Book and Release',los:0},
+      {d:'2023-12-22',ag:'WASHINGTON STATE PATROL',ch:['ATTEMPTING ELUDE POLICE VEHICL','DUI','ASSAULT 4TH/FTA','RECKLESS DRIVING'],disp:'Case Dismissed',los:83},
+      {d:'2025-02-07',ag:'LUMMI POLICE DEPARTMENT',ch:['DWLS 2ND DEGREE','THEFT 3RD/FTA'],disp:'Personal Recognizance',los:4},
+      {d:'2025-07-23',ag:'LUMMI POLICE DEPARTMENT',ch:['DWLS 2ND DEGREE','ASSAULT 2ND','HARASSMENT','BURGLARY 1ST'],disp:'Sentenced',los:29},
+      {d:'2025-09-01',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['VIOL DV PROT ORDER','BURGLARY 1ST','FALSE STATEMENT TO OFFICER'],disp:'Case Dismissed',los:101}
+    ]},
+  { name:'Person B', n:5, yrs:['2023','2024','2025'],
+    desc:'DUI and burglary pattern. A 106-day hold on a 2023 DUI/burglary booking resulted in Release to Pay Fines. 2024 includes a Released to Treatment disposition. Pattern involves combined DUI and property crime.',
+    insight:'DUI plus property crime with an intervention point: Released to Treatment in 2024. Whether this changed the trajectory is beyond what the data shows.',
+    bks:[
+      {d:'2023-01-05',ag:'WASHINGTON STATE PATROL',ch:['DUI','BURGLARY 2ND/FTA','POSS STOLEN PROP 2ND/FTA','OBSTRUCT POLICE OFFICER'],disp:'Personal Recognizance',los:0},
+      {d:'2023-09-12',ag:'WASHINGTON STATE PATROL',ch:['DUI','MAL MISCH 3RD/FTA','BURGLARY 2ND','BURGLARY 2ND/FTA'],disp:'Release to Pay Fines',los:106},
+      {d:'2024-04-16',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['ATTEMPTING ELUDE POLICE VEHICL','DUI','BURGLARY 2ND/FTA'],disp:'Released to Treatment',los:20},
+      {d:'2024-07-25',ag:'WHATCOM PROSECUTOR',ch:['RECKLESS DRIVING','DUI','BURGLARY 2ND','THEFT 3RD'],disp:'Sentenced',los:63},
+      {d:'2025-10-25',ag:'FERNDALE POLICE DEPARTMENT',ch:['DWLS 3RD DEGREE','OPER VEH. W/OUT IGNITION INTER'],disp:'Personal Recognizance',los:1}
+    ]},
+  { name:'Person C', n:5, yrs:['2023','2024','2025'],
+    desc:'DUI and stolen property charges across multiple agencies. A 199-day case-dismissed hold in 2025 represents a very long pretrial incarceration without conviction.',
+    insight:'DUI and property crime pattern. The 199-day dismissed hold in 2025 is one of the longest in this dataset and resulted in no conviction.',
+    bks:[
+      {d:'2023-02-09',ag:'DEPT OF CORRECTIONS',ch:['DOC Swift & Certain','DUI','POSSESSION OF STOLEN PROPERTY'],disp:'Sentenced',los:64},
+      {d:'2023-07-22',ag:'LUMMI POLICE DEPARTMENT',ch:['POSSESSION OF STOLEN PROPERTY','OBSTRUCTING PUBLIC SERVANTS'],disp:'Bail Bond',los:3},
+      {d:'2023-10-15',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['NO VALID OPER LICENSE','ATTEMPTING ELUDE POLICE VEHICL'],disp:'Charge not Filed',los:40},
+      {d:'2024-05-27',ag:'WASHINGTON STATE PATROL',ch:['DUI','POSSESSION OF STOLEN PROPERTY','ASSAULT AND BATTERY'],disp:'Bail Bond',los:19},
+      {d:'2025-04-22',ag:'WASHINGTON STATE PATROL',ch:['DUI','POSSESSION OF CONTROLLED SUBSTANCE','BURGLARY 2ND/FTA'],disp:'Case Dismissed',los:199}
+    ]},
+  { name:'Person D', n:5, yrs:['2023','2024','2025'],
+    desc:'Attempting to elude and drug charges. A DOSA Revocation (Drug Offender Sentencing Alternative) in 2024 indicates a prior participation in drug-offender sentencing that was revoked.',
+    insight:'Drug charges with attempted eluding. The DOSA Revocation is notable as it suggests a prior structured sentencing alternative that was not completed successfully.',
+    bks:[
+      {d:'2023-03-12',ag:'WASHINGTON STATE PATROL',ch:['ATTEMPTING ELUDE POLICE VEHICL','CONT SUB-MFG/DEL/POSS W/INT'],disp:'Charge not Filed',los:96},
+      {d:'2023-06-22',ag:'WASHINGTON STATE PATROL',ch:['ATTEMPTING ELUDE POLICE VEHICL'],disp:'Released to Treatment',los:3},
+      {d:'2024-04-14',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['DOSA REVOCATION','POSSESSION OF STOLEN VEHICLE'],disp:'Sentenced',los:25},
+      {d:'2025-05-16',ag:'BELLINGHAM POLICE DEPARTMENT',ch:['CONT SUB KNOWN POSS','THEFT 2ND > $750'],disp:'Personal Recognizance',los:0},
+      {d:'2025-08-21',ag:'WHATCOM COUNTY SHERIFFS OFFICE',ch:['CONT SUB KNOWN POSS','POSS DANGEROUS WEAPON','PROB/PAROLE VIOL'],disp:'Personal Recognizance',los:54}
+    ]},
+  { name:'Person E', n:5, yrs:['2023','2024','2025'],
+    desc:'DUI and DWLS escalation. Early contacts are brief. By 2025 DWLS 2nd and ignition interlock appear alongside DUI, showing the DUI-to-license-revocation cascade.',
+    insight:'DUI escalating to DWLS 2nd and ignition interlock charges. Classic license consequence cascade from DUI recidivism.',
+    bks:[
+      {d:'2023-08-23',ag:'WASHINGTON STATE PATROL',ch:['DUI'],disp:'Book and Release',los:0},
+      {d:'2024-06-11',ag:'WASHINGTON STATE PATROL',ch:['DUI','ESCAPE 3RD'],disp:'Bail Bond',los:14},
+      {d:'2024-12-09',ag:'OTHER WA COUNTY',ch:['THEFT 2ND MOTOR VEH'],disp:'Transport to other County',los:1},
+      {d:'2024-12-20',ag:'SUMAS POLICE DEPARTMENT',ch:['DWLS 2ND DEGREE','DUI'],disp:'Bail Bond',los:18},
+      {d:'2025-01-23',ag:'FERNDALE POLICE DEPARTMENT',ch:['DWLS 2ND DEGREE','DUI'],disp:'Sentenced',los:12}
+    ]}
+]}
+};
+
+// Build all panels
+Object.entries(JD).forEach(([id, jur]) => {
+  buildPanel(id, jur.badge, jur.title, jur.sub, jur.people, jur.note);
+});
+</script>
+</body>
+</html>

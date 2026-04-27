@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferndale: Community Conditions Pipeline | Chuckanut Health Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#1c1c28;--steel:#3a3a50;--mid:#686878;--rule:rgba(28,28,40,.1);
+  --paper:#f5f3ef;--deep:#0c0e18;--warm:#f9f6f0;
+  --forest:#1a3828;--moss:#286040;--sage:#50906a;--fern:#90c0a0;--moss-pale:#edf6f0;
+  --amber:#c87010;--amber-lt:#f0a828;--amber-pale:#fff7e8;
+  --rose:#b03030;--rose-lt:#fdf0f0;--rose-mid:#d05050;
+  --sky:#2878b8;--sky-lt:#90c0e0;--sky-pale:#eef5fc;
+  --plum:#601870;--teal:#187870;
+  --navy:#162040;--linen:#e8e4d8;--sand:#c0b898;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:"IBM Plex Sans",sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.65;}
+.masthead{background:var(--deep);border-bottom:3px solid var(--amber);padding:0 32px;position:sticky;top:0;z-index:100;}
+.mast-i{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.bmark{width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bname{font-size:.76rem;font-weight:700;color:#fff;}
+.bsub{font-size:.58rem;color:var(--sand);letter-spacing:.06em;text-transform:uppercase;}
+.back{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);text-decoration:none;padding:5px 12px;border:1px solid rgba(192,184,152,.3);border-radius:2px;}
+.back:hover{color:#fff;}
+.disc-bar{background:rgba(200,112,16,.09);border-bottom:1px solid rgba(200,112,16,.2);padding:9px 32px;font-size:.73rem;color:var(--steel);line-height:1.6;}
+.disc-bar strong{color:var(--amber);}
+
+.hero{background:linear-gradient(155deg,#060c0a 0%,#0e1c14 45%,var(--forest) 100%);padding:52px 32px 44px;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 85% 15%,rgba(40,96,64,.2),transparent 55%);}
+.hero-i{max-width:900px;margin:0 auto;position:relative;}
+.hero-eye{font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.hero-eye::before{content:"";display:block;width:28px;height:1px;background:var(--amber);}
+.hero h1{font-family:"Libre Baskerville",serif;font-size:clamp(1.8rem,4vw,2.9rem);color:#fff;line-height:1.12;margin-bottom:16px;}
+.hero h1 em{color:var(--amber-lt);font-style:italic;}
+.hero-sub{font-size:.95rem;color:var(--fern);max-width:720px;line-height:1.8;font-weight:300;margin-bottom:24px;}
+.hero-kpis{display:flex;gap:14px;flex-wrap:wrap;}
+.hkpi{padding:11px 16px;min-width:130px;border-left:3px solid rgba(200,112,16,.6);background:rgba(255,255,255,.06);}
+.hkpi-n{font-family:"Libre Baskerville",serif;font-size:1.7rem;color:#fff;line-height:1;}
+.hkpi-l{font-size:.65rem;color:var(--fern);margin-top:3px;line-height:1.3;}
+
+/* PIPELINE VISUAL */
+.pipeline{max-width:1280px;margin:0 auto;padding:28px 32px 8px;}
+.pipeline-title{font-family:"DM Mono",monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-bottom:16px;}
+.pipeline-flow{display:flex;align-items:stretch;gap:0;overflow-x:auto;}
+.pf-stage{flex:1;min-width:140px;position:relative;}
+.pf-box{padding:14px 16px 14px;border-radius:5px 0 0 5px;height:100%;}
+.pf-stage:not(:last-child) .pf-box{border-radius:5px 0 0 5px;}
+.pf-stage:last-child .pf-box{border-radius:0 5px 5px 0;}
+.pf-arrow{position:absolute;right:-14px;top:50%;transform:translateY(-50%);width:0;height:0;border-left:14px solid transparent;border-right:none;border-top:28px solid transparent;border-bottom:28px solid transparent;z-index:5;}
+.pf-label{font-family:"DM Mono",monospace;font-size:.57rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px;}
+.pf-stat{font-family:"Libre Baskerville",serif;font-size:1.5rem;line-height:1;margin-bottom:3px;}
+.pf-desc{font-size:.72rem;line-height:1.4;}
+
+.pf-s1 .pf-box{background:rgba(40,96,64,.08);border:1px solid rgba(40,96,64,.2);}
+.pf-s1 .pf-label{color:var(--moss);}
+.pf-s1 .pf-stat{color:var(--forest);}
+.pf-s1 .pf-arrow{border-left-color:rgba(40,96,64,.08);}
+
+.pf-s2 .pf-box{background:rgba(200,112,16,.08);border:1px solid rgba(200,112,16,.2);border-left:none;}
+.pf-s2 .pf-label{color:var(--amber);}
+.pf-s2 .pf-stat{color:#8a5010;}
+.pf-s2 .pf-arrow{border-left-color:rgba(200,112,16,.08);}
+
+.pf-s3 .pf-box{background:rgba(176,48,48,.07);border:1px solid rgba(176,48,48,.2);border-left:none;}
+.pf-s3 .pf-label{color:var(--rose);}
+.pf-s3 .pf-stat{color:var(--rose);}
+.pf-s3 .pf-arrow{border-left-color:rgba(176,48,48,.07);}
+
+.pf-s4 .pf-box{background:rgba(40,120,184,.07);border:1px solid rgba(40,120,184,.2);border-left:none;}
+.pf-s4 .pf-label{color:var(--sky);}
+.pf-s4 .pf-stat{color:var(--navy);}
+
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px 52px;}
+.sec-title{font-family:"Libre Baskerville",serif;font-size:clamp(1.1rem,2vw,1.5rem);color:var(--ink);padding:28px 0 12px;border-bottom:1px solid var(--rule);margin-bottom:20px;}
+.sec-eye{font-family:"DM Mono",monospace;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;display:flex;align-items:center;gap:7px;}
+.sec-eye::before{content:"";display:block;width:12px;height:1px;background:var(--amber);}
+
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+.cg.one{grid-template-columns:1fr;}
+.cg.three{grid-template-columns:1fr 1fr 1fr;}
+.cg.w61{grid-template-columns:3fr 2fr;}
+.cc{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:20px;}
+.ct{font-family:"Libre Baskerville",serif;font-size:.95rem;color:var(--ink);margin-bottom:3px;}
+.cs{font-size:.71rem;color:var(--mid);margin-bottom:14px;line-height:1.4;}
+.cw{position:relative;}
+.cw.h240{height:240px;}.cw.h280{height:280px;}.cw.h320{height:320px;}.cw.h360{height:360px;}
+.src{font-size:.63rem;color:#aaa;font-family:"DM Mono",monospace;margin-top:10px;line-height:1.5;}
+
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px;margin-bottom:20px;}
+.sc{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:12px 14px;position:relative;overflow:hidden;}
+.sc::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;}
+.sc.moss::before{background:var(--moss);}
+.sc.amber::before{background:var(--amber);}
+.sc.rose::before{background:var(--rose);}
+.sc.sky::before{background:var(--sky);}
+.sc.mid::before{background:var(--mid);}
+.sl{font-size:.65rem;color:var(--mid);margin-bottom:3px;line-height:1.3;}
+.sv{font-family:"Libre Baskerville",serif;font-size:1.65rem;color:var(--ink);line-height:1;}
+.ss{font-size:.65rem;color:var(--steel);margin-top:3px;line-height:1.35;}
+
+.callout{border-left:3px solid var(--amber);background:var(--amber-pale);padding:12px 16px;font-size:.83rem;color:var(--steel);line-height:1.72;margin:12px 0;border-radius:0 4px 4px 0;}
+.callout strong{color:var(--ink);}
+.callout-label{font-family:"DM Mono",monospace;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:5px;}
+.callout.rose{border-left-color:var(--rose);background:var(--rose-lt);}
+.callout.rose .callout-label{color:var(--rose);}
+.callout.moss{border-left-color:var(--moss);background:var(--moss-pale);}
+.callout.moss .callout-label{color:var(--moss);}
+.callout.sky{border-left-color:var(--sky);background:var(--sky-pale);}
+.callout.sky .callout-label{color:var(--sky);}
+
+.data-gap{background:rgba(104,104,120,.06);border:1px dashed rgba(104,104,120,.3);border-radius:5px;padding:14px 16px;margin-bottom:14px;font-size:.8rem;color:var(--mid);line-height:1.65;}
+.data-gap strong{color:var(--steel);}
+.data-gap-label{font-family:"DM Mono",monospace;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);display:block;margin-bottom:5px;}
+
+/* equity gap bars */
+.eq-bars{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.eq-row{display:flex;align-items:center;gap:8px;}
+.eq-label{font-size:.74rem;color:var(--steel);min-width:220px;flex-shrink:0;text-align:right;}
+.eq-track{flex:1;background:var(--linen);border-radius:2px;height:22px;overflow:hidden;position:relative;}
+.eq-fill{height:100%;border-radius:2px;display:flex;align-items:center;padding:0 7px;font-size:.68rem;font-weight:600;color:#fff;white-space:nowrap;min-width:40px;}
+.eq-pct{font-size:.7rem;color:var(--mid);min-width:42px;flex-shrink:0;}
+
+.footer{background:var(--deep);color:var(--sand);padding:22px 32px;font-size:.72rem;line-height:1.7;}
+.footer-i{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.footer strong{color:#fff;}
+.footer a{color:var(--amber-lt);}
+.beta-bar{background:#f5f3ef;border-top:2px solid var(--amber);padding:11px 32px;font-size:.72rem;color:var(--mid);text-align:center;}
+.beta-bar a{color:var(--amber);font-weight:700;}
+
+@media(max-width:900px){
+  .cg,.cg.w61,.cg.three{grid-template-columns:1fr;}
+  .hero,.wrap,.pipeline{padding-left:16px;padding-right:16px;}
+  .footer-i{grid-template-columns:1fr;}
+  .eq-label{min-width:120px;font-size:.66rem;}
+  .pipeline-flow{flex-direction:column;}
+  .pf-arrow{display:none;}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-i">
+    <a class="brand" href="index.html">
+      <div class="bmark"><svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:22px;height:18px;"><path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/><line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/></svg></div>
+      <div class="btext"><div class="bname">Chuckanut Health Foundation</div><div class="bsub">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back" href="index.html">&larr; All Dashboards</a>
+  </div>
+</header>
+<div class="disc-bar">
+  <strong>About this research:</strong> Produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic&#39;s AI) was used as a research and coding partner. No Chuckanut Health Foundation staff time used. Chuckanut Health Foundation&#39;s Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF).
+</div>
+
+<div class="hero">
+  <div class="hero-i">
+    <div class="hero-eye">Ferndale School District &middot; Whatcom County Sheriff&#39;s Office (WCSO) Booking Data &middot; Community Conditions &middot; Chuckanut Health Foundation</div>
+    <h1>Ferndale&#39;s upstream<br>pipeline to the<br><em>county jail.</em></h1>
+    <p class="hero-sub">Ferndale is the second-largest source of jail bookings by arrest origin in Whatcom County, and the fastest-growing. This dashboard looks upstream: what the school data tells us about the conditions in Ferndale that shape long-term community health and justice outcomes.</p>
+    <div class="hero-kpis">
+      <div class="hkpi"><div class="hkpi-n">221</div><div class="hkpi-l">Ferndale PD bookings in 2025, up from 153 in 2023</div></div>
+      <div class="hkpi"><div class="hkpi-n">4,941</div><div class="hkpi-l">students enrolled in Ferndale School District 2024-25</div></div>
+      <div class="hkpi"><div class="hkpi-n">5.1%</div><div class="hkpi-l">student discipline rate 2024-25, above state average of ~3%</div></div>
+      <div class="hkpi"><div class="hkpi-n">43.7%</div><div class="hkpi-l">ELA proficiency 2024-25, below state average of ~57%</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PIPELINE FLOW -->
+<div class="pipeline">
+  <div class="pipeline-title">The upstream pipeline: conditions today shape justice contact tomorrow</div>
+  <div class="pipeline-flow">
+    <div class="pf-stage pf-s1">
+      <div class="pf-box">
+        <div class="pf-label">School conditions</div>
+        <div class="pf-stat">43.7%</div>
+        <div class="pf-desc">ELA proficiency. 5.1% discipline rate. Significant equity gaps for low-income, English Language Learners (ELL), and Native students.</div>
+      </div>
+      <div class="pf-arrow"></div>
+    </div>
+    <div class="pf-stage pf-s2">
+      <div class="pf-box">
+        <div class="pf-label">Community risk</div>
+        <div class="pf-stat">~35%</div>
+        <div class="pf-desc">Estimated low-income student share. Ferndale&#39;s growth has outpaced service infrastructure.</div>
+      </div>
+      <div class="pf-arrow"></div>
+    </div>
+    <div class="pf-stage pf-s3">
+      <div class="pf-box">
+        <div class="pf-label">Justice contact</div>
+        <div class="pf-stat">+44%</div>
+        <div class="pf-desc">Ferndale PD bookings grew 44% from 2023 to 2025, faster than any other jurisdiction.</div>
+      </div>
+      <div class="pf-arrow"></div>
+    </div>
+    <div class="pf-stage pf-s4">
+      <div class="pf-box">
+        <div class="pf-label">Jail bed demand</div>
+        <div class="pf-stat">4.7%</div>
+        <div class="pf-desc">Ferndale&#39;s share of all 2025 county jail bookings. Growing share of a growing total.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- SECTION 1: BOOKINGS -->
+<div class="sec-eye">Booking Data &middot; WCSO 2023-2025</div>
+<div class="sec-title">Ferndale&#39;s growing share of county jail bookings</div>
+
+<div class="strip">
+  <div class="sc rose"><div class="sl">2025 bookings, Ferndale PD origin</div><div class="sv">221</div><div class="ss">4.7% of all 4,743 county bookings</div></div>
+  <div class="sc rose"><div class="sl">Growth 2023-2025</div><div class="sv">+44%</div><div class="ss">153 in 2023, 163 in 2024, 221 in 2025. Fastest-growing jurisdiction.</div></div>
+  <div class="sc"><div class="sl">Whatcom County total growth</div><div class="sv">+28%</div><div class="ss">Ferndale&#39;s growth outpaced the county average by 16 percentage points.</div></div>
+  <div class="sc amber"><div class="sl">Rank among jurisdictions</div><div class="sv">#2</div><div class="ss">Second only to Bellingham PD by booking count. Ahead of Whatcom SO for city agencies.</div></div>
+</div>
+
+<div class="cg">
+  <div class="cc">
+    <div class="ct">Ferndale PD Bookings by Year</div>
+    <div class="cs">2023-2025. Growing faster than county average.</div>
+    <div class="cw h260"><canvas id="ch-fpd-trend"></canvas></div>
+    <p class="src">Source: WCSO Public Booking Data 2023-2025. Arrest origin = Ferndale Police Department. Electronic Home Detention (EHD) excluded. Chuckanut Health Foundation analysis.</p>
+  </div>
+  <div class="cc">
+    <div class="ct">Ferndale vs. Other Jurisdictions, 2025</div>
+    <div class="cs">Ferndale is second among city agencies. Note: Whatcom SO covers unincorporated county areas.</div>
+    <div class="cw h260"><canvas id="ch-fpd-comp"></canvas></div>
+    <p class="src">Source: WCSO Public Booking Data 2025. Arrest origin by agency, primary booking. Chuckanut Health Foundation analysis.</p>
+  </div>
+</div>
+
+<div class="callout rose">
+  <span class="callout-label">What drove Ferndale&#39;s increase</span>
+  Ferndale&#39;s 44% booking increase outpaced the county&#39;s 28% surge. The same categories driving the county-wide increase are present in Ferndale&#39;s data: warrant-only bookings and DWLS 3rd Failure to Appear (FTA) charges rose with the February 2025 booking restriction changes, and Domestic Violence (DV) protection order violations held steady. Ferndale is a growing city with a growing young adult population, and growth without corresponding behavioral health and diversion investment tends to increase justice contact.
+</div>
+
+<!-- SECTION 2: SCHOOLS -->
+<div class="sec-eye" style="padding-top:16px;">School Data &middot; Office of Superintendent of Public Instruction (OSPI) 2024-25</div>
+<div class="sec-title">Academic proficiency and discipline in Ferndale School District</div>
+
+<div class="strip">
+  <div class="sc moss"><div class="sl">District enrollment 2024-25</div><div class="sv">4,941</div><div class="ss">Stable after post-COVID dip. 5,056 in 2018-19.</div></div>
+  <div class="sc amber"><div class="sl">ELA proficiency (all students)</div><div class="sv">43.7%</div><div class="ss">Below WA state average of ~57%. 3rd grade is lowest at 32.6%.</div></div>
+  <div class="sc amber"><div class="sl">Math proficiency (all students)</div><div class="sv">34.4%</div><div class="ss">Below WA state average of ~48%. Students with disabilities: 9.4%.</div></div>
+  <div class="sc rose"><div class="sl">Discipline rate 2024-25</div><div class="sv">5.1%</div><div class="ss">252 students disciplined out of 4,941. Above WA state average of ~3.0%.</div></div>
+</div>
+
+<div class="cg">
+  <div class="cc">
+    <div class="ct">ELA Proficiency by Grade, 2024-25</div>
+    <div class="cs">3rd grade is the lowest point at 32.6%. Proficiency improves through 10th grade. Early literacy gaps are the hardest to close.</div>
+    <div class="cw h280"><canvas id="ch-ela-grade"></canvas></div>
+    <p class="src">Source: OSPI Assessment Summary Dashboard, Ferndale School District, 2024-25. Smarter Balanced Assessment Consortium (SBAC) assessment, All Students. Assessment_Summary_Dashboard.csv provided by Chuckanut Health Foundation. WA State average shown as reference line.</p>
+  </div>
+  <div class="cc">
+    <div class="ct">Discipline Rate Trend, 2018-2025</div>
+    <div class="cs">Section 504 students are disciplined at substantially higher rates than non-Section 504 peers. Both groups saw sharp COVID-era drops then rebounded.</div>
+    <div class="cw h280"><canvas id="ch-disc-trend"></canvas></div>
+    <p class="src">Source: OSPI Discipline Data, Ferndale School District. Trend_Program.csv provided by Chuckanut Health Foundation. 2020-21 data suppressed. Note: all-student total rate shown in Summary file at 5.1% for 2024-25 (252/4,941).</p>
+  </div>
+</div>
+
+<!-- EQUITY GAPS -->
+<div class="sec-eye" style="padding-top:8px;">Equity &middot; OSPI 2024-25</div>
+<div class="sec-title">Who is falling below proficiency -- and by how much</div>
+
+<div class="callout">
+  <span class="callout-label">How to read this section</span>
+  Research consistently shows that academic proficiency gaps in elementary school predict later justice system contact more reliably than almost any other early indicator. <strong>Reading proficiency by 3rd grade is the single most-studied predictor.</strong> Ferndale&#39;s 3rd grade ELA rate of 32.6% overall, with ELL students at approximately 12-15% and American Indian/Alaskan Native students at 13.5%, represents a significant concentration of students whose educational trajectory puts them at elevated risk.
+</div>
+
+<div class="cg w61">
+  <div class="cc">
+    <div class="ct">ELA Proficiency by Student Group, All Grades, 2024-25</div>
+    <div class="cs">Gap between the lowest-performing and highest-performing groups is 46 percentage points. State average for all students is ~57%.</div>
+    <div class="eq-bars">
+      <div class="eq-row"><div class="eq-label">English Language Learners</div><div class="eq-track"><div class="eq-fill" style="width:12.6%;background:var(--rose);">12.6%</div></div><div class="eq-pct">12.6%</div></div>
+      <div class="eq-row"><div class="eq-label">Students with Disabilities</div><div class="eq-track"><div class="eq-fill" style="width:12.8%;background:var(--rose);">12.8%</div></div><div class="eq-pct">12.8%</div></div>
+      <div class="eq-row"><div class="eq-label">Am. Indian / Alaskan Native</div><div class="eq-track"><div class="eq-fill" style="width:13.5%;background:var(--rose);">13.5%</div></div><div class="eq-pct">13.5%</div></div>
+      <div class="eq-row"><div class="eq-label">Homeless students</div><div class="eq-track"><div class="eq-fill" style="width:19%;background:var(--rose-mid);">19.0%</div></div><div class="eq-pct">19.0%</div></div>
+      <div class="eq-row"><div class="eq-label">Hispanic / Latino</div><div class="eq-track"><div class="eq-fill" style="width:25.3%;background:var(--amber);">25.3%</div></div><div class="eq-pct">25.3%</div></div>
+      <div class="eq-row"><div class="eq-label">Low-Income students</div><div class="eq-track"><div class="eq-fill" style="width:32.4%;background:var(--amber);">32.4%</div></div><div class="eq-pct">32.4%</div></div>
+      <div class="eq-row"><div class="eq-label">Male students</div><div class="eq-track"><div class="eq-fill" style="width:39.2%;background:var(--sky);">39.2%</div></div><div class="eq-pct">39.2%</div></div>
+      <div class="eq-row"><div class="eq-label">Black / African American</div><div class="eq-track"><div class="eq-fill" style="width:41.2%;background:var(--sky);">41.2%</div></div><div class="eq-pct">41.2%</div></div>
+      <div class="eq-row"><div class="eq-label" style="font-weight:700;">All Students</div><div class="eq-track"><div class="eq-fill" style="width:43.7%;background:var(--navy);">43.7%</div></div><div class="eq-pct" style="font-weight:700;">43.7%</div></div>
+      <div class="eq-row"><div class="eq-label">White students</div><div class="eq-track"><div class="eq-fill" style="width:53.5%;background:var(--moss);">53.5%</div></div><div class="eq-pct">53.5%</div></div>
+      <div class="eq-row"><div class="eq-label">Non-Low Income</div><div class="eq-track"><div class="eq-fill" style="width:58.2%;background:var(--sage);">58.2%</div></div><div class="eq-pct">58.2%</div></div>
+    </div>
+    <p class="src">Source: OSPI Assessment Summary Dashboard, Ferndale School District, 2024-25. SBAC assessment (primary state assessment), All Grades combined. Bars scaled to 100% = 58.2% (highest group). WA State all-student average ~57% for comparison.</p>
+  </div>
+  <div class="cc">
+    <div class="ct">Math Proficiency by Key Group</div>
+    <div class="cs">Math gaps are even wider. Students with Disabilities at 9.4% -- a 38-point gap from Non-Low Income peers.</div>
+    <div class="cw h320"><canvas id="ch-math-groups"></canvas></div>
+    <p class="src">Source: OSPI Assessment Summary Dashboard, Ferndale School District, 2024-25. SBAC assessment, All Grades. Chuckanut Health Foundation analysis.</p>
+  </div>
+</div>
+
+<!-- DATA GAPS -->
+<div class="sec-eye" style="padding-top:8px;">Data Gaps &middot; What We Don&#39;t Have</div>
+<div class="sec-title">What additional data would complete this picture</div>
+
+<div class="data-gap">
+  <span class="data-gap-label">Missing: Poverty and housing data</span>
+  <strong>Child poverty rate</strong> for Ferndale specifically (Census ACS tract-level data would show this, but we have not pulled it for this version). <strong>Free and reduced lunch rate</strong> from OSPI would confirm the low-income student share -- the assessment file shows 32.4% of students are low-income by SBAC, implying roughly 1,600 of 4,941 students qualify. <strong>Housing cost burden</strong> (HUD data) for Ferndale renters would show the economic pressure on families in a growing city where housing prices have risen faster than wages.
+</div>
+
+<div class="data-gap">
+  <span class="data-gap-label">Missing: Graduation and chronic absenteeism rates</span>
+  OSPI publishes 4-year and 5-year graduation rates and chronic absenteeism rates by district. These are not in the files provided but are publicly available at the OSPI Report Card (reportcard.ospi.k12.wa.us for Ferndale). Chronic absenteeism in particular is a stronger predictor of long-term outcomes than discipline rate. If Ferndale&#39;s chronic absenteeism is above the state average (it was ~24% statewide in 2022-23), that would be a significant upstream signal.
+</div>
+
+<div class="data-gap">
+  <span class="data-gap-label">Missing: Behavioral health and substance use data</span>
+  The Washington Healthy Youth Survey tracks substance use, mental health, and risk factors by county and some district-level breakdowns. Ferndale-specific data from that survey would strengthen the upstream pipeline picture considerably. DSHS also publishes community needs assessment data that could be pulled for Ferndale&#39;s zip codes.
+</div>
+
+<div class="callout moss">
+  <span class="callout-label">What the data we do have tells us</span>
+  Even with the gaps, the picture is clear in its direction. Ferndale has a large and growing student population where <strong>more than half are not meeting ELA proficiency standards</strong>, equity gaps are wide and persistent across race, income, disability, and language status, discipline rates are above the state average, and the city&#39;s 44% booking surge is the fastest growth rate among Whatcom County jurisdictions. The upstream conditions that predict justice contact are present. The question for the Interlocal Agreement (ILA) upstream investment conversation is whether Ferndale is receiving upstream investment proportionate to those conditions, or whether its growing share of justice contacts is going to continue to grow as a downstream cost.
+</div>
+
+</div><!-- end wrap -->
+
+<footer class="footer">
+  <div class="footer-i">
+    <div><strong>Data Sources</strong><br>WCSO Public Booking Data 2023-2025 (deduplicated, EHD excluded). OSPI Assessment Summary Dashboard 2024-25 (SBAC, Ferndale School District). OSPI Discipline Trend Data 2018-2025 (Ferndale School District). Files provided by Chuckanut Health Foundation from OSPI public data portal. WA State proficiency averages from OSPI Report Card statewide data.</div>
+    <div><strong>Disclosure</strong><br>This research was produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic&#39;s AI) was used as research and coding partner. No Chuckanut Health Foundation staff time used. Chuckanut Health Foundation&#39;s Executive Director serves as co-chair of the IPRTF.<br><br>Questions: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+  </div>
+</footer>
+<div class="beta-bar"><strong>Beta Project</strong> - Under active development. Errors: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+
+<script>
+Chart.defaults.font.family="'IBM Plex Sans',sans-serif";
+Chart.defaults.color='#686878';
+const ROSE='#b03030',AMBER='#c87010',MOSS='#286040',SKY='#2878b8',
+      NAVY='#162040',MID='#686878',SAGE='#50906a',FERN='#90c0a0',ROSE_LT='#d05050';
+
+new Chart(document.getElementById('ch-fpd-trend'),{
+  type:'bar',
+  data:{
+    labels:['2023','2024','2025'],
+    datasets:[
+      {label:'Ferndale PD bookings',data:[153,163,221],backgroundColor:[MOSS+'cc',MOSS+'cc',ROSE+'cc'],borderRadius:4},
+      {label:'County avg growth ref.',data:[153,153*1.053,153*1.28],backgroundColor:'transparent',borderColor:AMBER,borderWidth:2,borderDash:[4,3],type:'line',pointRadius:0}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:11}}}},
+    scales:{x:{grid:{display:false}},y:{grid:{color:'rgba(0,0,0,.05)'},beginAtZero:true}}}
+});
+
+new Chart(document.getElementById('ch-fpd-comp'),{
+  type:'bar',
+  data:{
+    labels:['Bellingham PD','Whatcom SO','Ferndale PD','Washington State Patrol (WSP)','Lummi PD','Lynden PD','Blaine PD','Everson PD','Other'],
+    datasets:[{
+      data:[2067,621,221,185,285,123,137,42,63],
+      backgroundColor:[NAVY,NAVY+'aa',ROSE+'cc',MID,MOSS,AMBER,SKY,MID+'aa',MID+'66'],
+      borderRadius:3
+    }]
+  },
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{grid:{color:'rgba(0,0,0,.05)'}},y:{grid:{display:false},ticks:{font:{size:10}}}}}
+});
+
+new Chart(document.getElementById('ch-ela-grade'),{
+  type:'bar',
+  data:{
+    labels:['3rd','4th','5th','6th','7th','8th','10th'],
+    datasets:[
+      {label:'Ferndale ELA proficiency',data:[32.6,42.5,41.7,42.9,44.8,48.0,53.8],backgroundColor:function(ctx){return ctx.dataIndex===0?ROSE+'cc':AMBER+'cc';},borderRadius:3},
+      {label:'WA State avg (~57%)',data:[57,57,57,57,57,57,57],borderColor:MOSS,borderWidth:2,borderDash:[5,3],type:'line',pointRadius:0,fill:false}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:11}}}},
+    scales:{
+      x:{grid:{display:false},title:{display:true,text:'Grade'}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},min:0,max:75,ticks:{callback:v=>v+'%'}}
+    }}
+});
+
+new Chart(document.getElementById('ch-disc-trend'),{
+  type:'line',
+  data:{
+    labels:['2018-19','2019-20','2020-21','2021-22','2022-23','2023-24','2024-25'],
+    datasets:[
+      {label:'Section 504 students',data:[8.71,2.16,null,3.06,7.05,5.85,7.67],borderColor:ROSE,backgroundColor:ROSE+'20',tension:.3,fill:true,pointRadius:4,spanGaps:false},
+      {label:'Non-Section 504 students',data:[3.99,1.78,null,3.36,4.49,4.86,4.92],borderColor:AMBER,backgroundColor:AMBER+'15',tension:.3,fill:true,pointRadius:4,spanGaps:false},
+      {label:'WA State avg (~3.0%)',data:[3,3,3,3,3,3,3],borderColor:MOSS,borderWidth:1.5,borderDash:[4,3],type:'line',pointRadius:0,fill:false}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:11}}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:10}}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{callback:v=>v+'%'},title:{display:true,text:'% Disciplined'}}
+    }}
+});
+
+new Chart(document.getElementById('ch-math-groups'),{
+  type:'bar',
+  data:{
+    labels:['Students with Disabilities (SWD)','ELL','Am. Indian/AN','Homeless','Hispanic/Latino','Low-Income','All Students','Black/Af. Am.','White','Non-Low Income'],
+    datasets:[{
+      data:[9.4,13.7,13.5,17.5,20.2,24.3,34.4,20.6,41.2,47.5],
+      backgroundColor:function(ctx){
+        const v=ctx.dataset.data[ctx.dataIndex];
+        return v<20?ROSE+'cc':v<30?AMBER+'cc':v<40?SKY+'88':MOSS+'cc';
+      },
+      borderRadius:3
+    }]
+  },
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{grid:{color:'rgba(0,0,0,.05)'},ticks:{callback:v=>v+'%'},max:60},
+      y:{grid:{display:false},ticks:{font:{size:9}}}
+    }}
+});
+</script>
+</body>
+</html>

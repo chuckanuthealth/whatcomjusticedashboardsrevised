@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ordinance 2023-039: What Voters Approved | Chuckanut Health Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --chf-teal:#6c8a8b;--chf-teal-dk:#4a6364;--chf-teal-lt:#d0dfe0;
+  --chf-olive:#96a821;--chf-olive-dk:#758246;--chf-olive-lt:#dce8a0;
+  --chf-amber:#d1963c;--chf-amber-lt:#f0cfa0;
+  --chf-near-black:#231f20;--chf-dark-gray:#58585a;--chf-mid-gray:#939598;--chf-light-gray:#bcbdc0;
+  --paper:#f9f8f4;--cream:#f0ece2;--rule:rgba(35,31,32,.1);
+  --forest:#4a6364;--moss:#758246;--amber:#d1963c;--rose:#8b2a2a;--sky:#6c8a8b;--slate:#58585a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito Sans',Helvetica,Arial,sans-serif;background:var(--paper);color:var(--chf-near-black);line-height:1.65;}
+.masthead{background:var(--chf-teal-dk);border-bottom:3px solid var(--chf-amber);position:sticky;top:0;z-index:100;}
+.mi{max-width:1360px;margin:0 auto;padding:12px 36px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.bm{width:38px;height:38px;border-radius:50%;background:var(--chf-amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bm svg{width:24px;height:20px;display:block;}
+.bname{font-size:.95rem;font-weight:800;color:#fff;}
+.bsub{font-size:.6rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--chf-teal-lt);}
+.back{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chf-teal-lt);text-decoration:none;padding:5px 13px;border:1px solid rgba(208,223,224,.35);border-radius:2px;}
+.back:hover{color:#fff;}
+
+/* KEY TAKEAWAYS */
+.key-takeaways{background:#fff;border:2px solid var(--chf-teal);border-radius:6px;margin:20px auto 0;max-width:1360px;overflow:hidden;}
+.kt-header{background:var(--chf-teal-dk);padding:14px 24px;display:flex;align-items:center;gap:14px;cursor:pointer;user-select:none;}
+.kt-label{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--chf-amber-lt);flex-shrink:0;}
+.kt-title{font-size:.95rem;font-weight:700;color:#fff;flex:1;}
+.kt-toggle{font-size:.7rem;color:rgba(255,255,255,.7);flex-shrink:0;font-family:monospace;}
+.kt-points{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));border-top:1px solid rgba(0,0,0,.06);}
+.kt-point{display:flex;gap:14px;padding:16px 20px;border-right:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.06);align-items:flex-start;}
+.kt-num{width:26px;height:26px;border-radius:50%;background:var(--chf-teal);color:#fff;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.kt-heading{font-size:.87rem;font-weight:700;color:var(--chf-near-black);margin-bottom:5px;line-height:1.3;}
+.kt-body{font-size:.8rem;color:var(--chf-dark-gray);line-height:1.65;}
+.kt-footer{padding:10px 20px;font-size:.72rem;color:#999;border-top:1px solid rgba(0,0,0,.06);font-style:italic;}
+
+.hero{background:linear-gradient(150deg,#0a1010 0%,var(--chf-teal-dk) 45%,#1a2820 100%);padding:52px 36px 42px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0,transparent 59px,rgba(255,255,255,.01) 59px,rgba(255,255,255,.01) 60px);}
+.hi{max-width:1360px;margin:0 auto;position:relative;}
+.eye{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--chf-amber);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.eye::before{content:'';display:inline-block;width:20px;height:1px;background:var(--chf-amber);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.1;color:#fff;font-weight:900;max-width:820px;margin-bottom:14px;}
+.hero h1 em{color:var(--chf-amber-lt);font-style:italic;}
+.hero-deck{color:var(--chf-teal-lt);font-size:.95rem;max-width:700px;line-height:1.78;margin-bottom:26px;}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;}
+.hp{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:2px;border:1px solid;}
+.hp-g{color:var(--chf-teal-lt);border-color:rgba(208,223,224,.3);background:rgba(74,99,100,.25);}
+.hp-a{color:var(--chf-amber-lt);border-color:rgba(240,207,160,.3);background:rgba(209,150,60,.2);}
+.hp-o{color:var(--chf-olive-lt);border-color:rgba(220,232,160,.3);background:rgba(150,168,33,.2);}
+
+.wrap{max-width:1360px;margin:0 auto;padding:0 36px 60px;}
+.sh{display:flex;align-items:center;gap:14px;padding:28px 0 18px;border-bottom:2px solid var(--rule);margin-bottom:22px;}
+.stag{font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:4px 11px;border-radius:2px;}
+.stag-t{background:rgba(108,138,139,.1);color:var(--chf-teal-dk);border:1px solid rgba(108,138,139,.25);}
+.stag-o{background:rgba(150,168,33,.1);color:var(--chf-olive-dk);border:1px solid rgba(150,168,33,.25);}
+.stag-a{background:rgba(209,150,60,.12);color:#8a5a10;border:1px solid rgba(209,150,60,.3);}
+.stag-r{background:rgba(139,42,42,.08);color:#8b2a2a;border:1px solid rgba(139,42,42,.2);}
+.st{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;}
+
+/* SECTION CARDS */
+.section-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:24px;}
+.ord-section{background:#fff;border:1px solid var(--rule);border-radius:6px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.05);}
+.os-header{display:grid;grid-template-columns:80px 1fr;gap:0;cursor:pointer;user-select:none;}
+.os-num{background:var(--chf-teal-dk);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;min-height:80px;flex-shrink:0;}
+.os-title-wrap{padding:14px 20px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.os-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--chf-near-black);line-height:1.2;}
+.os-subtitle{font-size:.75rem;color:var(--chf-dark-gray);margin-top:2px;}
+.os-toggle{font-size:.7rem;color:var(--chf-mid-gray);flex-shrink:0;}
+.os-body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+@media(max-width:700px){.os-body{grid-template-columns:1fr;}}
+.os-original{padding:18px 20px;border-right:1px solid var(--rule);background:var(--cream);}
+.os-plain{padding:18px 20px;}
+.os-col-label{font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.os-original .os-col-label{color:var(--chf-mid-gray);}
+.os-plain .os-col-label{color:var(--chf-teal-dk);}
+.os-text{font-size:.83rem;color:var(--chf-dark-gray);line-height:1.7;font-style:italic;}
+.os-translation{font-size:.85rem;color:var(--chf-near-black);line-height:1.7;}
+.os-voter{background:var(--chf-teal-dk);color:#fff;padding:12px 20px;display:flex;gap:12px;align-items:flex-start;}
+.os-voter-icon{font-size:1rem;flex-shrink:0;margin-top:2px;}
+.os-voter-label{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--chf-amber-lt);margin-bottom:3px;}
+.os-voter-text{font-size:.8rem;color:var(--chf-teal-lt);line-height:1.6;}
+.os-voter-text strong{color:#fff;}
+
+/* STATUS badges */
+.os-status{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:2px;font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-left:8px;}
+.status-met{background:rgba(150,168,33,.12);color:var(--chf-olive-dk);}
+.status-watch{background:rgba(209,150,60,.12);color:#8a5a10;}
+.status-risk{background:rgba(139,42,42,.08);color:#8b2a2a;}
+.status-active{background:rgba(108,138,139,.1);color:var(--chf-teal-dk);}
+
+/* COMMITMENT TRACKER */
+.tracker{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:24px;}
+.tc{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:14px 16px;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.tc-top{height:4px;margin:-14px -16px 12px;border-radius:0;}
+.tc-label{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chf-mid-gray);margin-bottom:5px;}
+.tc-commitment{font-size:.85rem;font-weight:700;color:var(--chf-near-black);margin-bottom:6px;line-height:1.35;}
+.tc-status{font-size:.78rem;color:var(--chf-dark-gray);line-height:1.55;}
+.tc-verdict{margin-top:8px;padding-top:8px;border-top:1px solid var(--rule);}
+
+.rt{background:var(--cream);border-left:4px solid var(--chf-amber);padding:14px 18px;margin-bottom:20px;border-radius:0 4px 4px 0;font-size:.87rem;color:var(--chf-dark-gray);line-height:1.7;}
+.rt strong{color:var(--chf-near-black);}
+.rt-label{font-size:.57rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--chf-amber);display:block;margin-bottom:5px;}
+.rt.olive{border-left-color:var(--chf-olive);}.rt.olive .rt-label{color:var(--chf-olive-dk);}
+.rt.red{border-left-color:var(--rose);}.rt.red .rt-label{color:var(--rose);}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mi">
+    <a class="brand" href="index.html">
+      <div class="bm"><svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/><line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/><path d="M5 26.5 Q10 25 16 26.5 Q22 28 28 26.5" stroke="white" stroke-width=".8" fill="none" opacity=".35"/></svg></div>
+      <div><div class="bname">Chuckanut Health Foundation</div><div class="bsub">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back" href="index.html">← All Dashboards</a>
+  </div>
+</header>
+
+<div class="key-takeaways">
+  <div class="kt-header" onclick="var c=document.getElementById('kt-c');c.style.display=c.style.display==='none'?'block':'none';this.querySelector('.kt-toggle').textContent=c.style.display==='none'?'▼ Show':'▲ Hide'">
+    <div class="kt-label">📋 Start Here</div>
+    <div class="kt-title">Three things to know before reading the ordinance</div>
+    <div class="kt-toggle">▲ Hide</div>
+  </div>
+  <div id="kt-c">
+    <div class="kt-points">
+      <div class="kt-point"><div class="kt-num">1</div><div><div class="kt-heading">The ordinance and the ILA work together.</div><div class="kt-body">Ordinance 2023-039 authorized the 0.2% sales tax ballot proposition and established governance structures (Finance and Facility Advisory Board (FFAB), Incarceration Prevention and Reduction Task Force (IPRTF) role, Implementation Plan process). The Interlocal Agreement (ILA) between the County and seven cities sets the specific financial terms, including the 50% upstream investment target. Reading either document alone gives only part of the picture.</div></div></div>
+      <div class="kt-point"><div class="kt-num">2</div><div><div class="kt-heading">The ordinance uses different language for different commitments.</div><div class="kt-body">Capital construction and bond authorization use mandatory verbs ("shall," "will," "may"). Upstream investment commitments use "intends," "requests," and "endeavor." This is a factual pattern in the text. Whether it reflects deliberate drafting choice, ordinary legislative convention, or something else is a separate question readers can form their own view on.</div></div></div>
+      <div class="kt-point"><div class="kt-num">3</div><div><div class="kt-heading">Section 9.4 and the ILA cover different sizing questions.</div><div class="kt-body">ILA Recital (c) addresses initial sizing: facilities must be sized based on a "fair analysis" accounting for "strategic investments to avoid unnecessary incarceration." Section 9.4 of the ordinance governs future expansion, after a facility is built and reaches 85% capacity for 8 of any 12 consecutive months. The current planning cycle is an initial sizing exercise, not an expansion exercise.</div></div></div>
+    </div>
+    <div class="kt-footer">This dashboard presents a section-by-section plain-language translation of Ordinance 2023-039. All quoted text is directly from the ordinance or the ILA. Translations paraphrase the legal language; they are not legal advice.</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hi">
+    <div class="eye">Policy Guide · Ordinance 2023-039 · Plain Language Translation</div>
+    <h1>What Whatcom County voters<br>approved in <em>November 2023</em></h1>
+    <p class="hero-deck">Ordinance 2023-039 is 12 sections long and written in legal language. This guide presents each section side-by-side: the original language and a plain-language translation of what it says. Readers can review the ordinance text for themselves and draw their own conclusions about how its commitments are being implemented.</p>
+    <div class="hero-pills">
+      <span class="hp hp-g">Passed unanimously by County Council</span>
+      <span class="hp hp-a">Approved by voters November 2023</span>
+      <span class="hp hp-o">12 sections · 15 action items</span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<div class="sh" style="margin-top:8px;"><span class="stag stag-t">The Big Picture</span><div class="st">What This Ordinance Is and Why It Exists</div></div>
+
+<div class="rt olive">
+  <span class="rt-label">Context</span>
+  Ordinance 2023-039 was adopted in November 2023 after years of analysis and community engagement, including the Vera Institute's 2017 report, the IPRTF's ongoing work, and the Stakeholder Advisory Committee process that produced the Justice Project Needs Assessment. The ordinance both authorized the ballot proposition for a 0.2% sales tax and established the governance structures (FFAB, IPRTF advisory role, biennial Implementation Plan review) that shape how the proceeds are allocated. It is the anchoring legal document for the current Justice Project, and its specific language sits at the center of current policy discussions about jail sizing, behavioral health investment, and the ILA renegotiation.
+</div>
+
+<div class="section-grid">
+
+<!-- SECTION 1 -->
+<div class="ord-section">
+  <div class="os-header">
+    <div class="os-num">§1</div>
+    <div class="os-title-wrap">
+      <div>
+        <div class="os-title">Authorization of Sales and Use Tax <span class="os-status status-met">✓ Passed by voters</span></div>
+        <div class="os-subtitle">The ballot proposition, what voters were actually asked</div>
+      </div>
+    </div>
+  </div>
+  <div class="os-body">
+    <div class="os-original">
+      <div class="os-col-label">📄 Original Language</div>
+      <div class="os-text">"A ballot proposition shall be submitted to the qualified electors of Whatcom County... to authorize the County Council to fix and impose a local sales and use tax of two-tenths of one percent (0.002 or 20 cents for every $100) to provide funding for public health, safety, and justice facilities and services, including a new County jail, behavioral health, substance use disorder treatment, supportive housing, public safety, and other criminal justice facilities and services."</div>
+    </div>
+    <div class="os-plain">
+      <div class="os-col-label">🗣️ Plain Language</div>
+      <div class="os-translation">Voters were asked to approve a 0.2% sales tax, 20 cents on every $100 spent, to fund a package that includes a new jail, behavioral health treatment, substance use disorder treatment, supportive housing, and other public health, safety, and justice purposes. All of these purposes are named in the ballot language.</div>
+    </div>
+  </div>
+  <div class="os-voter">
+    <div class="os-voter-icon">🗳️</div>
+    <div><div class="os-voter-label">What the ballot language says</div><div class="os-voter-text">The ballot proposition listed both jail construction and behavioral health / upstream services as authorized uses. The relative share of proceeds going to each is governed by the ordinance and the ILA, which are addressed in the sections below.</div></div>
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="ord-section">
+  <div class="os-header">
+    <div class="os-num">§3</div>
+    <div class="os-title-wrap">
+      <div>
+        <div class="os-title">Sales and Use Tax Purpose <span class="os-status status-watch">⚠ Watch</span></div>
+        <div class="os-subtitle">What the money is for, the full scope</div>
+      </div>
+    </div>
+  </div>
+  <div class="os-body">
+    <div class="os-original">
+      <div class="os-col-label">📄 Original Language</div>
+      <div class="os-text">"The primary purpose of initial expenditures of the proceeds shall be to construct a jail and behavioral health facilities needed to promote public health and safety. Proceeds shall also support expansion of incarceration reduction programs, access to behavioral health services, re-entry services, supportive housing, diversion, and accountability measures to monitor progress and inform future planning."</div>
+    </div>
+    <div class="os-plain">
+      <div class="os-col-label">🗣️ Plain Language</div>
+      <div class="os-translation">The ordinance identifies jail and behavioral health facility construction as the primary purpose of initial expenditures. It then lists additional named purposes: incarceration reduction programs, behavioral health services, re-entry services, supportive housing, diversion, and accountability measures. The ordinance uses "shall also support" to connect these additional purposes to the primary capital expenditures. How the two are balanced over time is addressed in the ILA and financing scenarios.</div>
+    </div>
+  </div>
+  <div class="os-voter">
+    <div class="os-voter-icon">📋</div>
+    <div><div class="os-voter-label">Relationship to financing</div><div class="os-voter-text">The PFM financing scenarios model different pathways for when revenue begins to flow to each purpose. In the modeled scenarios, behavioral health's share of ongoing revenue grows over time, with the 50% ILA target set for no later than 2030. See the ILA section and financing scenarios for specifics.</div></div>
+  </div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="ord-section">
+  <div class="os-header">
+    <div class="os-num">§4</div>
+    <div class="os-title-wrap">
+      <div>
+        <div class="os-title">Eligible Expenditures, Small City Exception <span class="os-status status-watch">⚠ Note</span></div>
+        <div class="os-subtitle">What the Implementation Plan governs, and who it doesn't</div>
+      </div>
+    </div>
+  </div>
+  <div class="os-body">
+    <div class="os-original">
+      <div class="os-col-label">📄 Original Language</div>
+      <div class="os-text">"Cities within Whatcom County with a 2023 population less than 20,000 people may use proceeds from this sales and use tax for any public health, safety, and justice purpose, including but not limited to municipal public safety expenditures, and which use shall not be limited or restricted by the provisions and guidance of the Implementation Plan."</div>
+    </div>
+    <div class="os-plain">
+      <div class="os-col-label">🗣️ Plain Language</div>
+      <div class="os-translation">Cities with fewer than 20,000 residents in 2023, which includes Lynden, Ferndale, Blaine, Everson, Nooksack, and Sumas, can spend their share of the sales tax on any public safety purpose, including police operations. They are <strong>not required</strong> to follow the Implementation Plan's guidance on how to spend it.</div>
+    </div>
+  </div>
+  <div class="os-voter">
+    <div class="os-voter-icon">📋</div>
+    <div><div class="os-voter-label">What this means practically</div><div class="os-voter-text">The Implementation Plan's guidance applies primarily to Whatcom County and Bellingham (both with populations over 20,000). Six smaller cities have discretion over how they spend their share of sales tax revenue. Upstream investment commitments across the seven-city group are therefore governed by the ILA rather than by the ordinance alone.</div></div>
+  </div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="ord-section">
+  <div class="os-header">
+    <div class="os-num">§5</div>
+    <div class="os-title-wrap">
+      <div>
+        <div class="os-title">Interjurisdictional Coordination, Five Numbered Items <span class="os-status status-watch">⚠ Read closely</span></div>
+        <div class="os-subtitle">Directs the Executive to negotiate an ILA containing specific provisions, contains five numbered items</div>
+      </div>
+    </div>
+  </div>
+  <div class="os-body">
+    <div class="os-original">
+      <div class="os-col-label">📄 Original Language</div>
+      <div class="os-text">Section 5 contains five numbered items. Item 1 directs the Executive to <strong>"endeavor to develop an agreement"</strong> that: (a) acknowledges proceeds used for mutual benefit; (b) "maximizes utilization of the <em>remainder</em>" for upstream services; (c) acknowledges cities' request to eliminate booking restrictions, establishes an 85%/8-of-12-month expansion mechanism, and in a last resort relies on judicial booking restrictions; and (d) "allows for cost-effective bonding" by sharing the first 4–6 years of revenue to reduce bond size.<br><br>Item 2 directs inclusion of the Finance Advisory Board in the ILA. Item 3 directs IPRTF to establish Justice Project Oversight and Planning Committee (JPOP) with the detailed membership list. Items 4–5 address BIPOC representation and WREC consultation.</div>
+    </div>
+    <div class="os-plain">
+      <div class="os-col-label">🗣️ Plain Language</div>
+      <div class="os-translation">Section 5 uses three key verbs that carry specific legal weight: <strong>"endeavor," "requests," and "intends."</strong> In legal drafting, these are generally treated as softer than mandatory verbs like "shall" or "must." The Executive is directed to "endeavor to develop" an ILA containing the listed commitments; the Council "requests" certain actions; and the document expresses "intent" on various points. Section 5.1(c) contains the 85% / 8-of-12-month expansion trigger, framed as a city request to be acknowledged in the ILA. Section 5.1(d) authorizes sharing of the first four-to-six years of sales tax revenue to reduce bond size, a financing mechanism that governs how capital and ongoing revenue streams are structured.</div>
+    </div>
+  </div>
+  <div class="os-voter">
+    <div class="os-voter-icon">⚖️</div>
+    <div><div class="os-voter-label">Where the specific terms are defined</div><div class="os-voter-text">The ordinance's Section 5 instructs the Executive to negotiate an ILA with specified content. The ILA itself contains the specific percentages, schedules, and funding mechanisms. The 50% upstream investment target appears in ILA Recital (d), set for no later than 2030 after capital contributions are complete. The ILA is subject to periodic renegotiation.</div></div>
+  </div>
+</div>
+
+<!-- SECTION 7 -->
+<div class="ord-section">
+  <div class="os-header">
+    <div class="os-num">§7</div>
+    <div class="os-title-wrap">
+      <div>
+        <div class="os-title">Incarceration Prevention and Reduction Investments <span class="os-status status-watch">⚠ Watch</span></div>
+        <div class="os-subtitle">The ordinance's commitment to ongoing upstream investment alongside capital construction</div>
+      </div>
+    </div>
+  </div>
+  <div class="os-body">
+    <div class="os-original">
+      <div class="os-col-label">📄 Original Language</div>
+      <div class="os-text">"Whatcom County will continue to make initial and ongoing investments, using a combination of proceeds from this sales and use tax and other local, state, and federal funds, in Justice Project Implementation Plan projects that increase access to community-based behavioral health services, substance use disorder treatment, re-entry services, supportive housing, diversion, and other incarceration reduction programs. Investments will begin in 2023 and occur <em>concurrently</em> with the planning and construction of a new jail facility."</div>
+    </div>
+    <div class="os-plain">
+      <div class="os-col-label">🗣️ Plain Language</div>
+      <div class="os-translation">The ordinance commits to upstream investments occurring "concurrently" with jail construction, that is, at the same time, rather than only after construction. However, the section uses the verbs "will continue" and "intends" rather than specifying a fixed share or schedule. The specific percentages and timing are addressed in the ILA and in PFM's financing scenarios.</div>
+    </div>
+  </div>
+  <div class="os-voter">
+    <div class="os-voter-icon">📑</div>
+    <div><div class="os-voter-label">The specific terms in the ILA</div><div class="os-voter-text">ILA Recital (d) states: <em>"Applying a minimum of 50% of the ongoing Sales Tax revenue to other implementation priorities and goals to be accomplished starting no later than 2030, after the County and Cities have contributed to the up-front capital allocation as outlined in section 3t."</em> This places the 50% target on <em>ongoing</em> (non-capital) sales tax revenue, with an effective date of no later than 2030. The PFM financing scenarios model how this ramps up over time: in the early years, a larger share flows to debt service and capital contributions; ongoing behavioral health funding grows as capital obligations are satisfied.</div></div>
+  </div>
+</div>
+
+<!-- SECTION 8 -->
+<div class="ord-section">
+  <div class="os-header">
+    <div class="os-num">§8</div>
+    <div class="os-title-wrap">
+      <div>
+        <div class="os-title">Subsequent Implementation Plans, Biennial Updates <span class="os-status status-active">→ Active</span></div>
+        <div class="os-subtitle">How the plan gets updated and who controls it</div>
+      </div>
+    </div>
+  </div>
+  <div class="os-body">
+    <div class="os-original">
+      <div class="os-col-label">📄 Original Language</div>
+      <div class="os-text">"No less than every two years, the Whatcom County Executive shall coordinate with the IPRTF/LJC and Finance Advisory Board to update the Implementation Plan with a detailed Spending Plan for the public health, safety, and justice tax... No less than every five years, the Whatcom County Executive shall coordinate with the IPRTF/LJC and Finance Advisory Board to update the Justice Project Implementation Plan based on an analysis of data collected, measurements for outcomes and efficacy."</div>
+    </div>
+    <div class="os-plain">
+      <div class="os-col-label">🗣️ Plain Language</div>
+      <div class="os-translation">The ordinance requires two distinct update cycles. Every two years, the Implementation Plan must be updated with a specific spending plan for the sales tax. Every five years, the full Implementation Plan must be reviewed and updated based on outcome data. Both processes are led by the Executive in coordination with the IPRTF/LJC and the Finance Advisory Board.</div>
+    </div>
+  </div>
+  <div class="os-voter">
+    <div class="os-voter-icon">📊</div>
+    <div><div class="os-voter-label">How the update process works</div><div class="os-voter-text">The biennial and five-year update cycles are the formal mechanism by which Implementation Plan priorities, spending, and outcomes are reviewed and adjusted over time. Both processes require formal coordination between the Executive, the IPRTF/LJC, and the FFAB, giving each body a defined role in how the plan evolves.</div></div>
+  </div>
+</div>
+
+<!-- SECTION 9 -->
+<div class="ord-section">
+  <div class="os-header">
+    <div class="os-num">§9</div>
+    <div class="os-title-wrap">
+      <div>
+        <div class="os-title">Initial Sizing, Future Expansion, and Independent Audit <span class="os-status status-active">→ Active</span></div>
+        <div class="os-subtitle">How the facility is sized initially, when expansion can be considered, and the audit requirement</div>
+      </div>
+    </div>
+  </div>
+  <div class="os-body">
+    <div class="os-original">
+      <div class="os-col-label">📄 Original Language</div>
+      <div class="os-text">ILA Recital (c) commits the Parties to: <em>"Develop and construct an appropriately sized Justice Facility and Behavioral Health Treatment Center based on a fair analysis of jail use, bookings, and population growth, while taking into consideration strategic investments to avoid unnecessary incarceration."</em><br><br>Ordinance Section 9.4 addresses expansion of a built facility: expansion requires examination of diversion program success, population growth, and community engagement before proceeding. The trigger mechanism referenced in Section 5.1(c) is 85% of operational capacity for 8 of any 12 consecutive months. A 10-year independent audit of the tax and Implementation Plan is also required.</div>
+    </div>
+    <div class="os-plain">
+      <div class="os-col-label">🗣️ Plain Language</div>
+      <div class="os-translation">Two distinct questions are addressed here. <strong>Initial sizing</strong> is governed by ILA Recital (c): the facility must be sized based on a "fair analysis" that accounts for both standard drivers (jail use, bookings, population growth) and "strategic investments to avoid unnecessary incarceration." <strong>Future expansion</strong> of an already-built facility is governed by Section 9.4 and the 85%/8-of-12 trigger, this applies after the facility is operating, not during initial sizing. A 10-year audit requirement provides an external review mechanism.</div>
+    </div>
+  </div>
+  <div class="os-voter">
+    <div class="os-voter-icon">📐</div>
+    <div><div class="os-voter-label">The initial-sizing question</div><div class="os-voter-text">The current planning cycle is an initial-sizing exercise under ILA Recital (c). What constitutes a "fair analysis" and how "strategic investments to avoid unnecessary incarceration" are weighed in that analysis are live questions in the April 2026 decision cycle. The Pasquo Planners forecast and the STV / EP&amp;A Behavioral Health Analysis are the principal analytical inputs; the Prosecutorial Diversion Addendum (Attachment B) is identified in the BCC report as analysis still in progress at the time of that report's release.</div></div>
+  </div>
+</div>
+
+</div><!-- end section-grid -->
+
+<!-- THE 15 PROJECTS -->
+<div class="sh"><span class="stag stag-o">The Implementation Plan</span><div class="st">The 15 Projects Voters Approved Funding For</div></div>
+
+<div class="rt">
+  <span class="rt-label">What the Implementation Plan Is</span>
+  The Implementation Plan (Exhibit A to the ordinance) contains 15 specific projects organized into five strategies. Each project has a need statement, recommendations, and desired outcomes. Together, these projects constitute the Plan that the biennial update process reviews and that the sales tax revenue is directed toward.
+</div>
+
+<div class="tracker">
+  <div class="tc">
+    <div class="tc-top" style="background:var(--chf-teal);"></div>
+    <div class="tc-label">Strategy I · Oversight &amp; Accountability</div>
+    <div class="tc-commitment">Project 1: Establish JPOP Committee</div>
+    <div class="tc-status">Justice Project Oversight and Planning Committee, broad community membership required including formerly incarcerated individuals and tribal representatives.</div>
+    <div class="tc-verdict"><span class="os-status status-active">→ Established</span></div>
+  </div>
+  <div class="tc">
+    <div class="tc-top" style="background:var(--chf-teal);"></div>
+    <div class="tc-label">Strategy I · Oversight &amp; Accountability</div>
+    <div class="tc-commitment">Project 2: Establish Finance Advisory Board (FFAB)</div>
+    <div class="tc-status">The ordinance directs creation of the Finance Advisory Board through Project 2 of the Implementation Plan. The ILA then formally constitutes it: "The Parties agree to form the County and Cities Justice Facility and Behavioral Health Treatment Center Finance and Facility Advisory Board." Both documents are required to fully establish its authority.</div>
+    <div class="tc-verdict"><span class="os-status status-active">→ Established (ordinance + ILA)</span></div>
+  </div>
+  <div class="tc">
+    <div class="tc-top" style="background:var(--chf-teal);"></div>
+    <div class="tc-label">Strategy I · Oversight &amp; Accountability</div>
+    <div class="tc-commitment">Project 3: Data collection and public dashboard</div>
+    <div class="tc-status">Hire Criminal Justice Informatics Specialist and Application Administrator. Collect data to measure progress. Develop a public-facing data dashboard.</div>
+    <div class="tc-verdict"><span class="os-status status-watch">⚠ In progress</span></div>
+  </div>
+  <div class="tc">
+    <div class="tc-top" style="background:var(--chf-olive);"></div>
+    <div class="tc-label">Strategy II · Behavioral Health Access</div>
+    <div class="tc-commitment">Project 4: Address behavioral health workforce shortages</div>
+    <div class="tc-status">Recruitment, retention, fair pay. Ensure inclusive, well-trained workforce for intensive case management, MH/SUD treatment, housing, and re-entry support.</div>
+    <div class="tc-verdict"><span class="os-status status-watch">⚠ Ongoing</span></div>
+  </div>
+  <div class="tc">
+    <div class="tc-top" style="background:var(--chf-olive);"></div>
+    <div class="tc-label">Strategy II · Behavioral Health Access</div>
+    <div class="tc-commitment">Project 5: Build coordination systems between organizations</div>
+    <div class="tc-status">Systems for communication and coordination between organizations for a seamless continuum of care. Includes Law Enforcement Assisted Diversion (LEAD), Ground-Level Response and Coordinated Engagement (GRACE), and crisis response coordination.</div>
+    <div class="tc-verdict"><span class="os-status status-active">→ Active</span></div>
+  </div>
+  <div class="tc">
+    <div class="tc-top" style="background:var(--chf-olive);"></div>
+    <div class="tc-label">Strategy II · Behavioral Health Access</div>
+    <div class="tc-commitment">Project 6: Increase diversion program capacity</div>
+    <div class="tc-status">LEAD, GRACE, Mental Health Court, Drug Court. Provide staff support and increase capacity of programs that divert people from incarceration.</div>
+    <div class="tc-verdict"><span class="os-status status-active">→ Active</span></div>
+  </div>
+  <div class="tc">
+    <div class="tc-top" style="background:var(--chf-amber);"></div>
+    <div class="tc-label">Strategy III · Facilities</div>
+    <div class="tc-commitment">Project 7: Build 23-hour Crisis Relief Center</div>
+    <div class="tc-status">Behavioral Health Urgent Care open 24/7. Up to 23h59m stays. Accept all walk-ins, drop-offs from first responders, 988 referrals without medical clearance. State funding secured.</div>
+    <div class="tc-verdict"><span class="os-status status-met">✓ Funded/Building</span></div>
+  </div>
+  <div class="tc">
+    <div class="tc-top" style="background:var(--chf-amber);"></div>
+    <div class="tc-label">Strategy III · Facilities</div>
+    <div class="tc-commitment">Project 8: Build new jail and behavioral health treatment center</div>
+    <div class="tc-status">Secure detention with rehabilitation services and diversion options. Co-located behavioral health treatment center as alternative to incarceration. LaBounty Drive site, Ferndale.</div>
+    <div class="tc-verdict"><span class="os-status status-active">→ In planning phase</span></div>
+  </div>
+  <div class="tc">
+    <div class="tc-top" style="background:var(--chf-amber);"></div>
+    <div class="tc-label">Strategy III · Facilities</div>
+    <div class="tc-commitment">Project 9: Identify additional behavioral health facilities needed</div>
+    <div class="tc-status">Bring lived experience and experts together to design solutions. Includes the Co-Occurring Disorders facility at 2000 Division, currently under analysis via STV/EP&amp;A report.</div>
+    <div class="tc-verdict"><span class="os-status status-watch">⚠ Analysis underway</span></div>
+  </div>
+  <div class="tc">
+    <div class="tc-top" style="background:var(--chf-olive-dk);"></div>
+    <div class="tc-label">Strategy IV · Reduce Re-incarceration</div>
+    <div class="tc-commitment">Project 10: Transportation from detention/treatment to safe destination</div>
+    <div class="tc-status">Ensure people leaving jail or treatment have a safe place to go and transportation to get there. Reduce relapse and re-incarceration from housing instability at release.</div>
+    <div class="tc-verdict"><span class="os-status status-watch">⚠ Ongoing</span></div>
+  </div>
+  <div class="tc">
+    <div class="tc-top" style="background:var(--chf-olive-dk);"></div>
+    <div class="tc-label">Strategy IV · Reduce Re-incarceration</div>
+    <div class="tc-commitment">Project 11: Bolster re-entry support services</div>
+    <div class="tc-status">Re-entry specialists, case management, peer support, housing, employment, and healthcare coordination. Establish coordinated re-entry support locations.</div>
+    <div class="tc-verdict"><span class="os-status status-active">→ Active</span></div>
+  </div>
+  <div class="tc">
+    <div class="tc-top" style="background:var(--chf-olive-dk);"></div>
+    <div class="tc-label">Strategy IV · Reduce Re-incarceration</div>
+    <div class="tc-commitment">Project 12: Expand supportive housing for people with behavioral health history</div>
+    <div class="tc-status">Additional housing facilities with on-site clinical support. Small recovery/supportive housing capital projects. Outreach to Nooksack Tribe and Lummi Nation.</div>
+    <div class="tc-verdict"><span class="os-status status-watch">⚠ Ongoing</span></div>
+  </div>
+  <div class="tc">
+    <div class="tc-top" style="background:var(--chf-dark-gray);"></div>
+    <div class="tc-label">Strategy V · System Changes</div>
+    <div class="tc-commitment">Project 13: Court system changes for timely resolution</div>
+    <div class="tc-status">Promote timely resolution of court cases. Reduce number of people held pretrial and length of time held. Public defender and prosecutor resources are part of this.</div>
+    <div class="tc-verdict"><span class="os-status status-watch">⚠ Ongoing</span></div>
+  </div>
+  <div class="tc">
+    <div class="tc-top" style="background:var(--chf-dark-gray);"></div>
+    <div class="tc-label">Strategy V · System Changes</div>
+    <div class="tc-commitment">Projects 14–15: State advocacy and Medicaid waiver</div>
+    <div class="tc-status">Advocate for state funding and policy for supportive housing, diversion, and behavioral health. Advocate for Medicaid waiver for jail-based health services.</div>
+    <div class="tc-verdict"><span class="os-status status-active">→ Active advocacy</span></div>
+  </div>
+</div>
+
+<!-- LANGUAGE ANALYSIS -->
+<div class="sh"><span class="stag stag-r">Legal Language Analysis</span><div class="st">The Words That Determine What Was Actually Promised</div></div>
+
+<div style="background:#fff;border:1px solid var(--rule);border-radius:5px;overflow:hidden;margin-bottom:22px;box-shadow:0 1px 6px rgba(0,0,0,.05);">
+  <div style="background:var(--chf-near-black);padding:13px 20px;">
+    <div style="font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--chf-amber-lt);margin-bottom:4px;">Mandatory vs. Aspirational Language, Direct Comparison</div>
+    <div style="font-size:.8rem;color:rgba(255,255,255,.7);">In legal drafting, the distinction between these words determines whether a commitment is enforceable.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);">
+    <div style="padding:16px 20px;border-right:1px solid var(--rule);">
+      <div style="font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:10px;">Aspirational, used for upstream commitments</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="background:rgba(139,42,42,.05);border-left:3px solid var(--rose);padding:8px 12px;border-radius:0 3px 3px 0;">
+          <div style="font-size:.85rem;font-weight:700;color:var(--chf-near-black);">"Endeavor to develop an agreement"</div>
+          <div style="font-size:.75rem;color:var(--chf-dark-gray);margin-top:2px;">Section 5.1, directs the Executive to negotiate an ILA containing the listed provisions</div>
+        </div>
+        <div style="background:rgba(139,42,42,.05);border-left:3px solid var(--rose);padding:8px 12px;border-radius:0 3px 3px 0;">
+          <div style="font-size:.85rem;font-weight:700;color:var(--chf-near-black);">"Maximize utilization of the remainder"</div>
+          <div style="font-size:.75rem;color:var(--chf-dark-gray);margin-top:2px;">Section 5.1(b), directs remaining proceeds after capital toward upstream investments</div>
+        </div>
+        <div style="background:rgba(139,42,42,.05);border-left:3px solid var(--rose);padding:8px 12px;border-radius:0 3px 3px 0;">
+          <div style="font-size:.85rem;font-weight:700;color:var(--chf-near-black);">"Intends to provide sufficient budgetary authority"</div>
+          <div style="font-size:.75rem;color:var(--chf-dark-gray);margin-top:2px;">Section 7.3, expresses intent regarding budgetary authority for upstream priorities</div>
+        </div>
+        <div style="background:rgba(139,42,42,.05);border-left:3px solid var(--rose);padding:8px 12px;border-radius:0 3px 3px 0;">
+          <div style="font-size:.85rem;font-weight:700;color:var(--chf-near-black);">"Requests the Executive to include such expenses"</div>
+          <div style="font-size:.75rem;color:var(--chf-dark-gray);margin-top:2px;">Section 7.2, Council directs a request to the Executive rather than a mandate</div>
+        </div>
+      </div>
+    </div>
+    <div style="padding:16px 20px;">
+      <div style="font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--chf-olive-dk);margin-bottom:10px;">Mandatory, used for capital/bonding commitments</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="background:rgba(150,168,33,.07);border-left:3px solid var(--chf-olive);padding:8px 12px;border-radius:0 3px 3px 0;">
+          <div style="font-size:.85rem;font-weight:700;color:var(--chf-near-black);">"A ballot proposition shall be submitted"</div>
+          <div style="font-size:.75rem;color:var(--chf-dark-gray);margin-top:2px;">Section 1, mandatory, no discretion</div>
+        </div>
+        <div style="background:rgba(150,168,33,.07);border-left:3px solid var(--chf-olive);padding:8px 12px;border-radius:0 3px 3px 0;">
+          <div style="font-size:.85rem;font-weight:700;color:var(--chf-near-black);">"All of the County's portion... will be deposited"</div>
+          <div style="font-size:.75rem;color:var(--chf-dark-gray);margin-top:2px;">Section 2, proceeds go into the fund, no discretion</div>
+        </div>
+        <div style="background:rgba(150,168,33,.07);border-left:3px solid var(--chf-olive);padding:8px 12px;border-radius:0 3px 3px 0;">
+          <div style="font-size:.85rem;font-weight:700;color:var(--chf-near-black);">"The County may issue general obligation bonds"</div>
+          <div style="font-size:.75rem;color:var(--chf-dark-gray);margin-top:2px;">Section 6, bonding authority is granted clearly</div>
+        </div>
+        <div style="background:rgba(150,168,33,.07);border-left:3px solid var(--chf-olive);padding:8px 12px;border-radius:0 3px 3px 0;">
+          <div style="font-size:.85rem;font-weight:700;color:var(--chf-near-black);">"This agreement shall be executed... no later than June 1, 2024"</div>
+          <div style="font-size:.75rem;color:var(--chf-dark-gray);margin-top:2px;">Section 5.1, the deadline for the ILA was mandatory even if its contents weren't</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:12px 20px;border-top:1px solid var(--rule);background:var(--cream);font-size:.78rem;color:var(--chf-dark-gray);line-height:1.7;">
+    <strong>The pattern:</strong> Commitments related to the sales tax mechanism, bond issuance, and ILA execution deadlines use mandatory language ("shall," "will," "may"). Commitments related to upstream investment use conditional or directive language ("endeavor," "intends," "requests," "maximize the remainder"). The distinction is visible on the face of the text. Readers may reach different conclusions about how the softer verbs should be interpreted in practice, and about whether the ordinance's aspirational language is binding in substance even where it is not mandatory in form.
+  </div>
+</div>
+
+<!-- OPEN QUESTIONS -->
+<div class="sh"><span class="stag stag-t">Live Policy Questions</span><div class="st">What Is Currently Being Decided Under This Ordinance</div></div>
+
+<div class="rt">
+  <span class="rt-label">The April 28, 2026 Council Decision</span>
+  The County Council is scheduled to provide direction on a budget cap and project values for the Justice Facility and Behavioral Care Center. The FFAB unanimously recommended $225 million ($205M jail + $20M BCC) at its April 9 meeting. The Pasquo Planners forecast projects a 2030 primary bed need of 422, rising to 604 by 2050 (assuming 25-day ALOS and 20.5 bookings/day). The EP&amp;A Behavioral Health Analysis has provided service-model recommendations for the BCC; its Prosecutorial Diversion Addendum is identified as analysis still in progress at the time of the April 14 integrated presentation. How the Council weighs these inputs against ILA Recital (c)'s "fair analysis" requirement is a live question.
+</div>
+
+<div class="rt">
+  <span class="rt-label">The ILA Renegotiation</span>
+  The Interlocal Agreement is subject to periodic renegotiation. The specific terms defining how ongoing sales tax revenue is allocated between capital contributions and upstream investment, including the 50% target set for no later than 2030 under Recital (d), are defined in the ILA rather than in the ordinance itself. The ordinance's Section 8 biennial and five-year update cycles provide formal review checkpoints; the IPRTF/LJC and FFAB have defined roles in both processes.
+</div>
+
+</main>
+
+<footer style="background:var(--chf-teal-dk);color:var(--chf-teal-lt);padding:22px 36px;font-size:.72rem;line-height:1.7;">
+  <div style="max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+    <div><strong style="color:#fff;">Source:</strong> Whatcom County Ordinance 2023-039 (adopted November 2023) and the Interlocal Agreement between Whatcom County and the seven cities. All quoted text is directly from those documents. Plain-language translations paraphrase the legal text; they are not legal advice. The full ordinance text is available through the Whatcom County Council.</div>
+    <div><strong style="color:#fff;">Note on terminology &amp; disclosure:</strong> "Upstream investment" is used to refer to behavioral health, diversion, re-entry, and supportive housing programs; "capital investment" refers to facility construction. <em>Chuckanut Health Foundation, April 2026. Chuckanut Health Foundation's Executive Director serves as co-chair of the IPRTF referenced throughout this ordinance, this disclosure is provided so readers can weigh that connection in assessing the framing of this guide.</em></div>
+  </div>
+</footer>
+
+<div style="background:#f6f2ea;border-top:2px solid #d1963c;padding:14px 36px;font-size:.72rem;color:#58585a;line-height:1.7;text-align:center;">
+  <strong style="color:#231f20;">⚠ Beta Project</strong>, This data initiative is under active development. Figures, methodology, and content are subject to revision. If you notice an error, have additional data, or want to flag an omission, please email <a href="mailto:info@chuckanuthealthfoundation.org" style="color:#c07c18;font-weight:600;">info@chuckanuthealthfoundation.org</a>. We are grateful for corrections.
+</div>
+</body>
+</html>

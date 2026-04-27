@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whatcom Interlocal Agreement (ILA) Cities, Budget Data | Chuckanut Health Foundation</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chf-teal:#6c8a8b;--chf-teal-dk:#4a6364;--chf-teal-lt:#d0dfe0;
+  --chf-olive:#96a821;--chf-olive-dk:#758246;
+  --chf-amber:#d1963c;--chf-amber-lt:#f0cfa0;
+  --chf-near-black:#231f20;--chf-dark-gray:#58585a;--chf-mid-gray:#939598;
+  --paper:#f9f8f4;--cream:#f0ece2;--rule:rgba(35,31,32,.1);
+  --rose:#8b2a2a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito Sans',Helvetica,Arial,sans-serif;background:var(--paper);color:var(--chf-near-black);line-height:1.65;}
+.masthead{background:var(--chf-teal-dk);border-bottom:3px solid var(--chf-amber);position:sticky;top:0;z-index:100;}
+.mi{max-width:1360px;margin:0 auto;padding:12px 36px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.bm{width:38px;height:38px;border-radius:50%;background:var(--chf-amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bm svg{width:24px;height:20px;display:block;}
+.bname{font-size:.95rem;font-weight:800;color:#fff;}
+.bsub{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--chf-teal-lt);}
+.back{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chf-teal-lt);text-decoration:none;padding:5px 13px;border:1px solid rgba(208,223,224,.35);border-radius:2px;}
+.back:hover{color:#fff;}
+
+.key-takeaways{background:#fff;border:2px solid var(--chf-teal);border-radius:6px;margin:20px auto 0;max-width:1360px;overflow:hidden;}
+.kt-header{background:var(--chf-teal-dk);padding:14px 24px;display:flex;align-items:center;gap:14px;cursor:pointer;}
+.kt-label{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--chf-amber-lt);flex-shrink:0;}
+.kt-title{font-size:.95rem;font-weight:700;color:#fff;flex:1;}
+.kt-toggle{font-size:.7rem;color:rgba(255,255,255,.7);flex-shrink:0;}
+.kt-points{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));border-top:1px solid rgba(0,0,0,.06);}
+.kt-point{display:flex;gap:14px;padding:16px 20px;border-right:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.06);}
+.kt-num{width:26px;height:26px;border-radius:50%;background:var(--chf-teal);color:#fff;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.kt-heading{font-size:.87rem;font-weight:700;color:var(--chf-near-black);margin-bottom:4px;line-height:1.3;}
+.kt-body{font-size:.8rem;color:var(--chf-dark-gray);line-height:1.65;}
+.kt-footer{padding:10px 20px;font-size:.72rem;color:#999;border-top:1px solid rgba(0,0,0,.06);font-style:italic;}
+
+.hero{background:linear-gradient(150deg,#0a1010 0%,var(--chf-olive-dk) 45%,var(--chf-teal-dk) 100%);padding:52px 36px 42px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 80% 30%,rgba(150,168,33,.2),transparent 65%);}
+.hi{max-width:1360px;margin:0 auto;position:relative;}
+.eye{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--chf-amber);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.eye::before{content:'';display:inline-block;width:20px;height:1px;background:var(--chf-amber);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.1;color:#fff;font-weight:900;max-width:820px;margin-bottom:14px;}
+.hero h1 em{color:var(--chf-amber-lt);font-style:italic;}
+.hero-deck{color:var(--chf-teal-lt);font-size:.95rem;max-width:700px;line-height:1.78;margin-bottom:26px;}
+.hero-sts{display:flex;gap:0;flex-wrap:wrap;max-width:860px;border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden;}
+.hs{flex:1;min-width:110px;padding:13px 16px;border-right:1px solid rgba(255,255,255,.08);}
+.hs:last-child{border-right:none;}
+.hn{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;line-height:1;color:var(--chf-amber);}
+.hl{font-size:.56rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--chf-teal-lt);margin-top:3px;}
+
+.wrap{max-width:1360px;margin:0 auto;padding:0 36px 60px;}
+.sh{display:flex;align-items:center;gap:14px;padding:28px 0 18px;border-bottom:2px solid var(--rule);margin-bottom:22px;}
+.stag{font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:4px 11px;border-radius:2px;}
+.stag-t{background:rgba(108,138,139,.1);color:var(--chf-teal-dk);border:1px solid rgba(108,138,139,.25);}
+.stag-o{background:rgba(150,168,33,.1);color:var(--chf-olive-dk);border:1px solid rgba(150,168,33,.25);}
+.stag-a{background:rgba(209,150,60,.12);color:#8a5a10;border:1px solid rgba(209,150,60,.3);}
+.stag-s{background:rgba(88,88,90,.07);color:var(--chf-dark-gray);border:1px solid rgba(88,88,90,.2);}
+.st{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;}
+
+.rt{background:var(--cream);border-left:4px solid var(--chf-amber);padding:14px 18px;margin-bottom:20px;border-radius:0 4px 4px 0;font-size:.87rem;color:var(--chf-dark-gray);line-height:1.7;}
+.rt strong{color:var(--chf-near-black);}
+.rt-label{font-size:.57rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--chf-amber);display:block;margin-bottom:5px;}
+.rt.olive{border-left-color:var(--chf-olive);}.rt.olive .rt-label{color:var(--chf-olive-dk);}
+
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.cg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px;}
+@media(max-width:860px){.cg,.cg3{grid-template-columns:1fr;}}
+.cc{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:18px 20px;box-shadow:0 1px 5px rgba(0,0,0,.04);}
+.cct{font-size:.57rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--chf-amber);margin-bottom:2px;}
+.cctt{font-family:'Playfair Display',serif;font-size:1rem;color:var(--chf-near-black);margin-bottom:2px;}
+.ccs{font-size:.75rem;color:var(--chf-dark-gray);margin-bottom:12px;}
+.cw{position:relative;}.h280{height:280px;}.h320{height:320px;}.h380{height:380px;}
+.src{font-size:.63rem;color:#bbb;margin-top:7px;font-style:italic;}
+
+/* CITY BUDGET CARDS */
+.city-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:24px;}
+.city-card{background:#fff;border:1px solid var(--rule);border-radius:5px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.05);}
+.cc-top{height:5px;}
+.cc-body{padding:16px 18px;}
+.cc-city{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--chf-near-black);margin-bottom:2px;}
+.cc-pop{font-size:.7rem;color:var(--chf-mid-gray);margin-bottom:10px;}
+.cc-stat{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--rule);}
+.cc-stat:last-child{border-bottom:none;}
+.cc-stat-label{font-size:.75rem;color:var(--chf-dark-gray);}
+.cc-stat-val{font-size:.85rem;font-weight:700;color:var(--chf-near-black);}
+.cc-ila{background:rgba(209,150,60,.08);border-left:3px solid var(--chf-amber);padding:8px 10px;margin-top:10px;border-radius:0 3px 3px 0;}
+.cc-ila-label{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a5a10;margin-bottom:2px;}
+.cc-ila-val{font-size:.9rem;font-weight:700;color:var(--chf-near-black);}
+.cc-ila-pct{font-size:.72rem;color:var(--chf-dark-gray);}
+.cc-note{font-size:.7rem;color:var(--chf-mid-gray);margin-top:6px;font-style:italic;}
+
+/* FRAMEWORK */
+.framework{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:22px;}
+@media(max-width:760px){.framework{grid-template-columns:1fr;}}
+.fw-cell{border-radius:5px;padding:16px 18px;border:1px solid;}
+.fw-up{background:rgba(150,168,33,.06);border-color:rgba(150,168,33,.2);}
+.fw-bh{background:rgba(108,138,139,.06);border-color:rgba(108,138,139,.2);}
+.fw-dn{background:rgba(139,42,42,.04);border-color:rgba(139,42,42,.15);}
+.fw-icon{font-size:1.3rem;margin-bottom:6px;}
+.fw-title{font-size:.85rem;font-weight:700;margin-bottom:4px;}
+.fw-up .fw-title{color:var(--chf-olive-dk);}
+.fw-bh .fw-title{color:var(--chf-teal-dk);}
+.fw-dn .fw-title{color:var(--rose);}
+.fw-desc{font-size:.78rem;color:var(--chf-dark-gray);line-height:1.6;}
+.fw-examples{font-size:.72rem;color:var(--chf-mid-gray);margin-top:6px;font-style:italic;}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mi">
+    <a class="brand" href="index.html">
+      <div class="bm"><svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/><line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/><path d="M5 26.5 Q10 25 16 26.5 Q22 28 28 26.5" stroke="white" stroke-width=".8" fill="none" opacity=".35"/></svg></div>
+      <div><div class="bname">Chuckanut Health Foundation</div><div class="bsub">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back" href="index.html">← All Dashboards</a>
+  </div>
+</header>
+
+<div class="key-takeaways">
+  <div class="kt-header" onclick="var c=document.getElementById('kt-c');c.style.display=c.style.display==='none'?'block':'none';this.querySelector('.kt-toggle').textContent=c.style.display==='none'?'▼ Show':'▲ Hide'">
+    <div class="kt-label">📋 Start Here</div>
+    <div class="kt-title">How to read this dashboard</div>
+    <div class="kt-toggle">▲ Hide</div>
+  </div>
+  <div id="kt-c">
+    <div class="kt-points">
+      <div class="kt-point"><div class="kt-num">1</div><div><div class="kt-heading">Police budget sizes vary with city size and are hard to compare directly.</div><div class="kt-body">Bellingham's $50.6M police budget is roughly ten times Lynden's $4.7M, but Bellingham also has about six times Lynden's population. Per-capita figures offer one comparable lens; city-by-city context (calls for service, geography, staffing model) offers others. This page presents both raw totals and per-capita figures so readers can form their own comparisons.</div></div></div>
+      <div class="kt-point"><div class="kt-num">2</div><div><div class="kt-heading">The three-bucket framework is one way to categorize public safety spending.</div><div class="kt-body">Prevention (upstream) investments aim to reduce the conditions that generate demand on the justice system. Behavioral health and diversion investments connect people to treatment rather than incarceration. Response (downstream) investments manage current demand. Cities and the County allocate across all three in different proportions; the framework is analytical, not evaluative.</div></div></div>
+      <div class="kt-point"><div class="kt-num">3</div><div><div class="kt-heading">ILA contributions represent each city's shared investment in the regional justice system.</div><div class="kt-body">ILA contributions are each city's proportional share of costs for the joint facility and programs. They are exact 2024 actuals from Fund 3502. Together with the County's sales tax share, they constitute the revenue pool for the Justice Project. Comparing ILA contributions across cities reflects the statutory distribution formula (60% County, 40% cities, apportioned among cities by population).</div></div></div>
+    </div>
+    <div class="kt-footer">Police budget figures: Bellingham from 2026 Preliminary Budget (Police Department, All Funds, Proposed FY2026); Lynden from 2025 Budget Document (confirmed); Blaine from 2025 Final Budget Ordinance (confirmed); Ferndale from 2026 Preliminary Budget (partial, police total estimated from visible line items). ILA contributions from Whatcom County Fund 3502 Report, 2024 actuals. Booking counts from Whatcom County Sheriff&#39;s Office (WCSO) public booking data, deduplicated by booking number and excluding Electronic Home Detention (EHD) bookings.</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hi">
+    <div class="eye">City Budgets · Public Safety Spending · ILA Framework</div>
+    <h1>Budget data for<br>Whatcom County's <em>seven ILA cities</em></h1>
+    <p class="hero-deck">City budgets are public documents. This dashboard assembles confirmed police budget figures for each city that is party to the Whatcom County Interlocal Agreement, alongside each city's 2024 contribution to Fund 3502 and its share of jail bookings. The goal is to put the numbers in one place so readers can review them directly.</p>
+    <div class="hero-sts">
+      <div class="hs"><div class="hn">7</div><div class="hl">ILA cities (plus Whatcom County)</div></div>
+      <div class="hs"><div class="hn">$1.87M</div><div class="hl">Total 2024 city contributions to Fund 3502</div></div>
+      <div class="hs"><div class="hn">$4.51M</div><div class="hl">County's 2024 sales tax share</div></div>
+      <div class="hs"><div class="hn">−2.4%</div><div class="hl">Actual 2024 public safety sales tax base growth</div></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<div class="sh" style="margin-top:8px;"><span class="stag stag-o">The Framework</span><div class="st">Three Categories of Public Safety Spending</div></div>
+
+<div class="framework">
+  <div class="fw-cell fw-up">
+    <div class="fw-icon">🌱</div>
+    <div class="fw-title">Prevention (Upstream)</div>
+    <div class="fw-desc">Investments that aim to reduce the conditions that generate future demand on the justice system. Typically funded outside of law enforcement budgets.</div>
+    <div class="fw-examples">Parks &amp; recreation, libraries, early learning, affordable housing programs, youth services, code enforcement, mental health promotion</div>
+  </div>
+  <div class="fw-cell fw-bh">
+    <div class="fw-icon">🏥</div>
+    <div class="fw-title">Behavioral Health &amp; Diversion</div>
+    <div class="fw-desc">Investments that connect people to treatment or community-based services as an alternative to incarceration. Funded through a mix of city, County, state, and ILA resources.</div>
+    <div class="fw-examples">Law Enforcement Assisted Diversion (LEAD), crisis services, mental health court, drug court, Ground-Level Response and Coordinated Engagement (GRACE), street medicine, peer support, ILA upstream investment share</div>
+  </div>
+  <div class="fw-cell fw-dn">
+    <div class="fw-icon">🚔</div>
+    <div class="fw-title">Response (Downstream)</div>
+    <div class="fw-desc">Investments that respond to incidents and manage current demand on the justice system. The largest single category in most city budgets.</div>
+    <div class="fw-examples">Police patrol, investigations, jail operations, prosecution, booking, detention, court operations</div>
+  </div>
+</div>
+
+<div class="sh"><span class="stag stag-t">City by City</span><div class="st">Confirmed Budget Data, ILA Parties</div></div>
+
+<div class="rt">
+  <span class="rt-label">Data Notes</span>
+  Police budget figures represent the total law enforcement budget for each city as reported in the most recently available budget documents (2025 or 2026 as noted). ILA contributions are exact 2024 actuals from Fund 3502. Booking counts are derived from WCSO public booking data for calendar year 2025, deduplicated by booking number and excluding electronic home detention (EHD) bookings. Cross-city comparisons should account for population differences; per-capita figures are included for each city where possible. Ferndale's police total is estimated from visible line items because the available document does not display a final total.
+</div>
+
+<div class="city-grid">
+  <div class="city-card">
+    <div class="cc-top" style="background:var(--chf-teal);"></div>
+    <div class="cc-body">
+      <div class="cc-city">Bellingham</div>
+      <div class="cc-pop">~90,000 residents · Largest ILA city · 2,070 bookings in 2025 (43.6% of county total)</div>
+      <div class="cc-stat"><span class="cc-stat-label">Police budget (FY2026, all funds)</span><span class="cc-stat-val">$50,619,723</span></div>
+      <div class="cc-stat"><span class="cc-stat-label">Police per capita</span><span class="cc-stat-val">~$562/resident</span></div>
+      <div class="cc-stat"><span class="cc-stat-label">Fire budget (FY2026)</span><span class="cc-stat-val">~$40,900,000</span></div>
+      <div class="cc-ila">
+        <div class="cc-ila-label">ILA Contribution 2024</div>
+        <div class="cc-ila-val">$1,316,667</div>
+        <div class="cc-ila-pct">Largest city contribution · ~2.6% of police budget</div>
+      </div>
+      <div class="cc-note">Source: City of Bellingham 2026 Preliminary Budget</div>
+    </div>
+  </div>
+
+  <div class="city-card">
+    <div class="cc-top" style="background:var(--chf-olive);"></div>
+    <div class="cc-body">
+      <div class="cc-city">Ferndale</div>
+      <div class="cc-pop">~17,000 residents · 221 bookings in 2025 (4.7% of county total)</div>
+      <div class="cc-stat"><span class="cc-stat-label">Police budget (2026, estimated)</span><span class="cc-stat-val">~$6,000,000</span></div>
+      <div class="cc-stat"><span class="cc-stat-label">Police per capita (est.)</span><span class="cc-stat-val">~$353/resident</span></div>
+      <div class="cc-stat"><span class="cc-stat-label">Budget status</span><span class="cc-stat-val" style="color:#8a5a10;">Partial, doc cuts off</span></div>
+      <div class="cc-ila">
+        <div class="cc-ila-label">ILA Contribution 2024</div>
+        <div class="cc-ila-val">$158,189</div>
+        <div class="cc-ila-pct">~2.6% of est. police budget</div>
+      </div>
+      <div class="cc-note">Source: City of Ferndale 2026 Preliminary Budget (partial). Police total estimated from visible salary/benefit line items.</div>
+    </div>
+  </div>
+
+  <div class="city-card">
+    <div class="cc-top" style="background:var(--chf-amber);"></div>
+    <div class="cc-body">
+      <div class="cc-city">Lynden</div>
+      <div class="cc-pop">~15,000 residents · 152 bookings in 2025 (3.2% of county total)</div>
+      <div class="cc-stat"><span class="cc-stat-label">Police budget (2025, confirmed)</span><span class="cc-stat-val">$4,657,810</span></div>
+      <div class="cc-stat"><span class="cc-stat-label">Police per capita</span><span class="cc-stat-val">~$310/resident</span></div>
+      <div class="cc-stat"><span class="cc-stat-label">Total city general fund (2025)</span><span class="cc-stat-val">$22,774,814</span></div>
+      <div class="cc-ila">
+        <div class="cc-ila-label">ILA Contribution 2024</div>
+        <div class="cc-ila-val">$226,670</div>
+        <div class="cc-ila-pct">~4.9% of police budget</div>
+      </div>
+      <div class="cc-note">Source: City of Lynden 2025 Budget Document (confirmed). Police: salaries $3,945,946 + supplies $711,864.</div>
+    </div>
+  </div>
+
+  <div class="city-card">
+    <div class="cc-top" style="background:var(--chf-dark-gray);"></div>
+    <div class="cc-body">
+      <div class="cc-city">Blaine</div>
+      <div class="cc-pop">~6,500 residents · 126 bookings in 2025 (2.7% of county total)</div>
+      <div class="cc-stat"><span class="cc-stat-label">Police budget (2025, confirmed)</span><span class="cc-stat-val">$3,671,497</span></div>
+      <div class="cc-stat"><span class="cc-stat-label">Police per capita</span><span class="cc-stat-val">~$565/resident</span></div>
+      <div class="cc-stat"><span class="cc-stat-label">Police Admin + Operations</span><span class="cc-stat-val">$1.19M + $2.48M</span></div>
+      <div class="cc-ila">
+        <div class="cc-ila-label">ILA Contribution 2024</div>
+        <div class="cc-ila-val">$86,579</div>
+        <div class="cc-ila-pct">2.4% of police budget</div>
+      </div>
+      <div class="cc-note">Source: City of Blaine 2025 Final Budget Ordinance (confirmed). Police Admin $1,194,983 + Operations $2,476,514.</div>
+    </div>
+  </div>
+
+  <div class="city-card">
+    <div class="cc-top" style="background:var(--chf-mid-gray);"></div>
+    <div class="cc-body">
+      <div class="cc-city">Everson, Nooksack &amp; Sumas</div>
+      <div class="cc-pop">Small cities · combined ~3,500 residents · 91 bookings in 2025 (1.9% of county total)</div>
+      <div class="cc-stat"><span class="cc-stat-label">Police budget</span><span class="cc-stat-val">Not extracted</span></div>
+      <div class="cc-stat"><span class="cc-stat-label">Everson total budget (2026)</span><span class="cc-stat-val">$15,312,679</span></div>
+      <div class="cc-ila">
+        <div class="cc-ila-label">Combined ILA Contributions 2024</div>
+        <div class="cc-ila-val">$78,069</div>
+        <div class="cc-ila-pct">Everson $35,405 · Sumas $24,835 · Nooksack $17,629</div>
+      </div>
+      <div class="cc-note">Small cities (&lt;20K population) are not required to follow Implementation Plan spending guidance under Section 4 of Ordinance 2023-039.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ILA COMPARISON CHART -->
+<div class="sh"><span class="stag stag-a">ILA Contributions</span><div class="st">Fund 3502 Revenue Breakdown, 2024 Actuals</div></div>
+
+<div class="rt olive">
+  <span class="rt-label">About Fund 3502</span>
+  Fund 3502 is the Whatcom County fund that receives the 0.2% public safety sales tax revenue under Proposition 2023-04. The County receives 60% of the sales tax; the seven cities share the remaining 40% on a per-capita basis. A portion of each city's share is then contributed back to Fund 3502 under the ILA to help finance the Justice Facility and Behavioral Care Center. The chart below shows the 2024 actual flows into Fund 3502.
+</div>
+
+<div class="cg">
+  <div class="cc">
+    <div class="cct">Fund 3502 · 2024 Actuals</div>
+    <div class="cctt">Fund 3502 Revenue Sources, 2024 Actual</div>
+    <div class="ccs">County sales tax (60% statutory share) plus seven city contributions</div>
+    <div class="cw h280"><canvas id="ch-ila"></canvas></div>
+    <p class="src">Source: Whatcom County Public Safety and Justice Facility Fund 3502 Report. 2024 actual revenue.</p>
+  </div>
+  <div class="cc">
+    <div class="cct">Per-Capita Comparison</div>
+    <div class="cctt">Police Budget vs. ILA Contribution, Per Resident</div>
+    <div class="ccs">Each city's local police spending and ILA contribution, normalized per resident</div>
+    <div class="cw h280"><canvas id="ch-percap"></canvas></div>
+    <p class="src">Source: City budget documents 2025-2026; ILA Fund 3502 2024 actuals. Population estimates from OFM. Ferndale police total estimated from partial data.</p>
+  </div>
+</div>
+
+<!-- REVENUE NOTE -->
+<div class="sh"><span class="stag stag-s">Revenue Performance</span><div class="st">Fund 3502 vs. Financing Model Assumptions</div></div>
+
+<div class="rt">
+  <span class="rt-label">Context</span>
+  The Justice Project financing plan relies on projected growth in the public safety sales tax base. According to PFM Financial Advisors' January 2025 update to Whatcom County, the preliminary funding plan assumed 5.0% growth in the public safety sales tax base for 2024; actual 2024 growth was −2.4%. PFM's updated funding plan assumes 4% annual growth in subsequent years. Revenue performance is one of several inputs into the ongoing ILA financing scenarios prepared by PFM.
+</div>
+
+<div class="cg3">
+  <div class="cc">
+    <div class="cct">Fund 3502 · 2024 Actuals</div>
+    <div class="cctt">Total Revenue 2024</div>
+    <div class="ccs">First partial year of 0.2% sales tax collection (distributions began June 2024)</div>
+    <div style="text-align:center;padding:20px 0;">
+      <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--chf-olive-dk);">$6,378,841</div>
+      <div style="font-size:.75rem;color:var(--chf-dark-gray);margin-top:4px;">County sales tax ($4,512,867) plus city contributions ($1,866,204)</div>
+    </div>
+    <p class="src">Source: Whatcom County Fund 3502 Report. 2024 totals (2024 not yet closed at time of report).</p>
+  </div>
+  <div class="cc">
+    <div class="cct">PFM Financing Model</div>
+    <div class="cctt">Growth Assumption</div>
+    <div class="ccs">From PFM's updated funding plan (January 2025)</div>
+    <div style="text-align:center;padding:20px 0;">
+      <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:#8a5a10;">5.0% / 4%</div>
+      <div style="font-size:.75rem;color:var(--chf-dark-gray);margin-top:4px;">5.0% growth assumed for 2024; 4% annually thereafter</div>
+    </div>
+    <p class="src">Source: PFM Financial Advisors, Justice Facility Project Update (February 13, 2025 presentation).</p>
+  </div>
+  <div class="cc">
+    <div class="cct">2024 Actual Performance</div>
+    <div class="cctt">Actual 2024 Growth</div>
+    <div class="ccs">Public safety sales tax base, 2024 vs. 2023</div>
+    <div style="text-align:center;padding:20px 0;">
+      <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--rose);">−2.4%</div>
+      <div style="font-size:.75rem;color:var(--chf-dark-gray);margin-top:4px;">Per PFM: "Actual growth in the public safety sales tax base was negative 2.4%"</div>
+    </div>
+    <p class="src">Source: PFM Financial Advisors, Justice Facility Project Update (February 13, 2025 presentation).</p>
+  </div>
+</div>
+
+</main>
+
+<footer style="background:var(--chf-teal-dk);color:var(--chf-teal-lt);padding:22px 36px;font-size:.72rem;line-height:1.7;">
+  <div style="max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+    <div><strong style="color:#fff;">Sources:</strong> City of Bellingham 2026 Preliminary Budget; City of Lynden 2025 Budget Document; City of Blaine 2025 Final Budget Ordinance and Support; City of Ferndale 2026 Preliminary Budget (partial); City of Everson 2026 Adopted Budget; Whatcom County Fund 3502 Report (ILA contributions 2024 actuals); PFM Financial Advisors, Justice Facility Project Update (February 13, 2025); WCSO public booking data (2024, 2025); OFM population estimates.</div>
+    <div><strong style="color:#fff;">Methodology:</strong> Police budgets represent total law enforcement expenditures from general fund and special funds as reported in each city's most current adopted or preliminary budget. "Confirmed" means the total was directly readable from the document; "estimated" or "partial" means key line items were visible but the document did not display a final total. Booking counts derived from WCSO public booking data, deduplicated by booking number and excluding EHD bookings. Per-capita figures use OFM population estimates. <em>Chuckanut Health Foundation, April 2026. Chuckanut Health Foundation's Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF), this disclosure is provided so readers can weigh that connection in assessing the framing of this guide.</em></div>
+  </div>
+</footer>
+
+<script>
+Chart.defaults.font.family = "'Nunito Sans', Helvetica, Arial, sans-serif";
+Chart.defaults.color = '#58585a';
+const T='#6c8a8b',O='#96a821',A='#d1963c',S='#58585a',Odk='#758246',Tdk='#4a6364';
+
+new Chart(document.getElementById('ch-ila'),{
+  type:'bar',
+  data:{
+    labels:['County\n(Sales Tax)','Bellingham','Lynden','Ferndale','Blaine','Everson','Sumas','Nooksack'],
+    datasets:[{
+      data:[4512867,1316667,226670,158189,86579,35405,24835,17629],
+      backgroundColor:[Tdk,T,A,O,S,S,S,S],
+      borderRadius:4
+    }]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>'$'+c.raw.toLocaleString()}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:10}}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10},callback:v=>'$'+Math.round(v/1000)+'K'}}
+    }}
+});
+
+new Chart(document.getElementById('ch-percap'),{
+  type:'bar',
+  data:{
+    labels:['Bellingham','Blaine','Ferndale','Lynden'],
+    datasets:[
+      {label:'Police budget per resident',data:[562,565,353,310],backgroundColor:S+'cc',borderRadius:3},
+      {label:'ILA contribution per resident',data:[14.6,13.3,9.3,15.1],backgroundColor:A+'cc',borderRadius:3}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10}}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:10}}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10},callback:v=>'$'+v},
+        title:{display:true,text:'$ per resident',font:{size:10}}}
+    }}
+});
+</script>
+<div style="background:#f6f2ea;border-top:2px solid #d1963c;padding:14px 36px;font-size:.72rem;color:#58585a;line-height:1.7;text-align:center;">
+  <strong style="color:#231f20;">⚠ Beta Project</strong>, This data initiative is under active development. Figures, methodology, and content are subject to revision. If you notice an error, have additional data, or want to flag an omission, please email <a href="mailto:info@chuckanuthealthfoundation.org" style="color:#c07c18;font-weight:600;">info@chuckanuthealthfoundation.org</a>. We are grateful for corrections.
+</div>
+</body>
+</html>

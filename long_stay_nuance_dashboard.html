@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why DWLS 3rd and Failure to Appear (FTA) Warrants Stay So Long | Whatcom County | Chuckanut Health Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --ink:#1c1c28;--steel:#3a3a50;--mid:#686878;--rule:rgba(28,28,40,.1);
+  --paper:#f5f3ef;--cream:#fdfbf7;--deep:#0c0e18;
+  --navy:#162040;--blue:#2050a0;--sky:#2878b8;--sky-lt:#90c0e0;
+  --amber:#c87010;--amber-lt:#f0a828;--amber-pale:#fff7e8;
+  --rose:#b03030;--rose-pale:#fdf0f0;
+  --moss:#286040;--sage:#50906a;--fern:#90c0a0;--forest:#1a3828;
+  --teal:#187870;--plum:#601870;
+  --linen:#e8e4d8;--sand:#c0b898;--warm:#f9f6f0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:"IBM Plex Sans",sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.65;}
+
+.masthead{background:var(--deep);border-bottom:3px solid var(--amber);padding:0 32px;position:sticky;top:0;z-index:100;}
+.mast-i{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.bmark{width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bname{font-size:.76rem;font-weight:700;color:#fff;}
+.bsub{font-size:.58rem;color:var(--sand);letter-spacing:.06em;text-transform:uppercase;}
+.back{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);text-decoration:none;padding:5px 12px;border:1px solid rgba(192,184,152,.3);border-radius:2px;}
+.back:hover{color:#fff;}
+.disc-bar{background:rgba(200,112,16,.09);border-bottom:1px solid rgba(200,112,16,.2);padding:9px 32px;font-size:.73rem;color:var(--steel);line-height:1.6;}
+.disc-bar strong{color:var(--amber);}
+
+.hero{background:linear-gradient(155deg,#080c14 0%,#0e1628 45%,#162040 100%);padding:50px 32px 42px;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 70% at 85% 15%,rgba(176,48,48,.15),transparent 55%);}
+.hero-i{max-width:880px;margin:0 auto;position:relative;}
+.hero-eye{font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.hero-eye::before{content:"";display:block;width:28px;height:1px;background:var(--amber);}
+.hero h1{font-family:"Libre Baskerville",serif;font-size:clamp(1.8rem,4vw,2.9rem);color:#fff;line-height:1.12;margin-bottom:16px;}
+.hero h1 em{color:var(--amber-lt);font-style:italic;}
+.hero-sub{font-size:.95rem;color:var(--sky-lt);max-width:700px;line-height:1.8;font-weight:300;}
+
+/* claim box */
+.claim-box{background:rgba(176,48,48,.15);border:1px solid rgba(176,48,48,.3);border-radius:5px;padding:18px 22px;margin:24px 0 0;}
+.claim-label{font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:#e89090;margin-bottom:8px;}
+.claim-text{font-size:.97rem;color:#fff;line-height:1.65;font-style:italic;}
+.claim-answer{font-size:.86rem;color:var(--fern);margin-top:10px;line-height:1.65;}
+
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px 52px;}
+
+/* tab nav */
+.tab-nav{background:#fff;border-bottom:1px solid var(--rule);position:sticky;top:57px;z-index:90;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.tab-nav-i{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;gap:0;}
+.tnbtn{padding:14px 24px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);white-space:nowrap;border-bottom:3px solid transparent;transition:color .15s,border-color .15s;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;font-family:"IBM Plex Sans",sans-serif;}
+.tnbtn:hover{color:var(--ink);}
+.tnbtn.on{color:var(--ink);border-bottom-color:var(--amber);}
+.tab-panel{display:none;}
+.tab-panel.on{display:block;}
+
+/* section */
+.sh{padding:32px 0 16px;border-bottom:1px solid var(--rule);margin-bottom:22px;}
+.sh-eye{font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:7px;display:flex;align-items:center;gap:8px;}
+.sh-eye::before{content:"";display:block;width:16px;height:1px;background:var(--amber);}
+.sh-title{font-family:"Libre Baskerville",serif;font-size:clamp(1.2rem,2.5vw,1.75rem);color:var(--ink);line-height:1.2;margin-bottom:7px;}
+.sh-desc{font-size:.87rem;color:var(--steel);max-width:780px;line-height:1.7;}
+
+/* grid */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+.cg.one{grid-template-columns:1fr;}
+.cg.w61{grid-template-columns:3fr 2fr;}
+.cc{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:20px;}
+.ct{font-family:"Libre Baskerville",serif;font-size:.97rem;color:var(--ink);margin-bottom:3px;}
+.cs{font-size:.71rem;color:var(--mid);margin-bottom:14px;line-height:1.4;}
+.cw{position:relative;}
+.cw.h260{height:260px;} .cw.h300{height:300px;} .cw.h340{height:340px;} .cw.h380{height:380px;}
+.src{font-size:.63rem;color:#aaa;font-family:"DM Mono",monospace;margin-top:10px;line-height:1.5;}
+
+/* stat strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px;}
+.sc{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:13px 15px;position:relative;overflow:hidden;}
+.sc::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue);}
+.sc.amber::before{background:var(--amber);}
+.sc.rose::before{background:var(--rose);}
+.sc.moss::before{background:var(--moss);}
+.sc.sky::before{background:var(--sky);}
+.sl{font-size:.66rem;color:var(--mid);margin-bottom:3px;line-height:1.3;}
+.sv{font-family:"Libre Baskerville",serif;font-size:1.7rem;color:var(--ink);line-height:1;}
+.ss{font-size:.66rem;color:var(--steel);margin-top:3px;line-height:1.35;}
+
+/* callout */
+.callout{border-left:3px solid var(--amber);background:var(--amber-pale);padding:13px 16px;font-size:.84rem;color:var(--steel);line-height:1.72;margin:14px 0;border-radius:0 4px 4px 0;}
+.callout strong{color:var(--ink);}
+.callout-label{font-family:"DM Mono",monospace;font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:5px;}
+.callout.rose{border-left-color:var(--rose);background:var(--rose-pale);}
+.callout.rose .callout-label{color:var(--rose);}
+.callout.moss{border-left-color:var(--moss);background:rgba(40,96,64,.05);}
+.callout.moss .callout-label{color:var(--moss);}
+.callout.sky{border-left-color:var(--sky);background:rgba(40,120,184,.05);}
+.callout.sky .callout-label{color:var(--sky);}
+
+/* Length of Stay (LOS) breakdown visual */
+.los-breakdown{display:flex;flex-direction:column;gap:7px;margin-bottom:18px;}
+.lbr{display:flex;align-items:center;gap:10px;}
+.lbr-label{font-size:.76rem;color:var(--steel);min-width:100px;text-align:right;flex-shrink:0;}
+.lbr-track{flex:1;background:var(--linen);border-radius:2px;overflow:hidden;height:24px;}
+.lbr-fill{height:100%;border-radius:2px;display:flex;align-items:center;padding:0 8px;font-size:.7rem;font-weight:600;color:#fff;white-space:nowrap;min-width:40px;}
+.lbr-cost{font-size:.7rem;color:var(--mid);min-width:110px;flex-shrink:0;text-align:right;}
+
+/* underlying charge table */
+.uc-table{width:100%;border-collapse:collapse;font-size:.8rem;}
+.uc-table th{font-family:"DM Mono",monospace;font-size:.59rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);text-align:left;padding:6px 10px;border-bottom:2px solid var(--rule);}
+.uc-table th.r{text-align:right;}
+.uc-table td{padding:7px 10px;border-bottom:1px solid var(--rule);color:var(--steel);}
+.uc-table td:first-child{font-weight:600;color:var(--ink);}
+.uc-table td.r{text-align:right;}
+.uc-table tr:hover td{background:rgba(200,112,16,.04);}
+.sev-badge{font-family:"DM Mono",monospace;font-size:.57rem;padding:2px 7px;border-radius:2px;display:inline-block;}
+.sev-m{background:rgba(107,122,141,.1);color:var(--mid);}
+.sev-gm{background:rgba(40,120,184,.1);color:var(--sky);}
+.sev-fc{background:rgba(200,112,16,.1);color:var(--amber);}
+.sev-fb{background:rgba(176,48,48,.1);color:var(--rose);}
+.sev-fa{background:rgba(176,48,48,.2);color:#a02020;font-weight:700;}
+.sev-civil{background:rgba(40,96,64,.1);color:var(--moss);}
+
+/* why-stays-long visual */
+.reason-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:20px;}
+.rc{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:16px;border-top:4px solid var(--sky);}
+.rc.amber{border-top-color:var(--amber);}
+.rc.rose{border-top-color:var(--rose);}
+.rc-num{font-family:"Libre Baskerville",serif;font-size:2rem;color:var(--linen);line-height:1;margin-bottom:4px;}
+.rc-title{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.rc-body{font-size:.78rem;color:var(--steel);line-height:1.6;}
+.rc-pct{font-family:"Libre Baskerville",serif;font-size:1.5rem;color:var(--sky);margin-top:8px;}
+.rc.amber .rc-pct{color:var(--amber);}
+.rc.rose .rc-pct{color:var(--rose);}
+
+/* verdict box */
+.verdict{background:var(--forest);color:#d8f0d8;padding:22px 26px;border-radius:5px;margin-top:20px;}
+.verdict-label{font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:10px;}
+.verdict-title{font-family:"Libre Baskerville",serif;font-size:1.2rem;color:#fff;margin-bottom:10px;line-height:1.3;}
+.verdict-body{font-size:.87rem;line-height:1.78;}
+.verdict-body p{margin-bottom:10px;}
+.verdict-body p:last-child{margin-bottom:0;}
+
+/* footer */
+.footer{background:var(--deep);color:var(--sand);padding:22px 32px;font-size:.72rem;line-height:1.7;}
+.footer-i{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.footer strong{color:#fff;}
+.footer a{color:var(--amber-lt);}
+.beta-bar{background:#f5f3ef;border-top:2px solid var(--amber);padding:11px 32px;font-size:.72rem;color:var(--mid);text-align:center;}
+.beta-bar a{color:var(--amber);font-weight:700;}
+
+@media(max-width:860px){
+  .cg,.cg.w61,.reason-cards{grid-template-columns:1fr;}
+  .hero{padding:36px 16px 32px;}
+  .wrap{padding:0 16px 36px;}
+  .footer-i{grid-template-columns:1fr;}
+  .lbr-label{min-width:70px;font-size:.68rem;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mast-i">
+    <a class="brand" href="index.html">
+      <div class="bmark"><svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:22px;height:18px;"><path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/><line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/></svg></div>
+      <div class="btext"><div class="bname">Chuckanut Health Foundation</div><div class="bsub">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back" href="index.html">&larr; All Dashboards</a>
+  </div>
+</header>
+
+<div class="disc-bar">
+  <strong>About this research:</strong> Produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic&#39;s AI) was used as research and coding partner. No Chuckanut Health Foundation staff time used. Chuckanut Health Foundation&#39;s Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF).
+</div>
+
+<div class="hero">
+  <div class="hero-i">
+    <div class="hero-eye">Whatcom County Sheriff&#39;s Office (WCSO) Booking Data 2025 &middot; Long-Stay Analysis &middot; Chuckanut Health Foundation</div>
+    <h1>Why DWLS 3rd and<br>FTA Warrants stay<br><em>so long.</em></h1>
+    <p class="hero-sub">These two categories have the largest gap between their median and mean length of stay in the Whatcom County booking data. The median is short. The mean is pulled up dramatically by a small number of complex, multi-charge cases. This dashboard shows exactly what is driving those long stays, and whether it is what you might expect.</p>
+
+    <div class="claim-box">
+      <div class="claim-label">The claim this data is most likely to face</div>
+      <div class="claim-text">"These people stay a long time because they are dangerous. The long stays in those categories reflect serious violent offenders."</div>
+      <div class="claim-answer">What the data shows: Among DWLS 3rd long-stay cases (30+ days), <strong>89% have no violent felony charge</strong>. Among FTA Warrant long-stay cases, <strong>83% have no violent felony charge</strong>. The long stays in both categories are driven primarily by case complexity, multiple accumulated charges, inability to post bail, and case processing time, not by underlying violence.</div>
+    </div>
+  </div>
+</div>
+
+<nav class="tab-nav">
+  <div class="tab-nav-i">
+    <button class="tnbtn on" onclick="showTab('dwls',this)">DWLS 3rd Degree</button>
+    <button class="tnbtn" onclick="showTab('fta',this)">FTA Warrants</button>
+    <button class="tnbtn" onclick="showTab('compare',this)">Side-by-Side</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ══════ DWLS 3RD TAB ══════ -->
+<div id="tab-dwls" class="tab-panel on">
+  <div class="sh">
+    <div class="sh-eye">DWLS 3rd Degree Analysis</div>
+    <div class="sh-title">What is actually driving the long stays in DWLS 3rd</div>
+    <div class="sh-desc">469 bookings in 2025 involved a DWLS 3rd charge. Median stay: 2 days. Mean stay: 19.6 days. That 9x gap is explained by a specific set of cases, not by the DWLS 3rd charge itself.</div>
+  </div>
+
+  <div class="strip">
+    <div class="sc"><div class="sl">Total DWLS 3rd bookings</div><div class="sv">469</div><div class="ss">9.9% of all 2025 bookings</div></div>
+    <div class="sc sky"><div class="sl">Median stay</div><div class="sv">2 days</div><div class="ss">Most DWLS 3rd cases resolve very quickly</div></div>
+    <div class="sc amber"><div class="sl">Mean stay</div><div class="sv">19.6 days</div><div class="ss">Pulled up dramatically by a small number of complex cases</div></div>
+    <div class="sc rose"><div class="sl">Long-stay cases (30+ days)</div><div class="sv">74</div><div class="ss">15.8% of DWLS 3rd bookings, but they drive the mean</div></div>
+    <div class="sc moss"><div class="sl">Long-stay with violent charge</div><div class="sv">8</div><div class="ss">Only 10.8% of the 74 long-stay cases have any violent felony</div></div>
+  </div>
+
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">DWLS 3rd Length of Stay Distribution</div>
+      <div class="cs">53.8% of DWLS 3rd bookings are resolved within 3 days. The long tail matters for cost but not for typical case volume.</div>
+      <div class="cw h300"><canvas id="ch-dwls-los"></canvas></div>
+      <p class="src">Source: WCSO Public Booking Data 2025. Chuckanut Health Foundation analysis. LOS from case-level release date vs. booking date.</p>
+    </div>
+    <div class="cc">
+      <div class="ct">Estimated Cost by Stay Length</div>
+      <div class="cs">The 15.7% of DWLS 3rd cases lasting 31+ days account for a disproportionate share of total incarceration cost for this category.</div>
+      <div class="cw h300"><canvas id="ch-dwls-cost"></canvas></div>
+      <p class="src">Source: WCSO 2025 + Whatcom County Executive Budget ($250/day). Cost calculated as midpoint of each bracket multiplied by bookings in that bracket.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:4px;">
+    <div class="sh-eye" style="padding-top:0;margin-bottom:12px;">Three reasons a DWLS 3rd booking becomes a long stay</div>
+    <div class="reason-cards">
+      <div class="rc">
+        <div class="rc-num">1</div>
+        <div class="rc-title">Accumulated co-charges from other cases</div>
+        <div class="rc-body">When a person is stopped for DWLS 3rd, officers run their record. Outstanding warrants from prior cases appear. Those cases are consolidated into one booking. The person is now held not just on DWLS 3rd but on FTA warrants for theft, trespass, drug possession, or DUI from previous incidents. Each additional case adds complexity and time to resolution.</div>
+        <div class="rc-pct">~55%</div>
+        <div style="font-size:.68rem;color:var(--mid);">of long-stay DWLS 3rd cases have DUI or drug co-charges from other cases</div>
+      </div>
+      <div class="rc amber">
+        <div class="rc-num">2</div>
+        <div class="rc-title">No Bail Allowed or Cash Only bail on related charges</div>
+        <div class="rc-body">When DWLS 3rd appears alongside a DUI recidivist pattern (DWLS 1st or 2nd, ignition interlock violation, prior DUI conviction), the judge may set No Bail Allowed or Cash Only bail on the DUI-related charges. The person cannot be released until a hearing. This is not because of the DWLS 3rd charge; it is because the full picture of the case includes a serious driving history.</div>
+        <div class="rc-pct">~25%</div>
+        <div style="font-size:.68rem;color:var(--mid);">of long-stay DWLS 3rd cases show a No Bail or Cash Only bail type</div>
+      </div>
+      <div class="rc rose">
+        <div class="rc-num">3</div>
+        <div class="rc-title">Case processing time for multi-case bookings</div>
+        <div class="rc-body">Some of the longest DWLS 3rd stays (the 365+ day outliers) show release dates that appear to be sentence completion dates, not booking release dates. These cases involve a person sentenced to serve time on multiple consolidated cases, with DWLS 3rd as one charge in a much larger picture. The charge counts but the stay is driven by something else entirely.</div>
+        <div class="rc-pct">7 cases</div>
+        <div style="font-size:.68rem;color:var(--mid);">show 365-day LOS values, suggesting a full year served, not a pretrial hold</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cg w61">
+    <div class="cc">
+      <div class="ct">What Charges Appear Alongside DWLS 3rd in Long-Stay Cases (30+ days)</div>
+      <div class="cs">Co-charges in the 74 long-stay DWLS 3rd bookings. These are the charges that explain the extended hold, not the DWLS 3rd itself.</div>
+      <table class="uc-table">
+        <tr><th>Co-charge</th><th>Charge class</th><th class="r">Occurrences</th></tr>
+        <tr><td>DUI</td><td><span class="sev-badge sev-gm">Gross Misd.</span></td><td class="r">29</td></tr>
+        <tr><td>Oper. Vehicle w/out Ignition Interlock</td><td><span class="sev-badge sev-gm">Gross Misd.</span></td><td class="r">19</td></tr>
+        <tr><td>Theft 3rd / FTA</td><td><span class="sev-badge sev-m">Misdemeanor</span></td><td class="r">16</td></tr>
+        <tr><td>Drug Possession (controlled substance)</td><td><span class="sev-badge sev-gm">Gross Misd./Felony C</span></td><td class="r">11</td></tr>
+        <tr><td>Drug Possession (known possession)</td><td><span class="sev-badge sev-gm">Gross Misd.</span></td><td class="r">8</td></tr>
+        <tr><td>Obstruct Police Officer</td><td><span class="sev-badge sev-m">Misdemeanor</span></td><td class="r">8</td></tr>
+        <tr><td>Criminal Trespass 1st / FTA</td><td><span class="sev-badge sev-gm">Gross Misd.</span></td><td class="r">7</td></tr>
+        <tr><td>Shoplifting</td><td><span class="sev-badge sev-m">Misdemeanor</span></td><td class="r">7</td></tr>
+        <tr><td>Attempting to Elude Police</td><td><span class="sev-badge sev-fb">Felony B/Gross Misd.</span></td><td class="r">7</td></tr>
+        <tr><td>DWLS 2nd Degree</td><td><span class="sev-badge sev-gm">Gross Misd.</span></td><td class="r">7</td></tr>
+        <tr><td>Assault 4th / FTA</td><td><span class="sev-badge sev-m">Misdemeanor</span></td><td class="r">6</td></tr>
+        <tr><td>Department of Corrections (DOC) Detainer</td><td><span class="sev-badge sev-civil">Admin hold</span></td><td class="r">6</td></tr>
+        <tr><td>Assault 2nd (violent felony)</td><td><span class="sev-badge sev-fb">Felony B</span></td><td class="r">3</td></tr>
+        <tr><td>Arson 1st (violent felony)</td><td><span class="sev-badge sev-fa">Felony A</span></td><td class="r">1</td></tr>
+      </table>
+      <p class="src">Source: WCSO Booking Data 2025. Chuckanut Health Foundation analysis. Only bookings with 30+ day LOS included. "Violent felony" = Felony A or B with elements of violence or threat. Assault 2nd and Arson 1st account for 4 of the 74 long-stay cases (5.4%).</p>
+    </div>
+    <div class="cc">
+      <div class="ct">DWLS 3rd: Short vs. Long Stay</div>
+      <div class="cs">The typical DWLS 3rd case looks nothing like the long-stay case.</div>
+      <div style="margin-bottom:16px;">
+        <div style="background:rgba(40,120,184,.06);border-left:4px solid var(--sky);padding:14px;border-radius:0 4px 4px 0;margin-bottom:12px;">
+          <div style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:6px;">Typical case (0-7 days, 63% of DWLS 3rd)</div>
+          <div style="font-size:.83rem;color:var(--steel);line-height:1.65;">Traffic stop. Driver&#39;s license is suspended, usually for unpaid fines. Booked, bail set at $1,000-$1,100 (appearance bond). Released within 1-3 days. Court date set. The original suspension was a civil infraction that cascaded into a criminal booking.</div>
+        </div>
+        <div style="background:rgba(176,48,48,.06);border-left:4px solid var(--rose);padding:14px;border-radius:0 4px 4px 0;">
+          <div style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin-bottom:6px;">Long-stay case (30+ days, 15.8% of DWLS 3rd)</div>
+          <div style="font-size:.83rem;color:var(--steel);line-height:1.65;">Traffic stop surfaces DWLS 3rd plus an outstanding DUI warrant, prior drug charges, FTA on multiple cases, and possibly an ignition interlock violation. Now this person has 4-8 cases being resolved simultaneously. They may not be able to post bail on the DUI-related charges. Or they are sentenced to serve time on the combined case load, with DWLS 3rd as one of many charges.</div>
+        </div>
+      </div>
+      <div class="callout moss">
+        <span class="callout-label">The policy implication</span>
+        <strong>Resolving the underlying license suspension (the civil infraction) before it generates FTA warrants would prevent the long-stay case from forming.</strong> A person who gets their DWLS 3rd resolved quickly, through a fine forgiveness program or reinstatement assistance, never accumulates the FTA warrants and co-charges that create the expensive multi-case consolidated booking.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ FTA WARRANTS TAB ══════ -->
+<div id="tab-fta" class="tab-panel">
+  <div class="sh">
+    <div class="sh-eye">FTA Warrant Analysis</div>
+    <div class="sh-title">What is actually driving the long stays in FTA Warrant bookings</div>
+    <div class="sh-desc">1,213 warrant-only bookings in 2025. Median stay: 2 days. Mean stay: 11.2 days for warrant-only, 37.4 days for warrant-plus-new-crime. The 124 long-stay warrant-only cases tell a specific story.</div>
+  </div>
+
+  <div class="strip">
+    <div class="sc"><div class="sl">Warrant-only bookings</div><div class="sv">1,213</div><div class="ss">25.6% of all 2025 bookings</div></div>
+    <div class="sc sky"><div class="sl">Warrant-only median stay</div><div class="sv">2 days</div><div class="ss">Most warrant executions resolve quickly</div></div>
+    <div class="sc amber"><div class="sl">Warrant + new crime mean stay</div><div class="sv">37.4 days</div><div class="ss">When a warrant booking also has a new charge, stays are far longer</div></div>
+    <div class="sc rose"><div class="sl">Long-stay warrant-only (30+ days)</div><div class="sv">124</div><div class="ss">10.2% of warrant-only bookings</div></div>
+    <div class="sc moss"><div class="sl">Long-stay with violent charge</div><div class="sv">21</div><div class="ss">Only 16.9% of 124 long-stay warrant-only cases have a violent felony</div></div>
+  </div>
+
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">What Separates Short-Stay from Long-Stay Warrant Bookings</div>
+      <div class="cs">Top underlying charges for warrant bookings that resolve in 0-7 days vs. those held 30+ days.</div>
+      <div class="cw h380"><canvas id="ch-fta-compare"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2025. Chuckanut Health Foundation analysis. Charges from all rows in the booking record, FTA/FTC suffix removed.</p>
+    </div>
+    <div class="cc">
+      <div class="ct">Bail Type in Long-Stay Warrant Cases (30+ days)</div>
+      <div class="cs">What bail type was set for the 124 long-stay warrant-only bookings.</div>
+      <div class="cw h380"><canvas id="ch-fta-bail"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2025. 70 Appearance Bond, 26 No Bail Allowed, 19 Cash Only, 9 other/blank. Note: 19 Cash Only cases means this person had to post the full cash amount, not a bond percentage, to be released.</p>
+    </div>
+  </div>
+
+  <div class="cg w61">
+    <div class="cc">
+      <div class="ct">Underlying Charges for Long-Stay (30+ days) Warrant-Only Bookings</div>
+      <div class="cs">What the warrants were for, in the cases that resulted in 30+ day holds.</div>
+      <table class="uc-table">
+        <tr><th>Underlying charge</th><th>Charge class</th><th class="r">Count</th></tr>
+        <tr><td>Theft 3rd (under $750)</td><td><span class="sev-badge sev-m">Misdemeanor</span></td><td class="r">36</td></tr>
+        <tr><td>Burglary 2nd</td><td><span class="sev-badge sev-fc">Felony C</span></td><td class="r">33</td></tr>
+        <tr><td>DUI</td><td><span class="sev-badge sev-gm">Gross Misd.</span></td><td class="r">21</td></tr>
+        <tr><td>Criminal Trespass 1st &amp; 2nd</td><td><span class="sev-badge sev-m">Misd./Gross Misd.</span></td><td class="r">31</td></tr>
+        <tr><td>Shoplifting</td><td><span class="sev-badge sev-m">Misdemeanor</span></td><td class="r">14</td></tr>
+        <tr><td>Assault 4th</td><td><span class="sev-badge sev-m">Misdemeanor</span></td><td class="r">14</td></tr>
+        <tr><td>Theft 2nd ($750-$5,000)</td><td><span class="sev-badge sev-fc">Felony C</span></td><td class="r">11</td></tr>
+        <tr><td>Drug Possession</td><td><span class="sev-badge sev-gm">Gross Misd./Felony C</span></td><td class="r">7</td></tr>
+        <tr><td>DWLS 3rd Degree / FTA</td><td><span class="sev-badge sev-m">Misdemeanor</span></td><td class="r">8</td></tr>
+        <tr><td>Possession of Stolen Vehicle</td><td><span class="sev-badge sev-fc">Felony C</span></td><td class="r">5</td></tr>
+        <tr><td>Attempting to Elude</td><td><span class="sev-badge sev-fb">Felony B/Gross Misd.</span></td><td class="r">5</td></tr>
+        <tr><td>Robbery 1st (violent felony)</td><td><span class="sev-badge sev-fa">Felony A</span></td><td class="r">4</td></tr>
+        <tr><td>Assault 3rd on LE Officer</td><td><span class="sev-badge sev-fb">Felony B</span></td><td class="r">6</td></tr>
+      </table>
+      <p class="src">Source: WCSO Booking Data 2025. Chuckanut Health Foundation analysis. FTA/FTC suffixes removed from charge descriptions for clarity. "Violent felony" subset: Robbery 1st (4), Assault 3rd LE (6), and a small number of Burglary 1st = approx. 10-15% of the 124 long-stay cases have a charge typically associated with violence or physical threat.</p>
+    </div>
+    <div class="cc">
+      <div class="ct">Why Warrant Cases Stay Long</div>
+      <div class="cs">Three distinct mechanisms, with very different policy implications.</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="background:rgba(40,120,184,.06);border-left:4px solid var(--sky);padding:13px 15px;border-radius:0 4px 4px 0;">
+          <div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:4px;">Multiple accumulated cases (most common)</div>
+          <div style="font-size:.78rem;color:var(--steel);line-height:1.6;">The person has missed court on several cases over months or years. All warrants execute at once. Now they have 4-12 cases being processed simultaneously. Release requires every case to be resolved or a judge to set bail across all of them. This takes time even when none of the underlying charges is serious.</div>
+        </div>
+        <div style="background:rgba(200,112,16,.06);border-left:4px solid var(--amber);padding:13px 15px;border-radius:0 4px 4px 0;">
+          <div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:4px;">Cash Only or No Bail Allowed</div>
+          <div style="font-size:.78rem;color:var(--steel);line-height:1.6;">19 of the 124 long-stay warrant cases had Cash Only bail, meaning the person could not use a bondsman. 26 had No Bail Allowed, meaning a judge must review before release. For someone without financial resources, even a $500 Cash Only bail on a Theft 3rd warrant can mean weeks in jail while awaiting a hearing.</div>
+        </div>
+        <div style="background:rgba(176,48,48,.06);border-left:4px solid var(--rose);padding:13px 15px;border-radius:0 4px 4px 0;">
+          <div style="font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:4px;">Serious charge in the mix (minority)</div>
+          <div style="font-size:.78rem;color:var(--steel);line-height:1.6;">Approximately 17% of long-stay warrant-only cases do have a violent felony charge: Robbery 1st, Assault 3rd on a law enforcement officer, or Burglary 1st. For these cases, the long stay reflects the seriousness of those charges, not the FTA warrant itself. The warrant is the mechanism of the booking; the violent charge is the reason for the extended hold.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="callout-label">What separates short-stay from long-stay warrant bookings</span>
+    <strong>The short-stay warrant population is dominated by DWLS 3rd FTA (148 cases) and simple single-case warrants</strong> that resolve quickly because there is only one case to clear and bail is modest. The long-stay population is dominated by <strong>Theft 3rd (36 cases) and Burglary 2nd (33 cases)</strong> warrant holders who have accumulated multiple cases, have modest or Cash Only bail, and are waiting for complex multi-case resolution. Neither population is primarily characterized by violence.
+  </div>
+</div>
+
+<!-- ══════ COMPARE TAB ══════ -->
+<div id="tab-compare" class="tab-panel">
+  <div class="sh">
+    <div class="sh-eye">Side-by-Side Comparison</div>
+    <div class="sh-title">DWLS 3rd and FTA Warrants: what the numbers actually show</div>
+    <div class="sh-desc">These two categories together contribute an estimated $4.87M annually in incarceration cost and approximately 53.3 beds to Whatcom County&#39;s average daily population. Here is the full picture.</div>
+  </div>
+
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">DWLS 3rd: Full LOS Profile</div>
+      <div class="cs">469 bookings. The 88 same-day releases and 164 resolved in 1-3 days together = 54% of all DWLS 3rd cases at near-zero cost. The long tail is real but narrow.</div>
+      <div class="los-breakdown">
+        <div class="lbr"><div class="lbr-label">0 days</div><div class="lbr-track"><div class="lbr-fill" style="width:18.8%;background:#286040;">88</div></div><div class="lbr-cost">$0 / booking</div></div>
+        <div class="lbr"><div class="lbr-label">1-3 days</div><div class="lbr-track"><div class="lbr-fill" style="width:35%;background:#50906a;">164</div></div><div class="lbr-cost">~$500 / booking</div></div>
+        <div class="lbr"><div class="lbr-label">4-7 days</div><div class="lbr-track"><div class="lbr-fill" style="width:10%;background:#2878b8;">47</div></div><div class="lbr-cost">~$1,250 / booking</div></div>
+        <div class="lbr"><div class="lbr-label">8-14 days</div><div class="lbr-track"><div class="lbr-fill" style="width:6.4%;background:#c87010;">30</div></div><div class="lbr-cost">~$2,750 / booking</div></div>
+        <div class="lbr"><div class="lbr-label">15-30 days</div><div class="lbr-track"><div class="lbr-fill" style="width:12.2%;background:#c87010;opacity:.8;">57</div></div><div class="lbr-cost">~$5,500 / booking</div></div>
+        <div class="lbr"><div class="lbr-label">31-60 days</div><div class="lbr-track"><div class="lbr-fill" style="width:7.5%;background:#b03030;">35</div></div><div class="lbr-cost">~$11,250 / booking</div></div>
+        <div class="lbr"><div class="lbr-label">61+ days</div><div class="lbr-track"><div class="lbr-fill" style="width:7.9%;background:#801010;">37</div></div><div class="lbr-cost">~$22,500 / booking</div></div>
+      </div>
+      <div style="font-size:.78rem;color:var(--steel);line-height:1.65;padding:12px;background:var(--warm);border-radius:4px;">
+        The <strong>72 cases lasting 31+ days</strong> (15.4% of DWLS 3rd bookings) account for an estimated <strong>$1.2M of the $1.68M total</strong> annual DWLS 3rd incarceration cost. Those 72 cases are almost entirely multi-charge consolidated bookings where DWLS 3rd is one charge among many.
+      </div>
+      <p class="src">Source: WCSO Booking Data 2025. Cost estimated at $250/day (Whatcom County Executive Budget).</p>
+    </div>
+    <div class="cc">
+      <div class="ct">FTA Warrant: Full LOS Profile (warrant-only)</div>
+      <div class="cs">1,213 warrant-only bookings. Median 2 days. The 124 long-stay cases account for 10.2% of warrant-only bookings but a large share of the cost.</div>
+      <div class="los-breakdown">
+        <div class="lbr"><div class="lbr-label">0 days</div><div class="lbr-track"><div class="lbr-fill" style="width:15%;background:#286040;">182</div></div><div class="lbr-cost">$0 / booking</div></div>
+        <div class="lbr"><div class="lbr-label">1-3 days</div><div class="lbr-track"><div class="lbr-fill" style="width:40%;background:#50906a;">~486</div></div><div class="lbr-cost">~$500 / booking</div></div>
+        <div class="lbr"><div class="lbr-label">4-7 days</div><div class="lbr-track"><div class="lbr-fill" style="width:16%;background:#2878b8;">~194</div></div><div class="lbr-cost">~$1,250 / booking</div></div>
+        <div class="lbr"><div class="lbr-label">8-14 days</div><div class="lbr-track"><div class="lbr-fill" style="width:10%;background:#c87010;">~121</div></div><div class="lbr-cost">~$2,750 / booking</div></div>
+        <div class="lbr"><div class="lbr-label">15-30 days</div><div class="lbr-track"><div class="lbr-fill" style="width:8.8%;background:#c87010;opacity:.8;">~107</div></div><div class="lbr-cost">~$5,500 / booking</div></div>
+        <div class="lbr"><div class="lbr-label">31-60 days</div><div class="lbr-track"><div class="lbr-fill" style="width:5%;background:#b03030;">~61</div></div><div class="lbr-cost">~$11,250 / booking</div></div>
+        <div class="lbr"><div class="lbr-label">61+ days</div><div class="lbr-track"><div class="lbr-fill" style="width:5.2%;background:#801010;">~63</div></div><div class="lbr-cost">~$22,500 / booking</div></div>
+      </div>
+      <div style="font-size:.78rem;color:var(--steel);line-height:1.65;padding:12px;background:var(--warm);border-radius:4px;">
+        The <strong>124 long-stay warrant-only cases</strong> have a mean LOS of approximately 60-70 days and account for a substantial share of the $3.19M total FTA Warrant annual incarceration cost. <strong>83% of those 124 cases have no violent felony charge.</strong>
+      </div>
+      <p class="src">Source: WCSO Booking Data 2025. Warrant-only = all charges are administrative/warrant type. Cost estimated at $250/day.</p>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <div class="verdict-label">The data verdict on the "violent people" claim</div>
+    <div class="verdict-title">Long stays in DWLS 3rd and FTA Warrant categories are driven by case complexity, not violence.</div>
+    <div class="verdict-body">
+      <p><strong>For DWLS 3rd:</strong> 89% of the 74 long-stay cases have no violent felony charge. The long stays occur when a DWLS 3rd booking surfaces a constellation of prior unresolved cases. The longest stays involve DUI recidivism (license revocation cascading into DWLS charges), accumulated FTA warrants on theft and trespass charges, and drug possession in the same booking. These are people in complex legal situations, not primarily violent offenders.</p>
+      <p><strong>For FTA Warrants:</strong> 83% of the 124 long-stay warrant-only cases have no violent felony charge. The long-stay warrant population is dominated by Theft 3rd FTAs, Burglary 2nd FTAs, DUI FTAs, and Trespass FTAs. The people staying longest are those with multiple accumulated cases who cannot post bail. 19 of the 124 had Cash Only bail, meaning even a $500 bail amount kept them in jail for weeks.</p>
+      <p><strong>What this means for the planning conversation:</strong> Both categories have known intervention pathways that do not require more jail capacity. License reinstatement assistance resolves DWLS 3rd at the source. Warrant resolution clinics, case navigators, and court reminder systems address FTA accumulation. The people staying 30, 60, or 90 days on these charges are not staying because they are dangerous. They are staying because of case complexity, bail inability, and the time it takes to process multiple simultaneous cases. Those are system-design problems, not capacity problems.</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- end wrap -->
+
+<footer class="footer">
+  <div class="footer-i">
+    <div><strong>Data &amp; Methodology</strong><br>WCSO Public Booking Data 2025, deduplicated on BookingNumber, Electronic Home Detention (EHD) excluded. LOS from case-level release date vs. booking date; directional estimates. "Violent felony" defined as Felony A or B charges involving physical violence or threat: Murder, Rape, Robbery 1st/2nd, Assault 1st/2nd/3rd, Kidnapping, Arson 1st, Vehicular Homicide. Cost at $250/day derived from Whatcom County Executive Budget Bureau of Corrections appropriation $21,032,274 / Average Daily Population (ADP) ~230.</div>
+    <div><strong>Disclosure</strong><br>This research was produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic&#39;s AI) was used as research and coding partner. No Chuckanut Health Foundation staff time used. Chuckanut Health Foundation&#39;s Executive Director serves as co-chair of the IPRTF.<br><br>Questions: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+  </div>
+</footer>
+<div class="beta-bar"><strong>Beta Project</strong> - Under active development. Errors: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+
+<script>
+Chart.defaults.font.family = "'IBM Plex Sans', sans-serif";
+Chart.defaults.color = '#686878';
+const ROSE='#b03030',SKY='#2878b8',AMBER='#c87010',MOSS='#286040',
+      NAVY='#162040',MID='#686878',SAGE='#50906a',FERN='#90c0a0',TEAL='#187870';
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tnbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// DWLS LOS bar chart
+new Chart(document.getElementById('ch-dwls-los'),{
+  type:'bar',
+  data:{
+    labels:['0 days','1-3 days','4-7 days','8-14 days','15-30 days','31-60 days','61+ days'],
+    datasets:[{
+      data:[88,164,47,30,57,35,37],
+      backgroundColor:[MOSS,SAGE,SKY,AMBER,AMBER+'aa',ROSE+'cc',ROSE],
+      borderRadius:3
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:ctx=>{
+        const costs=[0,500,1250,2750,5500,11250,22500];
+        return [' '+ctx.raw+' bookings',` ~$${costs[ctx.dataIndex].toLocaleString()} per booking at bracket midpoint`];
+      }}}},
+    scales:{
+      x:{grid:{display:false}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},title:{display:true,text:'Number of bookings'}}
+    }
+  }
+});
+
+// DWLS cost by bracket
+new Chart(document.getElementById('ch-dwls-cost'),{
+  type:'bar',
+  data:{
+    labels:['0 days','1-3 days','4-7 days','8-14 days','15-30 days','31-60 days','61+ days'],
+    datasets:[{
+      label:'Estimated cost',
+      data:[0, 164*500, 47*1250, 30*2750, 57*5500, 35*11250, 37*22500].map(v=>Math.round(v/1000)),
+      backgroundColor:[MOSS,SAGE,SKY,AMBER,AMBER+'aa',ROSE+'cc',ROSE],
+      borderRadius:3
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:ctx=>' ~$'+(ctx.raw*1000).toLocaleString()+' total'}}},
+    scales:{
+      x:{grid:{display:false}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},title:{display:true,text:'Estimated cost ($000s)'},ticks:{callback:v=>'$'+v+'k'}}
+    }
+  }
+});
+
+// FTA compare chart
+new Chart(document.getElementById('ch-fta-compare'),{
+  type:'bar',
+  data:{
+    labels:['DWLS 3rd FTA','DUI','Theft 3rd','Assault 4th','DOC Detainer','Domestic Violence (DV) Order Viol','DWLS 1st','DWLS 2nd','Fugitive','Trespass 2nd'],
+    datasets:[
+      {label:'Short-stay (0-7d)',data:[148,110,104,95,90,58,27,26,26,43],backgroundColor:SKY+'cc',borderRadius:2},
+      {label:'Long-stay (30+d)',data:[8,21,36,14,9,0,0,0,0,17],backgroundColor:ROSE+'cc',borderRadius:2}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:11}}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:10},maxRotation:35}},
+      y:{grid:{color:'rgba(0,0,0,.05)'}}
+    }
+  }
+});
+
+// FTA bail type for long stay
+new Chart(document.getElementById('ch-fta-bail'),{
+  type:'doughnut',
+  data:{
+    labels:['Appearance Bond','No Bail Allowed','Cash Only','Other/Blank'],
+    datasets:[{
+      data:[70,26,19,9],
+      backgroundColor:[SKY,ROSE,AMBER,MID],
+      borderWidth:2,borderColor:'#fff'
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{position:'right',labels:{boxWidth:12,font:{size:11},padding:10}},
+      tooltip:{callbacks:{label:ctx=>{
+        const total=124;
+        return ` ${ctx.label}: ${ctx.raw} (${(100*ctx.raw/total).toFixed(0)}%)`;
+      }}}
+    }
+  }
+});
+</script>
+</body>
+</html>

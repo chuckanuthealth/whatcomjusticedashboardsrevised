@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questions the Data Raises | Whatcom County | Chuckanut Health Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#1a1a24;--steel:#383848;--mid:#686878;--rule:rgba(26,26,36,.1);
+  --paper:#f4f2ed;--cream:#fdfbf6;--deep:#0e1018;
+  --forest:#1a3a28;--moss:#2a5a3a;--sage:#4a8a5a;--fern:#8ab89a;
+  --amber:#c87010;--amber-lt:#f0a020;--amber-pale:#fff8ec;
+  --rose:#a83028;--sky:#1a6080;--sky-lt:#d8eaf2;
+  --plum:#601870;--plum-lt:#f0e8f4;
+  --teal:#187868;--teal-lt:#e2f4f0;
+  --linen:#e8e4d8;--sand:#c0b898;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:"Source Sans 3",sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.65;}
+
+.masthead{background:var(--deep);border-bottom:3px solid var(--amber);padding:0 32px;position:sticky;top:0;z-index:100;}
+.mast-i{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.bmark{width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bname{font-size:.76rem;font-weight:700;color:#fff;}
+.bsub{font-size:.58rem;color:var(--sand);letter-spacing:.06em;text-transform:uppercase;}
+.back{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);text-decoration:none;padding:5px 12px;border:1px solid rgba(192,184,152,.3);border-radius:2px;}
+.back:hover{color:#fff;}
+.disc-bar{background:rgba(200,112,16,.1);border-bottom:1px solid rgba(200,112,16,.2);padding:9px 32px;font-size:.73rem;color:var(--steel);line-height:1.6;}
+.disc-bar strong{color:var(--amber);}
+
+.hero{background:linear-gradient(155deg,#060808 0%,#0e1018 45%,#1a1428 100%);padding:56px 32px 48px;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 85% 15%,rgba(96,24,112,.15),transparent 55%);}
+.hero-i{max-width:820px;margin:0 auto;position:relative;}
+.hero-eye{font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.hero-eye::before{content:"";display:block;width:28px;height:1px;background:var(--amber);}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(2rem,5vw,3.4rem);color:#fff;line-height:1.1;margin-bottom:16px;}
+.hero h1 em{color:var(--amber-lt);font-style:italic;}
+.hero-sub{font-size:.97rem;color:#b8b0c8;max-width:680px;line-height:1.8;font-weight:300;margin-bottom:8px;}
+
+.wrap{max-width:1200px;margin:0 auto;padding:32px 32px 60px;}
+
+/* Category filter nav */
+.cat-nav{background:#fff;border-bottom:1px solid var(--rule);position:sticky;top:57px;z-index:90;box-shadow:0 2px 6px rgba(0,0,0,.05);}
+.cat-nav-i{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;}
+.cat-nav-i::-webkit-scrollbar{display:none;}
+.cbtn{padding:13px 16px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);white-space:nowrap;border-bottom:3px solid transparent;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;font-family:"Source Sans 3",sans-serif;transition:color .15s,border-color .15s;}
+.cbtn:hover{color:var(--ink);}
+.cbtn.on{color:var(--ink);border-bottom-color:var(--amber);}
+
+/* Question cards grid */
+.q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;margin-top:24px;}
+
+.q-card{background:#fff;border:1px solid var(--rule);border-radius:5px;overflow:hidden;display:flex;flex-direction:column;}
+.q-card-top{height:4px;width:100%;}
+.qt-data{background:linear-gradient(90deg,var(--sky),#2a90c0);}
+.qt-cost{background:linear-gradient(90deg,var(--amber),#e0a030);}
+.qt-policy{background:linear-gradient(90deg,var(--forest),var(--sage));}
+.qt-equity{background:linear-gradient(90deg,var(--plum),#8030a0);}
+.qt-diversion{background:linear-gradient(90deg,var(--teal),#28a090);}
+.qt-community{background:linear-gradient(90deg,var(--rose),#c05040);}
+
+.q-card-body{padding:18px 18px 14px;flex:1;display:flex;flex-direction:column;}
+.q-cat{font-family:"DM Mono",monospace;font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;}
+.q-cat-data{color:var(--sky);}
+.q-cat-cost{color:var(--amber);}
+.q-cat-policy{color:var(--moss);}
+.q-cat-equity{color:var(--plum);}
+.q-cat-diversion{color:var(--teal);}
+.q-cat-community{color:var(--rose);}
+
+.q-text{font-family:"Playfair Display",serif;font-size:1.08rem;color:var(--ink);line-height:1.35;margin-bottom:10px;flex:1;}
+.q-why{font-size:.78rem;color:var(--steel);line-height:1.6;padding-top:10px;border-top:1px solid var(--rule);}
+.q-source{font-family:"DM Mono",monospace;font-size:.6rem;color:#aaa;margin-top:8px;}
+
+/* Intro strip */
+.intro-strip{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--plum);border-radius:0 0 5px 5px;padding:18px 22px;margin-bottom:4px;}
+.is-label{font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--plum);margin-bottom:8px;}
+.is-text{font-size:.88rem;color:var(--steel);line-height:1.72;}
+
+.footer{background:var(--deep);color:var(--sand);padding:22px 32px;font-size:.72rem;line-height:1.7;}
+.footer-i{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.footer strong{color:#fff;}
+.footer a{color:var(--amber-lt);}
+.beta-bar{background:#f4f2ed;border-top:2px solid var(--amber);padding:11px 32px;font-size:.72rem;color:var(--mid);text-align:center;}
+.beta-bar a{color:var(--amber);font-weight:700;}
+.hidden{display:none!important;}
+@media(max-width:700px){
+  .hero{padding:36px 16px 32px;}
+  .wrap{padding:16px 16px 40px;}
+  .q-grid{grid-template-columns:1fr;}
+  .footer-i{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mast-i">
+    <a class="brand" href="index.html">
+      <div class="bmark"><svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:22px;height:18px;"><path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/><line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/></svg></div>
+      <div class="btext"><div class="bname">Chuckanut Health Foundation</div><div class="bsub">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back" href="index.html">&larr; All Dashboards</a>
+  </div>
+</header>
+
+<div class="disc-bar">
+  <strong>About this research:</strong> Produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic&#39;s AI) was used as research and coding partner. No Chuckanut Health Foundation staff time used. Chuckanut Health Foundation&#39;s Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF).
+</div>
+
+<div class="hero">
+  <div class="hero-i">
+    <div class="hero-eye">Whatcom County &middot; Justice Data &middot; Open Questions &middot; Chuckanut Health Foundation</div>
+    <h1>Questions the data<br>raises but<br><em>cannot answer.</em></h1>
+    <p class="hero-sub">Data is most useful when it changes the questions a community asks. These are the questions this three-year booking dataset raises, the answers it cannot provide, and why they matter for the decisions ahead.</p>
+  </div>
+</div>
+
+<nav class="cat-nav">
+  <div class="cat-nav-i">
+    <button class="cbtn on" onclick="filterQ('all',this)">All Questions</button>
+    <button class="cbtn" onclick="filterQ('data',this)">Missing Data</button>
+    <button class="cbtn" onclick="filterQ('cost',this)">Cost &amp; Resources</button>
+    <button class="cbtn" onclick="filterQ('policy',this)">Policy Design</button>
+    <button class="cbtn" onclick="filterQ('equity',this)">Equity</button>
+    <button class="cbtn" onclick="filterQ('diversion',this)">Diversion</button>
+    <button class="cbtn" onclick="filterQ('community',this)">Community</button>
+  </div>
+</nav>
+
+<div class="wrap">
+<div class="intro-strip">
+  <div class="is-label">How to read this dashboard</div>
+  <div class="is-text">Every question here is grounded in something the booking data shows. Each card names what the data reveals, the question that finding raises, and why we cannot answer it from this dataset alone. These are not rhetorical questions. They are genuine analytical gaps. A community that asks these questions before committing to a $200M+ facility is asking the right questions at the right time.</div>
+</div>
+
+<div class="q-grid" id="qgrid">
+
+  <div class="q-card" data-cat="data">
+    <div class="q-card-top qt-data"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-data">Missing Data</div>
+      <div class="q-text">What happened during the gaps? Many high-frequency individuals have 18-month stretches with no bookings. What changed?</div>
+      <div class="q-why">Shannon had 8 bookings in late 2023 and returned in 2025 with no 2024 record. The gap might mean incarceration, treatment, housing, or simply leaving the county. The booking data cannot distinguish these. Whatever caused the gap is exactly what the community should be trying to replicate.</div>
+      <div class="q-source">Whatcom County Sheriff&#39;s Office (WCSO) Booking Data 2023-2025 &middot; Cross-year individual analysis</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="data">
+    <div class="q-card-top qt-data"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-data">Missing Data</div>
+      <div class="q-text">How many bookings resulted in no charge being filed? And what happened to those people?</div>
+      <div class="q-why">In 2025, 46 bookings were disposed as "Charge not Filed." Across 2023-2025, there were 879 such dispositions. These are people who were booked, held, and never charged. The booking data records the hold but not the reason no charge followed, nor how long they were held before that determination.</div>
+      <div class="q-source">WCSO 2025 dispositions &middot; 879 charge-not-filed across 2023-2025</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="data">
+    <div class="q-card-top qt-data"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-data">Missing Data</div>
+      <div class="q-text">How many people in the jail on any given day have a behavioral health need? And how does that intersect with which charges and which lengths of stay?</div>
+      <div class="q-why">Washington State University (WSU) documented that 71% of the jail population has a behavioral health need. But the booking data has no behavioral health field. We cannot determine from this data which charge categories or length-of-stay brackets correlate with behavioral health need, even though that would be the single most useful planning figure for right-sizing both the jail and the behavioral health campus.</div>
+      <div class="q-source">WSU 2023 Progress Report &middot; WCSO Booking Data</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="cost">
+    <div class="q-card-top qt-cost"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-cost">Cost &amp; Resources</div>
+      <div class="q-text">What does each booking category actually cost, per booking and per person? Is anyone tracking that?</div>
+      <div class="q-why">At roughly $130-180 per person per day, the 632 bookings that lasted 30+ days in 2025 represent a very different cost profile than the 1,153 same-day releases. A DWLS 3rd booking with a 3-day median stay costs roughly $450. A sentenced behavioral health case with a 30-day stay costs $4,000-5,400. The same booking count obscures wildly different resource demands.</div>
+      <div class="q-source">Bureau of Justice Statistics (BJS) per-diem estimates &middot; WCSO Length of Stay (LOS) data 2025</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="cost">
+    <div class="q-card-top qt-cost"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-cost">Cost &amp; Resources</div>
+      <div class="q-text">What would it cost to resolve the DWLS 3rd license suspension for every person currently in that cycle? Is it less than the cost of booking them?</div>
+      <div class="q-why">469 DWLS 3rd bookings in 2025 at a median 3-day stay represents roughly $183,000-$253,000 in direct incarceration cost. Many DWLS 3rd suspensions stem from unpaid fines. Fine forgiveness and reinstatement assistance programs in other states have resolved this cycle for a fraction of that cost. This comparison has not been made publicly in Whatcom County.</div>
+      <div class="q-source">WCSO DWLS 3rd analysis 2025 &middot; WA DWLS statute RCW 46.20.342</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="cost">
+    <div class="q-card-top qt-cost"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-cost">Cost &amp; Resources</div>
+      <div class="q-text">How much of the public safety sales tax revenue is actually reaching upstream behavioral health programs vs. capital and operations?</div>
+      <div class="q-why">Ordinance 2023-039 established a 50% upstream investment floor in the Interlocal Agreement (ILA). The ILA language is aspirational in some sections. Per PFM (January 2025), actual 2024 revenue came in 2.4% below projections. What share of actual Fund 3502 disbursements in 2024 went to upstream programs vs. facility planning, debt service, and operations? This has not been published in a format accessible to the public.</div>
+      <div class="q-source">Ordinance 2023-039 &middot; ILA 2024 &middot; PFM Jan 2025 &middot; Fund 3502</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="policy">
+    <div class="q-card-top qt-policy"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-policy">Policy Design</div>
+      <div class="q-text">If booking restrictions are loosened enough to account for most of the 2025 warrant surge, what happens to the booking count if they are tightened again?</div>
+      <div class="q-why">Warrant-only bookings increased from 756 to 1,213 between 2023 and 2025, and the Prosecuting Attorney confirmed this reflects booking restriction changes, not more warrants being issued. The county is projecting future bed need partly based on 2025 booking volume. If that volume reflects a policy setting that could be adjusted, the projection is sensitive to a variable that is within the county&#39;s control.</div>
+      <div class="q-source">WCSO Booking Data 2023-2025 &middot; Whatcom County Prosecuting Attorney feedback, April 2026</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="policy">
+    <div class="q-card-top qt-policy"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-policy">Policy Design</div>
+      <div class="q-text">The ordinance already has an expansion trigger. Why is the county committing to maximum size upfront rather than building to a more conservative estimate with a guaranteed expansion path?</div>
+      <div class="q-why">Sections 5.1(c) and 9.4 of Ordinance 2023-039 establish an 85% utilization trigger for expansion across 8 of 12 months. This is a binding commitment. Building to the Pasquo adjusted estimate of 422 beds rather than 480, and relying on the trigger if needed, would preserve $24-30M in capital for upstream investment while still guaranteeing capacity if demand materializes. This option has not been presented publicly as a viable alternative.</div>
+      <div class="q-source">Ordinance 2023-039 Sections 5.1(c) and 9.4 &middot; Pasquo Forecast March 2026</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="policy">
+    <div class="q-card-top qt-policy"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-policy">Policy Design</div>
+      <div class="q-text">Department of Corrections (DOC) detainer bookings increased 650% in two years. Is Whatcom County being compensated by the state for housing state supervision violations?</div>
+      <div class="q-why">DOC detainers are state holds, not local charges. The county is housing people whose continued incarceration is a function of state policy. 240 DOC detainer bookings in 2025 at roughly $130-180/day represents a significant cost being borne locally for a state function. Whether state reimbursement exists, and whether it is sufficient, is a question the county should be able to answer before sizing a facility partly around this population.</div>
+      <div class="q-source">WCSO Booking Data 2025 &middot; DOC Detainer category analysis</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="equity">
+    <div class="q-card-top qt-equity"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-equity">Equity</div>
+      <div class="q-text">The WCSO booking file does not include race or ethnicity. What does the racial composition of the jail population actually look like, and how does it compare to the county?</div>
+      <div class="q-why">The public booking CSV contains no race or ethnicity field. This means none of these dashboards can speak to racial disparities in booking rates, charge patterns, length of stay, or disposition. Whatcom County&#39;s jail population is likely significantly more racially disproportionate than the county overall, as is the case in virtually every Washington county, but the public data does not allow quantification.</div>
+      <div class="q-source">WCSO Public Booking CSV, 2023-2025 &middot; Disability Rights Washington AVID Project</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="equity">
+    <div class="q-card-top qt-equity"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-equity">Equity</div>
+      <div class="q-text">Lummi Nation members are booked at the county jail. Who pays for that, and is there a health sovereignty dimension to that arrangement that should be part of the planning conversation?</div>
+      <div class="q-why">Lummi PD made 285 arrest-origin bookings at the county jail in 2025. The Lummi Nation is a sovereign nation with its own Tribal Court system. The booking data reflects the subset of Lummi contacts that flow through county facilities. Whether this arrangement reflects the health and justice priorities of Lummi Nation, and whether the Behavioral Health Campus planning has been developed with genuine nation-to-nation engagement, is a question the booking data cannot answer.</div>
+      <div class="q-source">WCSO Booking Data 2025 &middot; Lummi Nation Tribal sovereignty context</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="equity">
+    <div class="q-card-top qt-equity"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-equity">Equity</div>
+      <div class="q-text">Who can afford to post bail and who cannot? How many people are sitting in the Whatcom County Jail right now because they cannot make bail, not because a judge determined they should be held?</div>
+      <div class="q-why">The public booking CSV includes a bail amount field. In 2025, 1,376 bookings (29%) were disposed as Bail Bond, meaning the person was released upon posting bail. The data does not record who could not post bail and remained held. The difference between "held because dangerous" and "held because poor" is a core equity question in pretrial detention that this data cannot distinguish.</div>
+      <div class="q-source">WCSO Booking Data 2025 &middot; Bail amount column (col 15)</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="diversion">
+    <div class="q-card-top qt-diversion"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-diversion">Diversion</div>
+      <div class="q-text">If the Crisis Receiving Center had been operating in 2025, how many of the 4,743 bookings might have been diverted? This is what Attachment B was supposed to answer.</div>
+      <div class="q-why">The STV/EP&amp;A Behavioral Health Campus report recommended a Crisis Receiving Center as the first-build priority. Attachment B of that report was designed to quantify the diversion impact. It has not been published. Without this analysis, the county is being asked to commit to a facility size without knowing how much the investments it is simultaneously recommending would reduce that same facility&#39;s population.</div>
+      <div class="q-source">STV/EP&amp;A BH Campus Report &middot; Attachment B (unpublished as of April 2026)</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="diversion">
+    <div class="q-card-top qt-diversion"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-diversion">Diversion</div>
+      <div class="q-text">What happened to the people disposed as "Released to Treatment" (34 bookings in 2025)? Did treatment stick?</div>
+      <div class="q-why">The booking data records 34 "Released to Treatment" dispositions in 2025, plus 165 "Release to Drug Court" dispositions. These are the system&#39;s most explicit intervention points in the booking record. Whether these dispositions actually connected people to stable treatment, and whether they reduced future bookings, is the most important outcome question this data cannot answer. Without outcome tracking, the system cannot learn what works.</div>
+      <div class="q-source">WCSO 2025 dispositions &middot; Drug Court and treatment diversion pathways</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="diversion">
+    <div class="q-card-top qt-diversion"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-diversion">Diversion</div>
+      <div class="q-text">The high-frequency booking group is concentrated and identifiable. Has anyone offered them a comprehensive case management approach and tracked whether it worked?</div>
+      <div class="q-why">The 30 most-booked individuals across 2023-2025 are profiled in this dashboard series. Their charge patterns, agency contacts, and cycling trajectories are visible in the data. Most jurisdictions with similar data have piloted intensive case management for their highest-frequency contacts. Whether Whatcom County has a coordinated approach specifically for this population, and whether it is funded, is not visible in the booking data.</div>
+      <div class="q-source">Jurisdiction recidivism dashboard &middot; WCSO 2023-2025</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="community">
+    <div class="q-card-top qt-community"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-community">Community</div>
+      <div class="q-text">What do the people who cycle through the jail most frequently say they need? Has anyone asked them?</div>
+      <div class="q-why">The people with 5, 8, 11, 13 bookings across three years are not abstractions. They are named in the data, their charge history is visible, and the conditions likely driving their contact with the system are documented by decades of research. Whether Whatcom County has a structured process for incorporating their perspective into jail planning, beyond the IPRTF&#39;s lived experience advisors, shapes whether any solution will actually work for the people it most affects.</div>
+      <div class="q-source">Justice Strategic Advisors table &middot; IPRTF lived experience engagement</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="community">
+    <div class="q-card-top qt-community"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-community">Community</div>
+      <div class="q-text">What is the fiscal capacity of the cities signing the ILA? Are the smallest cities being asked to fund a facility their budgets cannot sustain?</div>
+      <div class="q-why">Whatcom County&#39;s ILA cities include jurisdictions with very different fiscal profiles. Several small cities are facing structural deficits independent of the justice facility. Signing an ILA that commits them to 20-30 years of payments toward a $200M+ facility may represent a fiscal obligation that crowds out the upstream investments the same ordinance asks them to make. The city budget dashboards in this series show the fiscal fragility for each ILA signatory.</div>
+      <div class="q-source">City budget analysis &middot; ILA 2024 &middot; PFM Financial Advisors Jan 2025</div>
+    </div>
+  </div>
+
+  <div class="q-card" data-cat="community">
+    <div class="q-card-top qt-community"></div>
+    <div class="q-card-body">
+      <div class="q-cat q-cat-community">Community</div>
+      <div class="q-text">In 20 years, what will Whatcom County residents say about the decision made on April 28, 2026?</div>
+      <div class="q-why">This is not a data question. It is the question all of the other questions are in service of. Communities that built large jails in the 1980s and 1990s did not anticipate the fiscal and human cost of those decisions. Communities that invested in behavioral health infrastructure over the same period documented measurable reductions in justice contact. Whatcom County has both options in front of it simultaneously. The question is which community it wants to be in 2046.</div>
+      <div class="q-source">Chuckanut Health Foundation &middot; Vera Institute longitudinal analysis &middot; WSU Progress Report 2023</div>
+    </div>
+  </div>
+
+</div><!-- end q-grid -->
+</div><!-- end wrap -->
+
+<footer class="footer">
+  <div class="footer-i">
+    <div><strong>About these questions</strong><br>Each question is grounded in a specific finding from the WCSO public booking data, related planning documents, or published research. They are not advocacy questions. They are genuine analytical gaps that a community making a $200M+ capital decision should be able to answer. If you have data that answers any of them, Chuckanut Health Foundation wants to know.</div>
+    <div><strong>Disclosure</strong><br>This research was produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic&#39;s AI) was used as research and coding partner. No Chuckanut Health Foundation staff time used. Chuckanut Health Foundation&#39;s Executive Director serves as co-chair of the IPRTF. Beta project, subject to revision.<br><br>Questions or data: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+  </div>
+</footer>
+<div class="beta-bar"><strong>Beta Project</strong> - Active development. Errors or omissions: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+
+<script>
+function filterQ(cat, btn) {
+  document.querySelectorAll(".cbtn").forEach(b => b.classList.remove("on"));
+  btn.classList.add("on");
+  document.querySelectorAll(".q-card").forEach(c => {
+    if (cat === "all" || c.dataset.cat === cat) {
+      c.classList.remove("hidden");
+    } else {
+      c.classList.add("hidden");
+    }
+  });
+}
+</script>
+</body>
+</html>

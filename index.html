@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whatcom County Community Health &amp; Justice Data | Chuckanut Health Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest: #1a3a2a;
+  --moss:   #2d5a3d;
+  --sage:   #5a8a6a;
+  --fern:   #8ab89a;
+  --mist:   #c8dcd0;
+  --amber:  #d1963c;
+  --amber-lt:#f0c878;
+  --rose:   #b84040;
+  --sky:    #2a6a8a;
+  --sky-lt: #7ab6d2;
+  --slate:  #4a5568;
+  --paper:  #f8f6f0;
+  --cream:  #fffef8;
+  --rule:   rgba(26,58,42,.12);
+  --ink:    #231f20;
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  background: var(--forest);
+  border-bottom: 3px solid var(--amber);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  padding: 0 32px;
+}
+.mast-i {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.bmark {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--amber);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.bname { font-size: .78rem; font-weight: 700; color: #fff; letter-spacing: .02em; }
+.bsub  { font-size: .6rem; color: var(--fern); letter-spacing: .06em; text-transform: uppercase; }
+.mast-ext {
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--fern);
+  text-decoration: none;
+  padding: 5px 12px;
+  border: 1px solid rgba(138,184,154,.3);
+  border-radius: 2px;
+}
+.mast-ext:hover { color: #fff; border-color: rgba(255,255,255,.4); }
+
+/* ── CATEGORY NAV ── */
+.cat-nav {
+  background: #fff;
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 59px;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.cat-nav-i {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cat-nav-i::-webkit-scrollbar { display: none; }
+.cat-btn {
+  flex-shrink: 0;
+  padding: 14px 16px;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--slate);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: color .15s, border-color .15s;
+  white-space: nowrap;
+}
+.cat-btn:hover { color: var(--forest); border-bottom-color: var(--fern); }
+.cat-btn.active { color: var(--forest); border-bottom-color: var(--amber); }
+.cat-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--rule);
+  flex-shrink: 0;
+  margin: 0 4px;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(150deg, #080e08 0%, #0e1e10 35%, var(--forest) 100%);
+  padding: 60px 32px 52px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 80% 20%, rgba(138,184,154,.12), transparent 60%);
+}
+.hero-i {
+  max-width: 860px;
+  margin: 0 auto;
+  position: relative;
+}
+.hero-eye {
+  font-family: 'DM Mono', monospace;
+  font-size: .6rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 16px;
+}
+.hero h1 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+.hero h1 em { color: var(--amber-lt); font-style: italic; }
+.hero-body {
+  font-size: .95rem;
+  color: var(--mist);
+  line-height: 1.78;
+  max-width: 720px;
+  font-weight: 300;
+  margin-bottom: 24px;
+}
+.hero-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.htag {
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 2px;
+  border: 1px solid;
+}
+.htag-g { color: var(--fern); border-color: rgba(138,184,154,.35); background: rgba(46,90,60,.2); }
+.htag-b { color: var(--sky-lt); border-color: rgba(122,182,210,.35); background: rgba(30,86,118,.2); }
+.htag-r { color: #d47070; border-color: rgba(212,112,112,.35); background: rgba(137,40,40,.2); }
+
+/* ── WHY WE BUILT THIS ── */
+.why-box {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 32px 32px 0;
+}
+.why-inner {
+  background: linear-gradient(135deg, #0e1a10, #1a3020);
+  border-left: 4px solid var(--amber);
+  border-radius: 0 8px 8px 0;
+  padding: 28px 32px;
+}
+.why-label {
+  font-family: 'DM Mono', monospace;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+.why-inner p {
+  font-size: .93rem;
+  color: #e8f0e8;
+  line-height: 1.85;
+  margin-bottom: 12px;
+}
+.why-inner p:last-of-type { color: #c8dcc8; font-style: italic; margin-bottom: 0; }
+.why-beta {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,.1);
+  font-size: .7rem;
+  color: rgba(200,220,200,.6);
+  line-height: 1.6;
+}
+.why-beta a { color: var(--amber); font-weight: 600; }
+
+/* ── HOW TO READ THIS ── */
+.how-section {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 32px 32px 0;
+}
+.how-inner {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--sky);
+  border-radius: 0 0 6px 6px;
+  padding: 24px 28px;
+}
+.how-label {
+  font-family: 'DM Mono', monospace;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--sky);
+  margin-bottom: 14px;
+}
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.how-item { display: flex; gap: 12px; align-items: flex-start; }
+.how-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--sky);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.how-text strong { display: block; font-size: .82rem; color: var(--ink); margin-bottom: 2px; }
+.how-text span   { font-size: .78rem; color: var(--slate); line-height: 1.5; }
+
+/* ── SECTIONS ── */
+.sec-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 36px 32px 0;
+}
+.sec-hdr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.sec-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.sec-dot-g  { background: var(--moss); }
+.sec-dot-r  { background: var(--rose); }
+.sec-dot-b  { background: var(--sky); }
+.sec-dot-n  { background: var(--slate); }
+.sec-dot-a  { background: var(--amber); }
+.sec-title {
+  font-family: 'DM Mono', monospace;
+  font-size: .65rem;
+  font-weight: 500;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+.sec-desc {
+  font-size: .78rem;
+  color: var(--slate);
+  margin-left: auto;
+  font-style: italic;
+  max-width: 400px;
+  text-align: right;
+  line-height: 1.4;
+}
+
+/* ── CARD GRID ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+.grid.featured-grid {
+  grid-template-columns: 2fr 1fr;
+}
+@media(max-width: 860px) {
+  .grid.featured-grid { grid-template-columns: 1fr; }
+  .cat-nav-i { gap: 0; }
+  .cat-btn { padding: 12px 10px; font-size: .65rem; }
+}
+
+/* ── CARD ── */
+.card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.1);
+  border-color: rgba(26,58,42,.2);
+}
+.card-stripe {
+  height: 4px;
+  width: 100%;
+  flex-shrink: 0;
+}
+.cs-g { background: linear-gradient(90deg, var(--moss), var(--sage)); }
+.cs-r { background: linear-gradient(90deg, var(--rose), #c26060); }
+.cs-b { background: linear-gradient(90deg, var(--sky), #4a8aaa); }
+.cs-a { background: linear-gradient(90deg, var(--amber), #e8b060); }
+.cs-n { background: linear-gradient(90deg, var(--slate), #6a7a8c); }
+.cs-teal { background: linear-gradient(90deg, #2d6a7a, #4a8a9a); }
+
+.card-body {
+  padding: 16px 18px 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.card-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: .58rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 2px;
+  border: 1px solid;
+}
+.tag-g { background: rgba(45,90,60,.06); color: var(--moss); border-color: rgba(45,90,60,.2); }
+.tag-r { background: rgba(137,40,40,.06); color: var(--rose); border-color: rgba(137,40,40,.2); }
+.tag-b { background: rgba(42,106,138,.06); color: var(--sky); border-color: rgba(42,106,138,.2); }
+.tag-a { background: rgba(209,150,60,.08); color: #8a5a10; border-color: rgba(209,150,60,.3); }
+.tag-n { background: rgba(74,85,104,.06); color: var(--slate); border-color: rgba(74,85,104,.2); }
+.tag-new {
+  font-family: 'DM Mono', monospace;
+  font-size: .55rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: var(--amber);
+  color: #fff;
+}
+.tag-beta {
+  font-family: 'DM Mono', monospace;
+  font-size: .55rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: rgba(74,85,104,.12);
+  color: var(--slate);
+  border: 1px solid rgba(74,85,104,.25);
+}
+.card-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.card-desc {
+  font-size: .8rem;
+  color: var(--slate);
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 12px;
+}
+.card-kpis {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.kp { text-align: center; }
+.kp-n { font-family: 'Libre Baskerville', serif; font-size: 1.3rem; font-weight: 700; color: var(--forest); line-height: 1; }
+.kp-l { font-size: .65rem; color: var(--slate); margin-top: 2px; }
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  margin-top: auto;
+}
+.card-src { font-size: .65rem; color: #888; font-family: 'DM Mono', monospace; }
+.card-arrow { font-size: 1rem; color: var(--amber); font-weight: 700; }
+
+/* Featured card variant */
+.card.featured .card-title { font-size: 1.35rem; }
+.card.featured .card-desc  { font-size: .85rem; }
+
+/* Coming soon card */
+.card.soon { opacity: .65; cursor: default; pointer-events: none; }
+.card.soon:hover { transform: none; box-shadow: none; }
+
+/* ── FOOTER ── */
+.site-footer {
+  background: var(--forest);
+  color: var(--fern);
+  padding: 28px 32px;
+  margin-top: 52px;
+  font-size: .72rem;
+  line-height: 1.7;
+}
+.site-footer-i {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.site-footer strong { color: #fff; }
+.site-footer a { color: var(--amber); }
+
+/* ── BETA BANNER ── */
+.beta-bar {
+  background: #f6f2ea;
+  border-top: 2px solid var(--amber);
+  padding: 12px 32px;
+  font-size: .72rem;
+  color: var(--slate);
+  text-align: center;
+  line-height: 1.7;
+}
+.beta-bar a { color: #c07c18; font-weight: 600; }
+
+@media(max-width: 640px) {
+  .hero { padding: 40px 20px 36px; }
+  .why-box, .how-section, .sec-wrap { padding-left: 16px; padding-right: 16px; }
+  .how-grid { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .site-footer-i { grid-template-columns: 1fr; }
+  .sec-desc { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="mast-i">
+    <a class="brand" href="index.html">
+      <div class="bmark">
+        <svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:22px;height:18px;">
+          <path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/>
+          <line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/>
+        </svg>
+      </div>
+      <div class="btext">
+        <div class="bname">Chuckanut Health Foundation</div>
+        <div class="bsub">Community Health &amp; Justice Data</div>
+      </div>
+    </a>
+    <a class="mast-ext" href="https://chuckanuthealthfoundation.org" target="_blank">chuckanuthealthfoundation.org &rarr;</a>
+  </div>
+</header>
+
+<!-- STICKY CATEGORY NAV -->
+<nav class="cat-nav" aria-label="Dashboard categories">
+  <div class="cat-nav-i">
+    <a class="cat-btn active" href="#all">All Dashboards</a>
+    <div class="cat-divider"></div>
+    <a class="cat-btn" href="#sec-justice">Jail &amp; Bookings</a>
+    <a class="cat-btn" href="#sec-deepdives">Deep Dives</a>
+    <a class="cat-btn" href="#sec-prevention">Prevention &amp; Community</a>
+    <a class="cat-btn" href="#sec-policy">Policy &amp; Finance</a>
+    <a class="cat-btn" href="#sec-context">Context &amp; Background</a>
+    <div class="cat-divider"></div>
+    <a class="cat-btn" href="#sec-coming">Coming Soon</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="all">
+  <div class="hero-i">
+    <div class="hero-eye">Whatcom County, Washington &nbsp;&middot;&nbsp; Data Initiative &nbsp;&middot;&nbsp; 2026</div>
+    <h1>Community health and justice data<br>for <em>Whatcom County.</em></h1>
+    <p class="hero-body">An interactive data initiative assembling primary-source indicators on economic hardship, early childhood, housing stability, and the justice system across Whatcom County. Built from public records and published research. Intended for policymakers, researchers, journalists, and community members who want to examine the underlying data themselves.</p>
+    <div class="hero-tags">
+      <span class="htag htag-g">Prevention &amp; Early Childhood</span>
+      <span class="htag htag-b">Behavioral Health &amp; Housing</span>
+      <span class="htag htag-r">Public Safety &amp; Justice</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY WE BUILT THIS -->
+<div class="why-box">
+  <div class="why-inner">
+    <div class="why-label">Why We Built This</div>
+    <p>Chuckanut Health Foundation works for better outcomes across our community. The people who end up incarcerated are, in the vast majority of cases, people whose lives have been shaped by poverty, mental health challenges, substance use, childhood trauma, and structural lack of opportunity. That complexity calls us to this work, because if we want a truly healthy community, we cannot address only the downstream symptoms.</p>
+    <p>We also know this: when a community has a shared, honest understanding of where things actually stand, it asks smarter questions. And communities move in the direction of the questions they ask.</p>
+    <p>We want those questions to be hopeful, optimistic, compassionate, kind, and accountable to each other and to the fabric of the community we share.</p>
+    <div class="why-beta">
+      This is a beta data initiative under active development. If you see an error, have additional data, or want to flag an omission: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a>
+    </div>
+  </div>
+</div>
+
+<!-- HOW TO READ THIS -->
+<div class="how-section">
+  <div class="how-inner">
+    <div class="how-label">How to Read These Dashboards</div>
+    <div class="how-grid">
+      <div class="how-item">
+        <div class="how-num">1</div>
+        <div class="how-text">
+          <strong>Each tile below is a dashboard</strong>
+          <span>Click any tile to open a full interactive dashboard in your browser. Use the category navigation above to jump to a specific topic area.</span>
+        </div>
+      </div>
+      <div class="how-item">
+        <div class="how-num">2</div>
+        <div class="how-text">
+          <strong>Data is sourced from public records</strong>
+          <span>Sources are cited on every dashboard. The primary justice data comes from Whatcom County Sheriff&#39;s Office (WCSO) public booking records, deduplicated by booking number. Electronic Home Detention (EHD) check-ins are excluded.</span>
+        </div>
+      </div>
+      <div class="how-item">
+        <div class="how-num">3</div>
+        <div class="how-text">
+          <strong>Bookings, charges, and people are different things</strong>
+          <span>One person can have multiple bookings. One booking can have multiple charges. Dashboards note which unit they are counting. When in doubt, look at the methodology note at the bottom of each dashboard.</span>
+        </div>
+      </div>
+      <div class="how-item">
+        <div class="how-num">4</div>
+        <div class="how-text">
+          <strong>This is a beta project</strong>
+          <span>Figures and methodology are subject to revision. Each dashboard has a disclosure at the bottom. If you find an error, please email us.</span>
+        </div>
+      </div>
+      <div class="how-item">
+        <div class="how-num">5</div>
+        <div class="how-text">
+          <strong>Chuckanut Health Foundation discloses its role</strong>
+          <span>Chuckanut Health Foundation's Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF). Every dashboard discloses this so readers can weigh that connection.</span>
+        </div>
+      </div>
+      <div class="how-item">
+        <div class="how-num">6</div>
+        <div class="how-text">
+          <strong>Navigate between dashboards</strong>
+          <span>Every dashboard has a "Return to Home" link in the header. Use it to come back to this page and explore other dashboards.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SECTION: JAIL & BOOKINGS
+════════════════════════════════════════ -->
+<div class="sec-wrap" id="sec-justice">
+  <div class="sec-hdr">
+    <div class="sec-dot sec-dot-r"></div>
+    <div class="sec-title">Jail &amp; Bookings</div>
+    <div class="sec-desc">What the WCSO booking data shows about who is being booked, on what charges, and how trends have changed 2019-2025</div>
+  </div>
+  <div class="grid featured-grid">
+
+    <a class="card featured" href="whatcom_justice_dashboard_v2.html">
+      <div class="card-stripe cs-r"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-tag tag-r">Overview</span>
+        </div>
+        <div class="card-title">Whatcom County Jail Bookings Overview</div>
+        <div class="card-desc">The top-level view: booking volumes 2019-2025, year-over-year trends, key categories driving the 2023-2025 increase, and how National Incident-Based Reporting System (NIBRS)-reported crimes compare to booking trends. The best place to start if you are new to this data.</div>
+        <div class="card-kpis">
+          <div class="kp"><div class="kp-n">4,743</div><div class="kp-l">2025 bookings</div></div>
+          <div class="kp"><div class="kp-n">+28%</div><div class="kp-l">vs 2023</div></div>
+          <div class="kp"><div class="kp-n">3,519</div><div class="kp-l">unique individuals</div></div>
+        </div>
+        <div class="card-footer">
+          <span class="card-src">WCSO Booking Data 2019-2025 &middot; WASPC NIBRS</span>
+          <span class="card-arrow">&rarr;</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="whatcom_crime_rate_dashboard_v2.html">
+      <div class="card-stripe cs-r"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-tag tag-r">Crime Data</span>
+        </div>
+        <div class="card-title">Crime Rates &amp; NIBRS Data</div>
+        <div class="card-desc">Washington State NIBRS crime data for Whatcom County jurisdictions 2020-2024. What NIBRS measures, what it does not measure, and how reported crime trends compare to booking trends over the same period.</div>
+        <div class="card-footer">
+          <span class="card-src">WASPC Crime in Washington 2024</span>
+          <span class="card-arrow">&rarr;</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SECTION: DEEP DIVES
+════════════════════════════════════════ -->
+<div class="sec-wrap" id="sec-deepdives">
+  <div class="sec-hdr">
+    <div class="sec-dot sec-dot-r"></div>
+    <div class="sec-title">Deep Dives</div>
+    <div class="sec-desc">Detailed analysis of specific booking populations, charge categories, and justice system patterns</div>
+  </div>
+  <div class="grid">
+
+    <a class="card" href="whatcom_booking_drivers_deep_dive_v2.html">
+      <div class="card-stripe cs-r"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-tag tag-r">Booking Drivers</span>
+        </div>
+        <div class="card-title">Booking Drivers: Warrants, Drugs &amp; Housing</div>
+        <div class="card-desc">A four-module analysis of the categories driving the 2023-2025 booking increase: warrant bookings, drug charges following SB 5536, bookings in categories associated with housing instability, and a breakdown by arrest-origin agency.</div>
+        <div class="card-footer">
+          <span class="card-src">WCSO Booking Data 2023-2025</span>
+          <span class="card-arrow">&rarr;</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="who_is_in_the_jail_v2.html">
+      <div class="card-stripe cs-r"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-tag tag-r">Charge Composition</span>
+        </div>
+        <div class="card-title">Who Is in the Jail</div>
+        <div class="card-desc">How to read the charges database correctly: deduplication methodology, most-serious-charge analysis, warrant composition, and the distinction between bookings, charges, and people. Addresses common misreadings of the raw data.</div>
+        <div class="card-footer">
+          <span class="card-src">WCSO Booking Data 2025</span>
+          <span class="card-arrow">&rarr;</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="booking_restrictions_deep_dive_v2.html">
+      <div class="card-stripe cs-r"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-tag tag-r">System Analysis</span>
+        </div>
+        <div class="card-title">What Drives Jail Population</div>
+        <div class="card-desc">The two variables that determine jail size: booking rate and average length of stay. How case processing, court capacity, pretrial services, and behavioral health capacity each affect average daily population. Includes the current booking restriction thresholds.</div>
+        <div class="card-footer">
+          <span class="card-src">WCSO 2025 &middot; Vera Institute &middot; Washington State University (WSU) 2023</span>
+          <span class="card-arrow">&rarr;</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="warrant_deep_dive.html">
+      <div class="card-stripe cs-r"></div>
+      <div class="card-body">
+        <div class="card-meta"><span class="card-tag tag-r">Warrant Analysis</span><span class="tag-new">New</span></div>
+        <div class="card-title">Warrant Bookings Deep Dive</div>
+        <div class="card-desc">1,213 warrant-only bookings in 2025. What warrants are, Failure to Appear (FTA) vs. FTC, underlying charges (Theft 3rd, Assault 4th, Trespass lead the list), and why the data cannot distinguish summons FTA from pretrial release FTA. Includes Prosecuting Attorney's Office feedback and context on the 2025 booking restriction changes.</div>
+        <div class="card-footer"><span class="card-src">WCSO Booking Data 2023-2025</span><span class="card-arrow">&rarr;</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="driving_charges_deep_dive.html">
+      <div class="card-stripe cs-r"></div>
+      <div class="card-body">
+        <div class="card-meta"><span class="card-tag tag-r">Driving Charges</span><span class="tag-new">New</span></div>
+        <div class="card-title">Driving Charges Deep Dive</div>
+        <div class="card-desc">45.3% of all 2025 bookings involved a driving charge, 2,148 total. DUI (1,028 primary bookings), DWLS by all three degrees with legal definitions, co-charge patterns, and agency breakdown including Washington State Patrol (WSP)'s distinctive 92% driving-charge rate.</div>
+        <div class="card-footer"><span class="card-src">WCSO Booking Data 2023-2025</span><span class="card-arrow">&rarr;</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="charge_patterns_dashboard.html">
+      <div class="card-stripe cs-r"></div>
+      <div class="card-body">
+        <div class="card-meta"><span class="card-tag tag-r">Patterns &amp; Stories</span><span class="tag-new">New</span></div>
+        <div class="card-title">Charge Patterns, Recidivism &amp; Human Stories</div>
+        <div class="card-desc">Top 10 charges for single, double, triple, and quad-charge bookings. The 156-charge booking explained. Top recidivating charges within-year and cross-year. Five anonymized pattern archetypes drawn from the 30 most-booked individuals 2023-2025: the DUI escalator, survival crime cycling, Department of Corrections (DOC) supervision pipeline, unmet behavioral health, and Domestic Violence (DV) order violations.</div>
+        <div class="card-footer"><span class="card-src">WCSO Booking Data 2023-2025</span><span class="card-arrow">&rarr;</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="recidivism_dashboard_v2.html">
+      <div class="card-stripe cs-r"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-tag tag-r">Recidivism</span>
+        </div>
+        <div class="card-title">Who Returns to the Jail</div>
+        <div class="card-desc">Within-year and cross-year return rates 2019-2025. Charge profiles of individuals who return, concentration analysis (top 10% account for 24% of bookings), return rates by agency, and WSU's historical recidivism trend 2015-2019.</div>
+        <div class="card-kpis">
+          <div class="kp"><div class="kp-n">78-80%</div><div class="kp-l">do not return same year</div></div>
+          <div class="kp"><div class="kp-n">35%&rarr;18%</div><div class="kp-l">recidivism 2015&rarr;2019 (WSU)</div></div>
+        </div>
+        <div class="card-footer">
+          <span class="card-src">WCSO 2019-2025 &middot; WSU Progress Report 2023</span>
+          <span class="card-arrow">&rarr;</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+
+    <a class="card" href="crime_categories_dashboard.html">
+      <div class="card-stripe cs-r"></div>
+      <div class="card-body">
+        <div class="card-meta"><span class="card-tag tag-r">Charge Categories</span><span class="tag-new">New</span></div>
+        <div class="card-title">What People Are Booked For</div>
+        <div class="card-desc">Five categories: crimes against persons, crimes of endangerment (DUI and related), crimes against property, crimes against public order, and crimes of poverty. Every charge named, no "Other" buckets. Includes the rare charges tab with all 199 bookings accounted for individually.</div>
+        <div class="card-footer"><span class="card-src">WCSO Booking Data 2023-2025</span><span class="card-arrow">&rarr;</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="jurisdiction_recidivism_dashboard.html">
+      <div class="card-stripe cs-r"></div>
+      <div class="card-body">
+        <div class="card-meta"><span class="card-tag tag-r">Jurisdiction Profiles</span><span class="tag-new">New</span></div>
+        <div class="card-title">Repeat Contacts by Jurisdiction</div>
+        <div class="card-desc">For each law enforcement jurisdiction in Whatcom County, the five individuals with the most bookings across 2023-2025. Each booking shown with charges, disposition, and estimated length of stay. Eight tabs: Bellingham PD, Whatcom SO, Ferndale PD, Lynden PD, Blaine PD, Everson/Nooksack, Lummi PD, WSP.</div>
+        <div class="card-footer"><span class="card-src">WCSO Booking Data 2023-2025</span><span class="card-arrow">&rarr;</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="long_stay_nuance_dashboard.html">
+      <div class="card-stripe cs-r"></div>
+      <div class="card-body">
+        <div class="card-meta"><span class="card-tag tag-r">Long Stay Analysis</span><span class="tag-new">New</span></div>
+        <div class="card-title">Why DWLS 3rd and FTA Warrants Stay So Long</div>
+        <div class="card-desc">The two categories with the largest gap between median and mean length of stay. 89% of long-stay DWLS 3rd cases have no violent felony charge. 83% of long-stay FTA Warrant cases have no violent felony charge. Every co-charge named, with a direct answer to the "these are violent people" claim.</div>
+        <div class="card-footer"><span class="card-src">WCSO Booking Data 2025</span><span class="card-arrow">&rarr;</span></div>
+      </div>
+    </a>
+
+<!-- ════════════════════════════════════════
+     SECTION: PREVENTION & COMMUNITY
+════════════════════════════════════════ -->
+<div class="sec-wrap" id="sec-prevention">
+  <div class="sec-hdr">
+    <div class="sec-dot sec-dot-g"></div>
+    <div class="sec-title">Prevention &amp; Community Conditions</div>
+    <div class="sec-desc">Economic hardship, early childhood, housing, homelessness, and what the research shows about upstream investment</div>
+  </div>
+  <div class="grid featured-grid">
+
+    <a class="card featured" href="bellingham_pipeline_dashboard_v2.html">
+      <div class="card-stripe cs-g"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-tag tag-g">Bellingham Deep Dive</span>
+          <span class="tag-new">Featured</span>
+        </div>
+        <div class="card-title">Bellingham: Community Conditions &amp; Justice Data</div>
+        <div class="card-desc">An assembled view of community-condition indicators alongside justice-system data for Bellingham, the arrest origin for approximately 44% of 2025 county jail bookings. Asset Limited, Income Constrained, Employed (ALICE) economic hardship, WaKIDS kindergarten readiness, 3rd grade literacy, graduation rates, youth mental health, school discipline, booking charges, and city budget breakdown.</div>
+        <div class="card-kpis">
+          <div class="kp"><div class="kp-n">60%</div><div class="kp-l">HH below ALICE</div></div>
+          <div class="kp"><div class="kp-n">40.9%</div><div class="kp-l">3rd grade reading</div></div>
+          <div class="kp"><div class="kp-n">2,070</div><div class="kp-l">2025 bookings</div></div>
+        </div>
+        <div class="card-footer">
+          <span class="card-src">ALICE &middot; WaKIDS &middot; Office of Superintendent of Public Instruction (OSPI) &middot; HYS 2023 &middot; WCSO</span>
+          <span class="card-arrow">&rarr;</span>
+        </div>
+      </div>
+    </a>
+
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <a class="card" href="whatcom_city_snapshots_v3.html">
+        <div class="card-stripe cs-g"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-tag tag-g">All Interlocal Agreement (ILA) Cities</span>
+          </div>
+          <div class="card-title">City-by-City Snapshots</div>
+          <div class="card-desc">ALICE hardship, bookings, crime data, and school indicators for all seven ILA parties: Bellingham, Ferndale, Lynden, Blaine, Lummi Nation, small cities, and unincorporated county.</div>
+          <div class="card-footer">
+            <span class="card-src">ALICE 2025 &middot; WCSO &middot; OSPI &middot; WASPC</span>
+            <span class="card-arrow">&rarr;</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="homelessness_housing_v2.html">
+        <div class="card-stripe cs-b"></div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-tag tag-b">Housing</span>
+          </div>
+          <div class="card-title">Homelessness &amp; Housing</div>
+          <div class="card-desc">Point-in-Time counts, housing pool capacity vs. demand, student homelessness (1 in 24 students), racial disparities, and the documented connections between housing instability and jail contact.</div>
+          <div class="card-footer">
+            <span class="card-src">Whatcom County HCS &middot; OSPI &middot; WSU</span>
+            <span class="card-arrow">&rarr;</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+  <div style="margin-top:16px;">
+    <a class="card" href="what_prevents_crime_v4.html">
+      <div class="card-stripe cs-g"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-tag tag-g">Prevention Research &amp; Chuckanut Health Foundation Programs</span>
+        </div>
+        <div class="card-title">What the Research Shows About Prevention, and What Chuckanut Health Foundation Is Doing</div>
+        <div class="card-desc">A summary of research on prevention approaches, including Heckman's early-childhood return-on-investment work and ACE research, alongside Chuckanut Health Foundation's five program areas across the full lifespan: Healthy Children's Fund, All Hands Whatcom opioid response, the Lummi reefnet model of wellness, aging well, and civic belonging.</div>
+        <div class="card-footer">
+          <span class="card-src">Heckman Equation &middot; CDC ACEs &middot; WSU &middot; Chuckanut Health Foundation Programs</span>
+          <span class="card-arrow">&rarr;</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SECTION: POLICY & FINANCE
+════════════════════════════════════════ -->
+<div class="sec-wrap" id="sec-policy">
+  <div class="sec-hdr">
+    <div class="sec-dot sec-dot-b"></div>
+    <div class="sec-title">Policy &amp; Finance</div>
+    <div class="sec-desc">The legal and financial framework governing the justice facility, ILA, and upstream investment commitments</div>
+  </div>
+  <div class="grid">
+
+    <a class="card" href="ordinance_guide_v2.html">
+      <div class="card-stripe cs-b"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-tag tag-b">Legal Framework</span>
+        </div>
+        <div class="card-title">Ordinance 2023-039: A Plain-Language Guide</div>
+        <div class="card-desc">What the ordinance establishing the public safety sales tax actually says, including the 50% upstream investment floor, the expansion trigger mechanism, and the live policy questions before the County Council as of April 2026.</div>
+        <div class="card-footer">
+          <span class="card-src">Ordinance 2023-039 &middot; ILA 2024</span>
+          <span class="card-arrow">&rarr;</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="whatcom_city_budgets_v2.html">
+      <div class="card-stripe cs-b"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-tag tag-b">Finance</span>
+        </div>
+        <div class="card-title">City Budgets &amp; ILA Contributions</div>
+        <div class="card-desc">Police budgets for ILA cities, ILA contributions to Fund 3502 (2024 actuals), and public safety sales tax revenue performance. Per PFM's January 2025 update, actual 2024 growth was -2.4% vs. the 5.0% assumption in the preliminary funding plan.</div>
+        <div class="card-footer">
+          <span class="card-src">City Budgets 2025-26 &middot; Fund 3502 &middot; PFM Financial Advisors</span>
+          <span class="card-arrow">&rarr;</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SECTION: CONTEXT & BACKGROUND
+════════════════════════════════════════ -->
+<div class="sec-wrap" id="sec-context">
+  <div class="sec-hdr">
+    <div class="sec-dot sec-dot-n"></div>
+    <div class="sec-title">Context &amp; Background</div>
+    <div class="sec-desc">The history of planning, research, and community engagement leading to the current decision point</div>
+  </div>
+  <div class="grid">
+
+    <a class="card" href="history_of_reports_public_v6.html">
+      <div class="card-stripe cs-n"></div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-tag tag-n">Archive</span>
+        </div>
+        <div class="card-title">A Decade of Reports &amp; Community Engagement</div>
+        <div class="card-desc">A chronological archive of 32 planning documents, research reports, and community engagement milestones from 2015 through April 2026. Includes the Vera Institute report, WSU analyses, Pasquo forecast, DLZ needs assessment, and the BCC recommendation.</div>
+        <div class="card-footer">
+          <span class="card-src">Primary source documents 2015-2026</span>
+          <span class="card-arrow">&rarr;</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SECTION: PLANNING TOOLS
+════════════════════════════════════════ -->
+<div class="sec-wrap" id="sec-planning">
+  <div class="sec-hdr">
+    <div class="sec-dot sec-dot-b"></div>
+    <div class="sec-title">Jail Planning Context</div>
+    <div class="sec-desc">Dashboards specifically built to inform the April 2026 County Council facility decision and the ongoing implementation plan conversation</div>
+  </div>
+  <div class="grid">
+
+    <a class="card" href="top5_things_to_know.html">
+      <div class="card-stripe cs-b"></div>
+      <div class="card-body">
+        <div class="card-meta"><span class="card-tag tag-b">Decision Context</span><span class="tag-new">New</span></div>
+        <div class="card-title">Top 5 Things to Know Before April 28</div>
+        <div class="card-desc">Five findings from the public booking record that matter most for the facility size decision: bookings vs. crime trends, what drove the surge, who returns and why, short stays vs. long stays, and what analysis is still missing before a commitment is made.</div>
+        <div class="card-footer"><span class="card-src">WCSO Booking Data 2023-2025 &middot; Pasquo Forecast &middot; Ordinance 2023-039</span><span class="card-arrow">&rarr;</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="time_cost_bed_count_dashboard.html">
+      <div class="card-stripe cs-b"></div>
+      <div class="card-body">
+        <div class="card-meta"><span class="card-tag tag-b">Operational &amp; Fiscal</span><span class="tag-new">New</span></div>
+        <div class="card-title">Time, Cost, and What Drives the Bed Count</div>
+        <div class="card-desc">When arrests happen by category (DUI peaks at 3am, warrants at 1pm), estimated annual incarceration cost per charge category at $250/day sourced from county budget, bail and pretrial hold analysis, and the Average Daily Population (ADP) math that actually determines bed need.</div>
+        <div class="card-footer"><span class="card-src">WCSO Booking Data 2025 &middot; Whatcom County Executive Budget 2025-2026</span><span class="card-arrow">&rarr;</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="questions_dashboard.html">
+      <div class="card-stripe cs-b"></div>
+      <div class="card-body">
+        <div class="card-meta"><span class="card-tag tag-b">Open Questions</span><span class="tag-new">New</span></div>
+        <div class="card-title">Questions the Data Raises But Cannot Answer</div>
+        <div class="card-desc">17 questions organized into six categories: Missing Data, Cost and Resources, Policy Design, Equity, Diversion, and Community. Each grounded in a specific finding from the booking record. The questions a community making a $200M+ capital decision should be able to answer.</div>
+        <div class="card-footer"><span class="card-src">WCSO Booking Data 2023-2025 &middot; Ordinance 2023-039 &middot; ILA 2024</span><span class="card-arrow">&rarr;</span></div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SECTION: COMING SOON
+════════════════════════════════════════ -->
+<div class="sec-wrap" id="sec-coming">
+  <div class="sec-hdr">
+    <div class="sec-dot sec-dot-a"></div>
+    <div class="sec-title">In Development</div>
+    <div class="sec-desc">Dashboards currently being built, updated, or expanded based on community feedback</div>
+  </div>
+  <div class="grid">
+
+
+
+    <div class="card soon">
+      <div class="card-stripe cs-g"></div>
+      <div class="card-body">
+        <div class="card-meta"><span class="card-tag tag-n">Coming Soon</span></div>
+        <div class="card-title">Ferndale: Community Conditions</div>
+        <div class="card-desc">The upstream pipeline dashboard for Ferndale, the second-largest source of county jail bookings by arrest origin.</div>
+        <div class="card-footer"><span class="card-src">ALICE &middot; OSPI &middot; WCSO</span><span class="card-arrow">-</span></div>
+      </div>
+    </div>
+
+    <div class="card soon">
+      <div class="card-stripe cs-b"></div>
+      <div class="card-body">
+        <div class="card-meta"><span class="card-tag tag-n">Coming Soon</span></div>
+        <div class="card-title">Jail Sizing &amp; Demand Analysis</div>
+        <div class="card-desc">The Pasquo forecast, DLZ needs assessment, and Behavioral Health Campus analysis assembled in one place for the April 28 County Council decision.</div>
+        <div class="card-footer"><span class="card-src">Pasquo 2026 &middot; DLZ &middot; STV/EP&amp;A</span><span class="card-arrow">-</span></div>
+      </div>
+    </div>
+
+    <div class="card soon">
+      <div class="card-stripe cs-b"></div>
+      <div class="card-body">
+        <div class="card-meta"><span class="card-tag tag-n">Coming Soon</span></div>
+        <div class="card-title">ILA Investment Tracker</div>
+        <div class="card-desc">Real-time tracking of how the public safety sales tax revenue is being allocated between capital, operations, and upstream behavioral health and diversion programs.</div>
+        <div class="card-footer"><span class="card-src">Fund 3502 &middot; ILA 2024</span><span class="card-arrow">-</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="site-footer-i">
+    <div><strong>Chuckanut Health Foundation</strong><br>
+    This data initiative is a project of Chuckanut Health Foundation, investing experience and resources to strengthen and advance individual and community health in Whatcom County.<br><br>
+    Chuckanut Health Foundation's Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF). This is disclosed on every dashboard so readers can weigh that connection.
+    </div>
+    <div><strong>Data &amp; Methodology</strong><br>
+    Primary justice data: WCSO public booking file, deduplicated on BookingNumber, EHD bookings excluded, Arrest Origin column used for agency attribution. Crime data: WASPC Crime in Washington 2024 (NIBRS). Community data: ALICE 2025, OSPI, HYS, Whatcom County HCS.<br><br>
+    Questions, corrections, or additional data: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a>
+    </div>
+  </div>
+</footer>
+
+<div class="beta-bar">
+  <strong>Beta Project</strong> -- This data initiative is under active development. Figures and methodology are subject to revision.
+  Errors or omissions: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a>
+</div>
+
+<script>
+// Highlight active nav item on scroll
+const sections = document.querySelectorAll('[id^="sec-"], #all');
+const navLinks = document.querySelectorAll('.cat-btn');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const id = entry.target.id;
+      const link = document.querySelector(`.cat-btn[href="#${id}"]`);
+      if (link) link.classList.add('active');
+      else document.querySelector('.cat-btn[href="#all"]').classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

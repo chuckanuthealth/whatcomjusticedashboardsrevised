@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Decade of Reports, Whatcom County Justice Reform | Chuckanut Health Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* ── Chuckanut Health Foundation BRAND COLORS ── */
+  --chf-teal:#6c8a8b;
+  --chf-teal-dk:#4a6364;
+  --chf-teal-lt:#d0dfe0;
+  --chf-olive:#96a821;
+  --chf-olive-dk:#758246;
+  --chf-amber:#d1963c;
+  --chf-near-black:#231f20;
+  --chf-dark-gray:#58585a;
+  --chf-mid-gray:#939598;
+  /* Brand color mappings for existing variables */
+  --forest:#4a6364;
+  --moss:#758246;
+  --sage:#96a821;
+  --fern:#d0dfe0;
+  --mist:#e8f0e8;
+  --amber:#d1963c;
+  --amber-lt:#f0c878;
+  --copper:#8a5a10;
+  --navy:#231f20;
+  --slate:#58585a;
+  --sky:#6c8a8b;
+  --ink:#0f0e0c; --paper:#f7f4ee; --cream:#ece7d8; --rule:rgba(15,14,12,.1);
+  --forest:#1c3825; --moss:#2e5c3f; --sage:#5c8a6a; --fern:#9dbdaa; --mist:#d4e4da;
+  --amber:#c27d1a; --amber-lt:#e8b86d; --copper:#9a4f1e;
+  --rose:#8b2a2a; --sky:#1f5878; --slate:#3a4a5c; --plum:#583060;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito Sans',Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;}
+
+.masthead{background:var(--chf-teal-dk);border-bottom:3px solid var(--amber);position:sticky;top:0;z-index:100;}
+.mi{max-width:1360px;margin:0 auto;padding:14px 36px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.bm{width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:900;}
+.bn{font-family:'Playfair Display',serif;font-size:.9rem;color:#fff;}
+.bs{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--fern);}
+.back{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fern);text-decoration:none;padding:5px 12px;border:1px solid rgba(156,189,170,.3);border-radius:2px;}
+.back:hover{color:#fff;}
+
+.hero{background:linear-gradient(155deg,#080f0a 0%,#1c3825 45%,#1a2a35 100%);padding:52px 36px 42px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;
+  background: repeating-linear-gradient(-45deg,transparent 0,transparent 39px,rgba(255,255,255,.015) 39px,rgba(255,255,255,.015) 40px);}
+.hi{max-width:1360px;margin:0 auto;position:relative;}
+.eye{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.eye::before{content:'';display:inline-block;width:20px;height:1px;background:var(--amber);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.1;color:#fff;font-weight:900;max-width:820px;margin-bottom:14px;}
+.hero h1 em{color:var(--amber-lt);font-style:italic;}
+.hero-deck{color:var(--mist);font-size:.97rem;font-weight:300;max-width:700px;line-height:1.78;margin-bottom:26px;}
+.count-row{display:flex;gap:0;flex-wrap:wrap;max-width:720px;border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden;}
+.cnt{flex:1;min-width:120px;padding:13px 16px;border-right:1px solid rgba(255,255,255,.08);}
+.cnt:last-child{border-right:none;}
+.cn{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;line-height:1;color:var(--amber);}
+.cl{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.09em;text-transform:uppercase;color:var(--fern);margin-top:3px;}
+.archive-note{max-width:720px;margin-top:18px;padding:14px 18px;background:rgba(255,255,255,.04);border-left:2px solid var(--amber);border-radius:2px;color:var(--mist);font-size:.78rem;line-height:1.7;font-weight:300;}
+.archive-note-asterisk{color:var(--amber);font-weight:700;margin-right:3px;}
+.archive-note-link{color:var(--amber-lt);text-decoration:underline;text-underline-offset:2px;font-weight:400;}
+.archive-note-link:hover{color:#fff;}
+
+.wrap{max-width:1360px;margin:0 auto;padding:0 36px 60px;}
+
+/* ── LEGACY STYLES (unused in public version) ── */
+.edit-guide{background:linear-gradient(135deg,#0d1f35,#1f5878);border-radius:6px;padding:22px 26px;margin:28px 0 8px;color:#fff;}
+.eg-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:6px;}
+.eg-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;color:#fff;margin-bottom:10px;}
+.eg-body{font-size:.84rem;color:#b8d4e4;line-height:1.7;}
+.eg-code{background:rgba(0,0,0,.3);border-radius:3px;padding:10px 14px;font-family:'DM Mono',monospace;font-size:.78rem;color:#a8e6c0;margin:10px 0;line-height:1.8;overflow-x:auto;}
+.eg-note{font-size:.75rem;color:#7ab8d4;margin-top:8px;font-style:italic;}
+
+/* ── TIMELINE ── */
+.tl-wrap{position:relative;padding-left:0;margin-bottom:12px;}
+.year-group{margin-bottom:8px;}
+.yg-header{display:flex;align-items:center;gap:0;margin-bottom:0;cursor:pointer;user-select:none;}
+.yg-yr{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;font-weight:900;
+  color:var(--forest);
+  width:72px;flex-shrink:0;
+  padding:14px 0 14px 0;
+  line-height:1;
+}
+.yg-line{flex:1;height:2px;background:var(--rule);}
+.yg-toggle{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--amber);padding:0 0 0 12px;transition:transform .2s;}
+
+.yg-items{padding:0 0 8px 72px;display:flex;flex-direction:column;gap:12px;}
+
+.report-card{
+  background:#fff;
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:18px 20px;
+  box-shadow:0 1px 5px rgba(0,0,0,.04);
+  display:flex;gap:16px;align-items:flex-start;
+  transition:box-shadow .15s;
+}
+.report-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);}
+.rc-accent{width:4px;flex-shrink:0;border-radius:2px;align-self:stretch;min-height:40px;}
+
+.rc-body{flex:1;}
+.rc-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;}
+.rc-type{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:2px;}
+.type-report {background:rgba(46,92,63,.08);color:var(--moss);}
+.type-survey {background:rgba(31,88,120,.08);color:var(--sky);}
+.type-ordinance{background:rgba(139,42,42,.08);color:var(--rose);}
+.type-plan   {background:rgba(194,125,26,.1);color:var(--copper);}
+.type-data   {background:rgba(88,48,96,.08);color:var(--plum);}
+.type-engage {background:rgba(58,74,92,.07);color:var(--slate);}
+
+.rc-commissioned{font-family:'DM Mono',monospace;font-size:.58rem;color:#bbb;letter-spacing:.04em;}
+.rc-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--forest);margin-bottom:5px;line-height:1.25;}
+.rc-desc{font-size:.82rem;color:var(--slate);line-height:1.65;margin-bottom:10px;}
+.rc-findings{font-size:.8rem;color:var(--slate);line-height:1.6;}
+.rc-findings strong{color:var(--forest);}
+.rc-finding-label{font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:3px;}
+
+.rc-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);}
+.rc-link{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:'DM Mono',monospace;font-size:.63rem;letter-spacing:.06em;
+  color:var(--sky);text-decoration:none;
+  padding:4px 10px;border:1px solid rgba(31,88,120,.25);border-radius:3px;
+  transition:all .15s;
+}
+.rc-link:hover{background:var(--sky);color:#fff;border-color:var(--sky);}
+.rc-link.pending{color:#bbb;border-color:rgba(0,0,0,.1);cursor:default;font-style:italic;}
+.rc-link.pending:hover{background:transparent;color:#bbb;}
+.rc-link::before{content:'↗';font-size:.65rem;}
+.rc-link.pending::before{content:'○';}
+
+.rc-pdf-note{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--amber);font-style:normal;}
+
+/* ── FILTER PILLS ── */
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0 4px;}
+.fp{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:2px;cursor:pointer;border:1px solid var(--rule);background:var(--cream);color:var(--slate);transition:all .15s;}
+.fp:hover,.fp.on{background:var(--forest);color:#fff;border-color:var(--forest);}
+
+/* ── SUMMARY STRIP ── */
+.summary-strip{
+  background:var(--cream);border:1px solid var(--rule);border-radius:4px;
+  padding:18px 22px;margin-bottom:20px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;
+}
+.ss{border-left:3px solid;}
+.ss.g{border-left-color:var(--moss);}
+.ss.b{border-left-color:var(--sky);}
+.ss.r{border-left-color:var(--rose);}
+.ss.a{border-left-color:var(--amber);}
+.ss.p{border-left-color:var(--plum);}
+.ss-n{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--forest);}
+.ss-l{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-top:2px;}
+
+/* section header */
+.sh{display:flex;align-items:center;gap:14px;padding:28px 0 18px;border-bottom:2px solid var(--rule);margin-bottom:20px;}
+.stag{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;padding:4px 11px;border-radius:2px;}
+.stag-g{background:rgba(46,92,63,.08);color:var(--moss);border:1px solid rgba(46,92,63,.2);}
+.stag-s{background:rgba(58,74,92,.07);color:var(--slate);border:1px solid rgba(58,74,92,.2);}
+.st{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mi">
+    <a class="brand" href="index.html">
+      <div class="bm" style="display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:24px;height:20px;"><path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/><line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/><path d="M5 26.5 Q10 25 16 26.5 Q22 28 28 26.5" stroke="white" stroke-width=".8" fill="none" opacity=".35"/></svg></div>
+      <div style="color:#fff;"><div class="bn">Chuckanut Health Foundation</div><div class="bs">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back" href="index.html">← All Dashboards</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hi">
+    <div class="eye">Deep Dive · Historical Record · April 2026</div>
+    <h1>A decade of reports, studies,<br>and <em>community engagement</em><br>on Whatcom County justice planning.</h1>
+    <p class="hero-deck">Whatcom County's current justice planning process draws on more than a decade of commissioned research, community engagement, expert analysis, and governance action, from the 2011 Farbstein planning assistance report through the 2026 Pasquo Planners forecast and the ongoing Behavioral Care Center analysis. This page assembles that record in one place so readers can examine the underlying documents themselves.</p>
+    <div class="count-row">
+      <div class="cnt"><div class="cn">10+</div><div class="cl">Years of planning, policy &amp; process</div></div>
+      <div class="cnt"><div class="cn">30+</div><div class="cl">Reports, plans &amp; primary sources</div></div>
+      <div class="cnt"><div class="cn">1</div><div class="cl">Voter-approved sales tax</div></div>
+      <div class="cnt"><div class="cn">2023</div><div class="cl">Ordinance 2023-039 passed</div></div>
+    </div>
+    <div class="archive-note">
+      <span class="archive-note-asterisk">*</span> This archive is being built as documents are collected and catalogued. If you have a report, agreement, presentation, or community-engagement record relevant to Whatcom County's justice planning process that is not yet listed here, please share it with Chuckanut Health Foundation at <a href="mailto:info@chuckanuthealthfoundation.org" class="archive-note-link">info@chuckanuthealthfoundation.org</a> so it can be added to the library.
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- SUMMARY -->
+<div class="sh" style="margin-top:8px;"><span class="stag stag-s">Overview</span><div class="st">What This Archive Contains</div></div>
+
+<div class="summary-strip">
+  <div class="ss g"><div class="ss-n">External</div><div class="ss-l">consultant reports &amp; commissioned analyses</div></div>
+  <div class="ss b"><div class="ss-n">Governance</div><div class="ss-l">ordinances, agreements &amp; council resolutions</div></div>
+  <div class="ss r"><div class="ss-n">Operational</div><div class="ss-l">annual jail use reports &amp; primary operational data</div></div>
+  <div class="ss a"><div class="ss-n">Planning</div><div class="ss-l">facility planning, financial modeling &amp; scenarios</div></div>
+  <div class="ss p"><div class="ss-n">Community</div><div class="ss-l">surveys, engagement &amp; media coverage</div></div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters">
+  <button class="fp on" onclick="filterAll(this)">All Documents</button>
+  <button class="fp" onclick="filterType('report',this)">Reports &amp; Studies</button>
+  <button class="fp" onclick="filterType('ordinance',this)">Ordinances &amp; Agreements</button>
+  <button class="fp" onclick="filterType('plan',this)">Plans &amp; Frameworks</button>
+  <button class="fp" onclick="filterType('engage',this)">Community Engagement</button>
+  <button class="fp" onclick="filterType('data',this)">Data &amp; Analysis</button>
+</div>
+
+<!-- ════════ TIMELINE ════════ -->
+<div class="tl-wrap" id="timeline">
+
+<!-- 2011 -->
+<div class="year-group" data-year="2011">
+<div class="yg-header"><div class="yg-yr">2011</div><div class="yg-line"></div></div>
+<div class="yg-items">
+
+  <div class="report-card" data-type="report">
+    <div class="rc-accent" style="background:#2e5c3f;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-report">Early Jail Planning</span>
+        <span class="rc-commissioned">Jay Farbstein &amp; Associates · October 17, 2011</span>
+      </div>
+      <div class="rc-title">Farbstein &amp; Associates, Initial Jail Planning Assistance Report</div>
+      <div class="rc-desc">An early-stage planning-assistance report prepared for Whatcom County by Jay Farbstein, PhD, FAIA. Following two-and-a-half days of meetings, facility tours, and interviews with County officials, stakeholders, and the Jail Planning Task Force (JPTF), the report made recommendations on how the County should structure its jail planning effort going forward.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Key Recommendations</span>
+        Retain a qualified corrections planner; update and expand the 2008 Omni Group needs assessment to include inmate profiling, release-mechanism analysis, and population-management scenarios that the 2008 report had not evaluated; create a Criminal Justice Planning / Coordinating Committee; expand the planning options under consideration. Farbstein explicitly cautioned that the 2008 assessment's omissions risked over-building the jail, a theme that has recurred through every subsequent review.
+      </div>
+      <div class="rc-findings" style="margin-top:10px;">
+        <span class="rc-finding-label">Continuity Note</span>
+        Jay Farbstein continues to advise on Whatcom County justice facility planning. As of the April 2026 integrated presentation, he is listed as Senior Advisory Expert on the Erin Persky & Associates team conducting the Behavioral Health Analysis.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="Farbstein_Report_to_Whatcom_County_1.pdf" target="_blank">View Farbstein Report</a>
+        <a class="rc-link" href="WhatcomJFAReport_.pdf" target="_blank">Alternate Copy</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+
+<!-- 2015 -->
+<div class="year-group" data-year="2015">
+<div class="yg-header"><div class="yg-yr">2015</div><div class="yg-line"></div></div>
+<div class="yg-items">
+
+  <div class="report-card" data-type="engage">
+    <div class="rc-accent" style="background:#3a4a5c;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-engage">Governance Body Established</span>
+        <span class="rc-commissioned">Whatcom County Council · May 2015</span>
+      </div>
+      <div class="rc-title">Incarceration Prevention and Reduction Task Force (IPRTF) Established</div>
+      <div class="rc-desc">In May 2015, the Whatcom County Council established the Incarceration Prevention and Reduction Task Force to identify alternatives to detaining people in jail. The Council charged the Task Force with developing plans for a new or expanded crisis triage center, recommendations for programs to reduce the incarceration of people with substance use and mental health challenges, and an array of jail diversion programs and alternatives to incarceration.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Context</span>
+        The IPRTF was established two years before the Vera Institute engagement and, with County leadership, helped commission the 2017 Vera report. Under RCW 72.09.300, the IPRTF also serves as Whatcom County's Law and Justice Council.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link pending" href="#" target="_blank">County Council Establishing Resolution</a>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+
+<!-- 2017 -->
+<div class="year-group" data-year="2017">
+<div class="yg-header"><div class="yg-yr">2017</div><div class="yg-line"></div></div>
+<div class="yg-items">
+
+  <div class="report-card" data-type="report">
+    <div class="rc-accent" style="background:#2e5c3f;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-report">External Report</span>
+        <span class="rc-commissioned">Commissioned by Whatcom County</span>
+      </div>
+      <div class="rc-title">Vera Institute of Justice, Final Report to Whatcom County</div>
+      <div class="rc-desc">A commissioned analysis of Whatcom County's jail population, pretrial processes, and systemic drivers of incarceration. Vera worked with the IPRTF and County leadership to map case flow and identify potential jail population reduction strategies. The 2017 report is frequently referenced in subsequent Whatcom County planning documents.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Key Findings</span>
+        Vera's analysis identified substantial pretrial detention of individuals who, in the report's assessment, could be safely managed in the community with appropriate support. The report characterized the jail as functioning as a default response to behavioral health and housing instability, and recommended expanded diversion infrastructure, pretrial reform, behavioral health investment, and creation of a formal task force to coordinate implementation.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="2FinalVeraInstituteofJusticeReport_110117withIntroduction.pdf" target="_blank">View Full Report</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+
+<!-- 2019-2021 -->
+<div class="year-group" data-year="2019">
+<div class="yg-header"><div class="yg-yr">2019–21</div><div class="yg-line"></div></div>
+<div class="yg-items">
+
+  <div class="report-card" data-type="ordinance">
+    <div class="rc-accent" style="background:#8b2a2a;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-ordinance">Planning Principles</span>
+        <span class="rc-commissioned">Whatcom County Council · August 7, 2019</span>
+      </div>
+      <div class="rc-title">Resolution 2019-036, Public Health, Safety and Justice Facility Planning Principles</div>
+      <div class="rc-desc">County Council resolution adopting a statement of planning principles for Whatcom County's public health, safety, and justice facilities. Established a commitment to community-based preventative services, successful re-entry, reducing incarceration and re-incarceration, and investing in behavioral health services. Also expressed the Council's intent to develop a potential ballot initiative to replace the aging jail.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Context</span>
+        Resolution 2019-036 sits in the governance sequence between the Vera Institute's 2017 report and Ordinance 2023-039. It articulated the dual commitment, facility replacement and upstream investment, that was subsequently formalized in the 2023 ordinance and the Interlocal Agreement.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link pending" href="#" target="_blank">Resolution 2019-036</a>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+
+<!-- 2022 -->
+<div class="year-group" data-year="2022">
+<div class="yg-header"><div class="yg-yr">2022</div><div class="yg-line"></div></div>
+<div class="yg-items">
+
+  <div class="report-card" data-type="report">
+    <div class="rc-accent" style="background:#1f5878;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-report">Progress Evaluation</span>
+        <span class="rc-commissioned">Washington State University · Funded by Interlocal Agreement (ILA)</span>
+      </div>
+      <div class="rc-title">Washington State University (WSU) Washington Rural Jails Network, Report to Whatcom County Stakeholders</div>
+      <div class="rc-desc">WSU evaluated the implementation of Vera's recommendations and the impact of diversion investments made since 2017. The most important longitudinal assessment of whether the reform approach was working.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Key Findings</span>
+        <strong>1-year recidivism fell from 35% (2015) to 18% (2019)</strong>, coinciding with the expansion of diversion programs. 2-year recidivism fell from 43% to approximately 23% over the same period. The report also found that unhoused individuals re-booked at a 67% higher rate than housed individuals, and that 12% of booked individuals were flagged as suicide risk.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="WSUProgressReportandReportCardonVeraInstituteRecommendations.pdf" target="_blank">View WSU Report</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="engage">
+    <div class="rc-accent" style="background:#3a4a5c;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-engage">Community Survey</span>
+        <span class="rc-commissioned">Stakeholder Advisory Committee · August 2022</span>
+      </div>
+      <div class="rc-title">Whatcom County Jail Inmate Survey Results (2022)</div>
+      <div class="rc-desc">Survey of individuals held in the Whatcom County Jail, conducted as part of the Public Health, Safety, and Justice Initiative Stakeholder Advisory Committee (SAC) process that developed the 2023 Needs Assessment. Data collected by David Goldman, Jail Educator; analysis and reporting by Mardi Solomon, Crossroads Consulting.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Contents</span>
+        Captures incarcerated respondents' perspectives on conditions of incarceration, service needs, and circumstances relevant to reducing future contact with the justice system. Housing, substance use treatment, and mental health services were among the most frequently cited unmet needs.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="IncarceratedPeopleSurveyResults.pdf" target="_blank">View Survey Results</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="plan">
+    <div class="rc-accent" style="background:#c27d1a;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-plan">Agency Presentation</span>
+        <span class="rc-commissioned">Whatcom County Corrections · July 2022</span>
+      </div>
+      <div class="rc-title">Corrections Behavioral Health Programs Overview</div>
+      <div class="rc-desc">Presentation from the Whatcom County Corrections Bureau documenting the behavioral health programs, partnerships, and coordination mechanisms operating in and alongside the jail, including Law Enforcement Assisted Diversion (LEAD), Ground-Level Response and Coordinated Engagement (GRACE), corrections behavioral health, and partnerships with Lake Whatcom Center (PACT), Compass Health, Lifeline Connections, Opportunity Council, Lummi Nation, and Northwest Youth Services.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Contents</span>
+        Inventory of behavioral health programs and partnerships operating in and alongside the jail as of July 2022, including in-custody mental health services, MOUD programming, DVSAS services, and coordination with external community and tribal providers.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="BehaviorHealthprograms070722.pdf" target="_blank">View Presentation</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+
+<!-- 2023 -->
+<div class="year-group" data-year="2023">
+<div class="yg-header"><div class="yg-yr">2023</div><div class="yg-line"></div></div>
+<div class="yg-items">
+
+  <div class="report-card" data-type="data">
+    <div class="rc-accent" style="background:#583060;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-data">Annual Operations Report</span>
+        <span class="rc-commissioned">Whatcom County Sheriff's Office</span>
+      </div>
+      <div class="rc-title">Whatcom County Jail Use Report, 2023</div>
+      <div class="rc-desc">The Sheriff's Office annual accounting of jail operations for 2023, including average daily population, bookings, charge composition, release patterns, and operational trends. Primary-source operational data complementing the WSU and JFA analytical reports.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Contents</span>
+        Average daily population, bookings, charge composition, release patterns, length-of-stay distributions, and operational trends for calendar year 2023. Produced annually by the Sheriff's Office.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="Jail_Use_Report_2023.pdf" target="_blank">View 2023 Jail Use Report</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="ordinance">
+    <div class="rc-accent" style="background:#8b2a2a;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-ordinance">Ordinance</span>
+        <span class="rc-commissioned">Whatcom County Council, Unanimous</span>
+      </div>
+      <div class="rc-title">Whatcom County Ordinance 2023-039, Justice Project Framework</div>
+      <div class="rc-desc">The enabling county ordinance for the current Justice Project. Passed unanimously by the County Council. Authorizes the 0.2% sales tax ballot proposition and establishes the governance structure, including the Finance and Facility Advisory Board (FFAB), IPRTF advisory role, biennial Implementation Plan process, and expansion trigger.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Key Provisions</span>
+        Establishes the FFAB, IPRTF advisory structure, and biennial Implementation Plan process. Contains an expansion trigger at Sections 5.1(c) and 9.4 (85% capacity for 8 of any 12 consecutive months). Uses "intends" and "requests" language regarding upstream investment; the specific 50% floor for upstream investment is contained in the ILA rather than in the ordinance itself.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="1Adopted_Ordinance_2023-039_with_signatures_202311161326171067.pdf" target="_blank">View Ordinance 2023-039</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="plan">
+    <div class="rc-accent" style="background:#c27d1a;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-plan">Implementation Plan</span>
+        <span class="rc-commissioned">Whatcom County / FFAB / IPRTF</span>
+      </div>
+      <div class="rc-title">Justice Project Implementation Plan</div>
+      <div class="rc-desc">The operational document translating Ordinance 2023-039 into specific programs, services, timelines, and spending commitments. Guides the biennial spending plan process and the FFAB's oversight role.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Key Contents</span>
+        Lists 13+ specific project areas including LEAD, GRACE, Street Medicine, pretrial services, diversion programs, and the Behavioral Care Center. Assigns responsible parties and initial estimates of costs and potential funding sources for each project.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link pending" href="#" target="_blank">Implementation Plan (add link)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="engage">
+    <div class="rc-accent" style="background:#3a4a5c;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-engage">Opinion Research</span>
+        <span class="rc-commissioned">Whatcom County Justice Project</span>
+      </div>
+      <div class="rc-title">Justice Project, Opinion Map / Community Values Survey</div>
+      <div class="rc-desc">Community opinion research conducted as part of the Justice Project planning process to understand public values and priorities around jail replacement and behavioral health investment.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Scope</span>
+        The research examined community values and priorities relating to jail replacement, behavioral health investment, and the relationship between the two. Results informed the Ordinance 2023-039 planning process.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link pending" href="#" target="_blank">Opinion Map (not public)</a>
+        <span class="rc-pdf-note">Internal document, not for public distribution</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="ordinance">
+    <div class="rc-accent" style="background:#8b2a2a;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-ordinance">Voter Referendum</span>
+        <span class="rc-commissioned">Whatcom County Voters</span>
+      </div>
+      <div class="rc-title">0.2% Public Safety Sales Tax, Voter Approval</div>
+      <div class="rc-desc">Whatcom County voters approved the 0.2% sales and use tax to fund the Justice Project, including new jail construction and behavioral health investment under the ILA.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Revenue Performance Note</span>
+        Actual 2024 sales tax growth was negative, compared to the 5.0% annual growth rate assumed in the financing projections. The variance reduces projected revenue over the bond period and is a factor in ongoing ILA financial discussions.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="Public_Safety_and_Justice_Facility_Fund_3502.pdf" target="_blank">Fund 3502 Report</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+
+<!-- 2024 -->
+<div class="year-group" data-year="2024">
+<div class="yg-header"><div class="yg-yr">2024</div><div class="yg-line"></div></div>
+<div class="yg-items">
+
+  <div class="report-card" data-type="data">
+    <div class="rc-accent" style="background:#583060;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-data">Annual Operations Report</span>
+        <span class="rc-commissioned">Whatcom County Sheriff's Office</span>
+      </div>
+      <div class="rc-title">Whatcom County Jail Use Report, 2024</div>
+      <div class="rc-desc">The Sheriff's Office annual accounting of jail operations for 2024. Captures the first full year of the Justice Project era and provides the operational baseline against which 2025 and forward projections can be checked.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Contents</span>
+        Average daily population, bookings, charge composition, release patterns, length-of-stay distributions, and operational trends for calendar year 2024. Covers the first full year of the post-Ordinance 2023-039 period.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="JailUseReport2024.pdf" target="_blank">View 2024 Jail Use Report</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="ordinance">
+    <div class="rc-accent" style="background:#8b2a2a;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-ordinance">Interlocal Agreement</span>
+        <span class="rc-commissioned">Whatcom County + 7 Cities</span>
+      </div>
+      <div class="rc-title">Interlocal Agreement, Public Health, Safety and Justice Facility Financing</div>
+      <div class="rc-desc">The binding legal agreement between Whatcom County and the seven ILA cities (Bellingham, Blaine, Everson, Ferndale, Lynden, Nooksack, Sumas) governing jail use, financing, and the upstream investment commitment. The 50% floor for upstream investment lives here, not in the ordinance.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Key Provisions</span>
+        The ILA sets the terms for jail use, cost allocation, and financing among the County and the seven cities. The 50% floor for upstream investment is contained in the ILA (with the ordinance using "intends" and "requests" language on the same subject). The ILA is subject to periodic renegotiation.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="Interlocal_Agreement.pdf" target="_blank">View ILA</a>
+        <a class="rc-link" href="Attachment__INTERLOCAL_AGREEMENT__AB__24104.pdf" target="_blank">View ILA Attachment</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="plan">
+    <div class="rc-accent" style="background:#c27d1a;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-plan">Needs Assessment</span>
+        <span class="rc-commissioned">DLZ Architecture · Whatcom County</span>
+      </div>
+      <div class="rc-title">DLZ Jail Needs Assessment and Rated Bed Projections</div>
+      <div class="rc-desc">The architectural needs assessment underpinning the 480-bed facility design. Contains the bed projections used in all subsequent county planning scenarios.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Methodological Note</span>
+        The DLZ study's projections are based on the assumption of no changes in current incarceration practices, meaning the model does not incorporate the effects of existing or expanded diversion investment on future bed demand. This is explicit in the report's scope and should be understood when comparing DLZ's projections to forecasts that do model practice change.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="Whatcom_County_WA__DLZ_scope_2025_0123_R.pdf" target="_blank">View DLZ Scope</a>
+        <a class="rc-link" href="Draft_Jail_Capacity_Needs_Report_Presentation.pdf" target="_blank">View Capacity Presentation</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="engage">
+    <div class="rc-accent" style="background:#3a4a5c;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-engage">Task Force Review</span>
+        <span class="rc-commissioned">IPRTF, October 2024</span>
+      </div>
+      <div class="rc-title">IPRTF Review and Recommendations, October 17, 2024</div>
+      <div class="rc-desc">The IPRTF's formal review of the Justice Project progress and recommendations for next steps. Includes assessment of implementation plan status, recommendations for criminal justice reform policy, and structural observations about the task force's own function and future.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Key Themes</span>
+        Focus on criminal justice reform policy; use of influence to elevate recommendations; need for data systems to monitor and measure implementation; upstream solutions; re-entry and Medicaid benefits for incarcerated individuals.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="IPRTF_Review_and_Recommendations_PDF_10_17_24.pdf" target="_blank">View IPRTF Review</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+
+<!-- 2025 -->
+<div class="year-group" data-year="2025">
+<div class="yg-header"><div class="yg-yr">2025</div><div class="yg-line"></div></div>
+<div class="yg-items">
+
+  <div class="report-card" data-type="plan">
+    <div class="rc-accent" style="background:#c27d1a;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-plan">Project Update</span>
+        <span class="rc-commissioned">Whatcom County · February 13, 2025</span>
+      </div>
+      <div class="rc-title">Justice Facility Project Update, Whatcom County</div>
+      <div class="rc-desc">County-issued project update presented to the FFAB and Council in February 2025 summarizing the status of the Justice Facility Project: site work, design progression, financial modeling, and next steps. The anchor document for the February 2025 decision cycle.</div>
+      <div class="rc-footer">
+        <a class="rc-link" href="Justice_Facility_Project_Update_Whatcom_Co_20250213.pdf" target="_blank">View Project Update</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="data">
+    <div class="rc-accent" style="background:#583060;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-data">Financial Modeling</span>
+        <span class="rc-commissioned">Whatcom County · February 13, 2025</span>
+      </div>
+      <div class="rc-title">ILA Consolidated Financing Models, Scenarios 1, 2, and 3</div>
+      <div class="rc-desc">Three consolidated financing models developed for the ILA financing scenarios under consideration. Scenarios vary by bond structure, project scope, and cost allocation between the county and the seven ILA cities. These are the financial projections underpinning the fiscal feasibility discussion.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Assumptions Note</span>
+        The financing models rely on a 5.0% annual sales tax growth assumption. 2024 actual sales tax growth was negative, diverging from the projection, a variance that compounds over the bond period.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="Scenario1_ILA_Consolidated_Financing_Model_Whatcom_Co_20250213.pdf" target="_blank">Scenario 1</a>
+        <a class="rc-link" href="Scenario2_ILA_Consolidated_Financing_Model_Whatcom_Co_20250213.pdf" target="_blank">Scenario 2</a>
+        <a class="rc-link" href="Scenario3_ILA_Consolidated_Financing_Model_Whatcom_Co_20250213.pdf" target="_blank">Scenario 3</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="plan">
+    <div class="rc-accent" style="background:#c27d1a;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-plan">Council Presentation</span>
+        <span class="rc-commissioned">STV · February 25, 2025</span>
+      </div>
+      <div class="rc-title">STV Presentation to County Council, February 25, 2025</div>
+      <div class="rc-desc">The Owner's Representative's (STV) formal presentation to the County Council on the Justice Facility Project, establishing the project team's planning framework, scope, and timeline.</div>
+      <div class="rc-footer">
+        <a class="rc-link" href="Presentation_slides_from_STV_to_County_Council_on_February_25.pdf" target="_blank">View Presentation</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="engage">
+    <div class="rc-accent" style="background:#3a4a5c;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-engage">Operations Policy</span>
+        <span class="rc-commissioned">Whatcom County · February 2025</span>
+      </div>
+      <div class="rc-title">Jail Booking Restrictions with Population Color Codes</div>
+      <div class="rc-desc">Operational policy document setting out booking restrictions by population threshold, the color-coded framework governing which charges can and cannot be booked at different jail population levels. Grounds the policy discussion of booking restrictions in the actual operational rules.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Contents</span>
+        Operational rules defining which charge types may be booked at each jail population threshold. The document grounds policy discussion of booking restrictions in the actual operational framework rather than in secondhand descriptions.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="BookingRestrictionswithColorCodes020125public.pdf" target="_blank">View Booking Restrictions</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="plan">
+    <div class="rc-accent" style="background:#c27d1a;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-plan">Procurement Process</span>
+        <span class="rc-commissioned">STV · March 10, 2025</span>
+      </div>
+      <div class="rc-title">Reinforcing Community Priorities Through the Procurement Process</div>
+      <div class="rc-desc">STV-authored document on how community priorities, including equity, local workforce, and lived-experience engagement, are incorporated into the procurement process for Justice Facility Project subcontractors and vendors.</div>
+      <div class="rc-footer">
+        <a class="rc-link" href="Reinforcing_Community_Priorities_Through_Procurement_Process_March_10_STV.pdf" target="_blank">View Procurement Document</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="engage">
+    <div class="rc-accent" style="background:#3a4a5c;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-engage">Community Survey (Follow-Up)</span>
+        <span class="rc-commissioned">Crossroads Consulting · June 2025</span>
+      </div>
+      <div class="rc-title">Focus Groups and Survey of Incarcerated Individuals, June 2025</div>
+      <div class="rc-desc">Second-wave survey and focus groups with incarcerated individuals, conducted to inform services and design of the new Whatcom County Jail and Behavioral Care Center. Two focus groups were held at the Work Center (May 6, 2025, n=11), followed by a 33-question survey at the Whatcom County Jail and Work Center (June 5-11, 2025, n=99). Many questions repeated those in the August 2022 Inmate Survey, allowing for longitudinal comparison.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Why It Matters</span>
+        The 2025 survey was designed to measure agreement about services and facility design features the incarcerated population needs and desires. Response rate: 28% of average daily population (349). This is the most current primary-source account from people currently held in the jail, directly informing BCC and facility design decisions.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="Final_Jail_Inmate_Rpt_063025.pdf" target="_blank">View 2025 Survey Report</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="engage">
+    <div class="rc-accent" style="background:#3a4a5c;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-engage">Advisory Board Packet</span>
+        <span class="rc-commissioned">FFAB · July 10, 2025</span>
+      </div>
+      <div class="rc-title">FFAB Meeting Packet, July 10, 2025</div>
+      <div class="rc-desc">Finance and Facility Advisory Board meeting packet covering the summer 2025 checkpoint on Justice Project progress, including financial updates, project timeline review, and advisory discussion items.</div>
+      <div class="rc-footer">
+        <a class="rc-link" href="FFAB_july_10th_packet.pdf" target="_blank">View FFAB Packet</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="plan">
+    <div class="rc-accent" style="background:#c27d1a;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-plan">Evaluation Framework</span>
+        <span class="rc-commissioned">Whatcom County Health &amp; Community Services</span>
+      </div>
+      <div class="rc-title">Justice Project Metrics Solicitation, Performance Measurement Plan RFP</div>
+      <div class="rc-desc">County-issued solicitation seeking a contractor to develop the Performance Measurement Plan for the Justice Project, including community engagement processes, performance metrics, evaluation frameworks, stakeholder communication, and a data development agenda.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Context</span>
+        Responds to Finding 8 of the IPRTF's October 2024 Review ("build data systems to monitor, measure, and inform") and to Project 3 of the Implementation Plan. The Performance Measurement Plan, once developed, will define the evaluation framework for the Justice Project.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="Justice_Project_Metrics_Solicitation.pdf" target="_blank">View Solicitation</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="data">
+    <div class="rc-accent" style="background:#583060;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-data">Annual Operations Report</span>
+        <span class="rc-commissioned">Whatcom County Sheriff's Office</span>
+      </div>
+      <div class="rc-title">Whatcom County Jail Use Report, 2025</div>
+      <div class="rc-desc">The Sheriff's Office annual accounting of jail operations for calendar year 2025, the most recent full operational year available at the time of the April 2026 budget and scope decision.</div>
+      <div class="rc-footer">
+        <a class="rc-link" href="JailUseReport2025.pdf" target="_blank">View 2025 Jail Use Report</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+
+<!-- 2026 -->
+<div class="year-group" data-year="2026">
+<div class="yg-header"><div class="yg-yr">2026</div><div class="yg-line"></div></div>
+<div class="yg-items">
+
+  <div class="report-card" data-type="engage">
+    <div class="rc-accent" style="background:#3a4a5c;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-engage">Executive Memo</span>
+        <span class="rc-commissioned">County Executive's Office · March 11, 2026</span>
+      </div>
+      <div class="rc-title">Memo to FFAB on Next Steps, Jail &amp; BCC Budget and Scope</div>
+      <div class="rc-desc">Memorandum from Deputy Executive Kayla Schott-Bresler, through County Executive Satpal Sidhu, to the FFAB. Sets out the proposed meeting schedule, information delivery timeline, and decision framework for the jail and Behavioral Care Center budget and scope, including the April 28, 2026 target for a Council recommendation.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Key Context</span>
+        Introduces project team Scenarios 5, 5a, 5b, and 6, four refined scenarios for the $205M jail budget, including a "balanced scenario," a slightly-reduced-capacity scenario, an expansion-pricing scenario, and a max-BH scenario with no capacity target. The memo frames the April decision as direction on budget and priorities rather than hardline scope parameters.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="3_11_26_Memo_to_FFAB_on_Next_Steps.pdf" target="_blank">View March 11 Memo</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="engage">
+    <div class="rc-accent" style="background:#3a4a5c;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-engage">Advisory Board Discussion</span>
+        <span class="rc-commissioned">FFAB · March 12, 2026</span>
+      </div>
+      <div class="rc-title">FFAB Discussion Summary, March 12, 2026</div>
+      <div class="rc-desc">Summary presentation materials from the March 12, 2026 FFAB meeting discussing jail and BCC budget and scope. Companion document to the March 11 Executive memo setting the April 28 decision timeline.</div>
+      <div class="rc-footer">
+        <a class="rc-link" href="031226.pdf" target="_blank">View March 12 Materials</a>
+        <a class="rc-link" href="Summary_Presentation_for_FFAB_Discussion.pdf" target="_blank">FFAB Summary Presentation</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="data">
+    <div class="rc-accent" style="background:#583060;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-data">Population Forecast</span>
+        <span class="rc-commissioned">Pasquo Planners · March 2026</span>
+      </div>
+      <div class="rc-title">Pasquo Planners / Jablonski, Jail Population Forecast Analysis</div>
+      <div class="rc-desc">Independent time-series statistical forecast of the Whatcom County jail population, developed by Patrick Jablonski, Ph.D. (Pasquo Planners) using reconstructed daily custody data from January 2014 through October 2025. Produced alongside the STV / EP&A Behavioral Health Analysis as part of the integrated Justice Project analytical package delivered to Council.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Key Findings, Primary Forecast</span>
+        The primary forecast projects bed need across a full 2030–2050 planning horizon: <strong>422 beds (2030), 462 (2035), 505 (2040), 552 (2045), and 604 (2050)</strong>. The 2050 figure houses a projected Average Daily Population (ADP) of 514, bed need exceeds ADP because of peaking factors (14.7% for females, 6.1% for males) and a 10% classification-separation allowance. The forecast assumes bookings increase from 14 per day today to 20.5 per day by 2050, and that the system maintains a 25-day ALOS (current ALOS is 24 days).
+      </div>
+      <div class="rc-findings" style="margin-top:10px;">
+        <span class="rc-finding-label">Methodological Notes</span>
+        The forecast is sensitive to both bookings and ALOS. At 20.5 bookings/day, 2050 bed need ranges from 458 (19-day ALOS) to 699 (29-day ALOS). At 26 bookings/day, the range is 581 to 886. The report notes that "there are some opportunities in the population to manage population size through diversion and deflection; the misdemeanant proportion of the population is higher than what we are seeing across the country." The report also notes: "this forecast should not be checked against the current jail's population in the months/years ahead" because it assumes ample capacity for bookings.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link pending" href="#" target="_blank">Pasquo Report (add link when public)</a>
+        <a class="rc-link" href="AB2026-322_Justice_Project_Presentation_4_14_26.pdf" target="_blank">April 14 Presentation (contains forecast slides)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="plan">
+    <div class="rc-accent" style="background:#c27d1a;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-plan">Facility Planning</span>
+        <span class="rc-commissioned">STV / EP&A · April 2026</span>
+      </div>
+      <div class="rc-title">Behavioral Health Campus Final Report, Crisis Receiving Center &amp; COD Facility</div>
+      <div class="rc-desc">STV and EP&A's report on the two proposed Behavioral Care Center facilities at 2000 Division Street. Covers the Crisis Receiving Center (recommended first-build priority) and the Co-Occurring Disorders (COD) inpatient treatment facility. A third evaluated service line, Psychiatric Urgent Care (PUC), is recommended to be integrated into CRC operations rather than built as a standalone facility.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Key Recommendations</span>
+        <strong>Crisis Relief Center (CRC):</strong> 22 spaces (recliners, cots, quiet rooms) serving an estimated ~35 clients/day; 39.5 FTEs; $7.3M annual operating cost; low-end revenue gap ~$500,000. <strong>Co-Occurring Disorders (COD) Facility:</strong> 32 beds in two units of 16, with potential for a third unit if demand develops before 2045; 32 FTEs; $5.2M annual operating cost; low-end revenue gap ~$365,000. Combined annual revenue gap estimated between ~$880,600 and $4.5M, with ongoing uncertainty around reimbursement mechanisms. The report notes a projected 20-bed ADP reduction attributable to prosecutorial diversion, with the explicit caveat that "this does not translate to 20 fewer beds to be built at the jail."
+      </div>
+      <div class="rc-findings" style="margin-top:10px;">
+        <span class="rc-finding-label">Scope Note</span>
+        The prosecutorial diversion analysis is described in the April 14 presentation as "in progress." EP&A indicates the numbers will be validated, updated as appropriate, and included in the Whatcom County Behavioral Health Analysis Service Model Recommendations report (March 20, 2026 report).
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="Whatcom_County_BCC_Final_Report_2026_04_07.pdf" target="_blank">View BCC Report</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="plan">
+    <div class="rc-accent" style="background:#c27d1a;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-plan">Integrated Council Presentation</span>
+        <span class="rc-commissioned">County Executive's Office · STV · EP&A · Pasquo Planners · April 14, 2026</span>
+      </div>
+      <div class="rc-title">Justice Project Discussion, April 14, 2026 (AB2026-322)</div>
+      <div class="rc-desc">Integrated presentation to the County Council consolidating project values, validation process status, the FFAB financial recommendation, the Behavioral Health Analysis (EP&A), and the Jail Population Forecast (Pasquo Planners / Jablonski). Presented in advance of the April 28 Council decision on budget cap and scope. The most comprehensive single document in the 2026 decision cycle.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">FFAB Budget Recommendation</span>
+        Following discussion of PFM's updated financing scenario at the April 9 FFAB meeting, including short-term revenue risks, long-term revenue risks, and interest rate volatility risks, the FFAB unanimously approved the following motion: <em>"FFAB recommends that the County Council provide a budget cap of $225 million, with $205 million for the jail and $20 million for the behavioral care center for STV to show the County and its partners what can be done."</em>
+      </div>
+      <div class="rc-findings" style="margin-top:10px;">
+        <span class="rc-finding-label">Community-Based Services Modeling</span>
+        The presentation includes a 2058 Projected Cumulative Totals pie chart showing a 4% sales tax growth model (described as "80% of the historical growth numbers for the past 30 years"). Under this model, the County projects "over 50% of collected revenues available for services over the life of the bond," with the remaining share allocated across jail construction, Behavioral Care Center, and small cities.
+      </div>
+      <div class="rc-findings" style="margin-top:10px;">
+        <span class="rc-finding-label">Integrated Forecast &amp; BH Analysis</span>
+        The presentation contains the Pasquo forecast slides (see 2030–2050 bed-need range of 422–604 in the Pasquo entry above) and the EP&A Behavioral Health Analysis recommendations (CRC, COD, and PUC scope and cost detail, see BCC Final Report entry). Jay Farbstein is listed on the EP&A team as Senior Advisory Expert, a continuity thread from the 2011 Farbstein report.
+      </div>
+      <div class="rc-findings" style="margin-top:10px;">
+        <span class="rc-finding-label">Next Steps Articulated</span>
+        (1) Council resolution setting budget cap and values; (2) STV moves forward with programming efforts and alignment of scope and budget; (3) Council reviews proposed programming plan and alignment with budget in summer 2026. Schematic Design begins September 2026.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link" href="AB2026-322_Justice_Project_Presentation_4_14_26.pdf" target="_blank">View April 14 Presentation</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="data">
+    <div class="rc-accent" style="background:#583060;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-data">Disability Rights</span>
+        <span class="rc-commissioned">Disability Rights Washington</span>
+      </div>
+      <div class="rc-title">AVID Project Reports, Disability Rights Washington</div>
+      <div class="rc-desc">Disability Rights Washington's reports on incarceration and disability in Washington State, including documentation of conditions for people with disabilities held in county jails. Relevant to the behavioral health population's experience of incarceration.</div>
+      <div class="rc-findings">
+        <span class="rc-finding-label">Scope</span>
+        DRW's AVID reports document conditions for people with disabilities held in Washington county and state facilities. Relevant as background context for policy discussion of the behavioral health population's experience of incarceration.
+      </div>
+      <div class="rc-footer">
+        <a class="rc-link pending" href="#" target="_blank">AVID Reports (add link)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="report-card" data-type="engage">
+    <div class="rc-accent" style="background:#3a4a5c;"></div>
+    <div class="rc-body">
+      <div class="rc-meta">
+        <span class="rc-type type-engage">Community Media</span>
+        <span class="rc-commissioned">Cascadia Daily News</span>
+      </div>
+      <div class="rc-title">"Most people in Whatcom County's jail are in crisis", Cascadia Daily News</div>
+      <div class="rc-desc">Investigative reporting by Cascadia Daily News examining the composition of Whatcom County's jail population, with particular attention to the prevalence of behavioral health needs among incarcerated individuals. One of several community-media pieces covering the Justice Project planning process.</div>
+      <div class="rc-footer">
+        <a class="rc-link" href="Most_people_in_Whatcom_Countys_jail_are_in_crisis___Cascadia_Daily_News.pdf" target="_blank">View Article</a>
+        <span class="rc-pdf-note">Primary document · Chuckanut Health Foundation archive</span>
+      </div>
+    </div>
+  </div>
+
+</div></div>
+
+<!-- DATA SOURCES SECTION -->
+<div class="sh" style="margin-top:30px;"><span class="stag stag-s">Underlying Data Sources</span><div class="st">Primary Data Supporting This Record</div></div>
+
+<div style="background:#fff;border:1px solid var(--rule);border-radius:4px;padding:18px 22px;margin-bottom:20px;">
+  <p style="font-size:.82rem;color:var(--slate);line-height:1.7;margin-bottom:14px;">Several of Chuckanut Health Foundation's independent analyses, including categorization of the 2023–2025 booking surge, book-and-release patterns, PR release recidivism, and warrant booking composition, are grounded in the primary data sources below rather than in any single commissioned report. These are the underlying records that allow independent verification of the narrative record.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;">
+    <div style="background:var(--cream);border-radius:3px;padding:12px 14px;border-left:3px solid var(--plum);">
+      <div style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--plum);margin-bottom:4px;">Whatcom County Sheriff&#39;s Office (WCSO) Booking Data · 2019, 2023–2025</div>
+      <div style="font-size:.75rem;color:var(--slate);line-height:1.55;">Raw public records booking data exports (public disclosure request) for 2019 (xlsx) and 2023–2025 (csv). Charges-database format with one row per charge; requires deduplication by BookingNumber for unique-booking analysis.</div>
+    </div>
+    <div style="background:var(--cream);border-radius:3px;padding:12px 14px;border-left:3px solid var(--plum);">
+      <div style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--plum);margin-bottom:4px;">WASPC · Crime in Washington 2024</div>
+      <div style="font-size:.75rem;color:var(--slate);line-height:1.55;">Washington Association of Sheriffs and Police Chiefs annual crime report. State-level National Incident-Based Reporting System (NIBRS) data providing the contextual frame for Whatcom County crime trends, showing crimes falling while jail bookings rose in 2024.</div>
+    </div>
+    <div style="background:var(--cream);border-radius:3px;padding:12px 14px;border-left:3px solid var(--plum);">
+      <div style="font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--plum);margin-bottom:4px;">Everson PD · 2024 Annual Report</div>
+      <div style="font-size:.75rem;color:var(--slate);line-height:1.55;">Everson Police Department's 2024 annual report (covering Everson and Nooksack). Small-city agency reporting; useful for understanding enforcement context outside Bellingham and county jurisdiction.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end timeline -->
+
+</main>
+
+<footer style="background:var(--forest);color:var(--fern);padding:22px 36px;font-size:.72rem;line-height:1.7;margin-top:40px;">
+  <div style="max-width:1360px;margin:0 auto;">
+    <strong style="color:var(--mist);">About This Record:</strong> This timeline draws on commissioned research, public records, and governance documents produced across more than a decade of Whatcom County justice planning. Documents are grouped by year and tagged by type, external reports, ordinances and agreements, plans and frameworks, community engagement, and data and analysis. Links labeled "pending" indicate documents referenced in the public record for which confirmed public URLs were not available at the time of publication. <em>Chuckanut Health Foundation, April 2026.</em>
+  </div>
+</footer>
+
+<script>
+function filterAll(btn) {
+  document.querySelectorAll('.fp').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.report-card').forEach(c=>c.style.display='flex');
+  document.querySelectorAll('.year-group').forEach(g=>{
+    const visible = [...g.querySelectorAll('.report-card')].some(c=>c.style.display!=='none');
+    g.style.display = visible ? '' : 'none';
+  });
+}
+
+function filterType(type, btn) {
+  document.querySelectorAll('.fp').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.report-card').forEach(c=>{
+    c.style.display = c.dataset.type === type ? 'flex' : 'none';
+  });
+  document.querySelectorAll('.year-group').forEach(g=>{
+    const visible = [...g.querySelectorAll('.report-card')].some(c=>c.style.display!=='none');
+    g.style.display = visible ? '' : 'none';
+  });
+}
+</script>
+<div style="background:#f6f2ea;border-top:2px solid #d1963c;padding:14px 36px;font-size:.72rem;color:#58585a;line-height:1.7;text-align:center;">
+  <strong style="color:#231f20;">⚠ Beta Project</strong>, This data initiative is under active development. Figures, methodology, and content are subject to revision. If you notice an error, have additional data, or want to flag an omission, please email <a href="mailto:info@chuckanuthealthfoundation.org" style="color:#c07c18;font-weight:600;">info@chuckanuthealthfoundation.org</a>. We are grateful for corrections.
+</div>
+</body>
+</html>

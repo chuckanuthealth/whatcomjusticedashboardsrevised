@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who Is in the Jail, Charges, Humans & Complexity | Chuckanut Health Foundation</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js">
+// Recidivism charts
+new Chart(document.getElementById('ch-recid-yr'),{
+  type:'bar',
+  data:{
+    labels:['2023','2024','2025'],
+    datasets:[
+      {label:'Booked once (single contact)',data:[79.9,81.7,78.1],backgroundColor:'#758246cc',borderRadius:3},
+      {label:'Booked 2+ times (returned)',data:[20.1,18.3,21.9],backgroundColor:'#6c8a8bcc',borderRadius:3},
+      {label:'Booked 3+ times',data:[6.0,5.8,7.8],backgroundColor:'#d1963ccc',borderRadius:3}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10}}}},
+    scales:{x:{grid:{display:false},ticks:{font:{size:10}}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10},callback:v=>v+'%'},max:100}}}
+});
+
+new Chart(document.getElementById('ch-recid-charges'),{
+  type:'bar',
+  data:{
+    labels:['Warrant','In From Court','Theft','Domestic Violence (DV) Order Viol.','DUI/Traffic','Drug Poss.','DWLS','Department of Corrections (DOC) Detainer','Burglary 2nd','Trespass'],
+    datasets:[{data:[2080,429,227,191,187,178,170,155,123,106],
+      backgroundColor:['#58585a','#58585a','#6c8a8b','#8b2a2a','#6c8a8b','#d1963c','#d1963c','#231f20','#758246','#758246'],
+      borderRadius:3}]
+  },
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10}}},
+      y:{grid:{display:false},ticks:{font:{size:10}}}}}
+});
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* ── Chuckanut Health Foundation BRAND COLORS ── */
+  --chf-teal:#6c8a8b;
+  --chf-teal-dk:#4a6364;
+  --chf-teal-lt:#d0dfe0;
+  --chf-olive:#96a821;
+  --chf-olive-dk:#758246;
+  --chf-amber:#d1963c;
+  --chf-near-black:#231f20;
+  --chf-dark-gray:#58585a;
+  --chf-mid-gray:#939598;
+  /* Brand color mappings for existing variables */
+  --forest:#4a6364;
+  --moss:#758246;
+  --sage:#96a821;
+  --fern:#d0dfe0;
+  --mist:#e8f0e8;
+  --amber:#d1963c;
+  --amber-lt:#f0c878;
+  --copper:#8a5a10;
+  --navy:#231f20;
+  --slate:#58585a;
+  --sky:#6c8a8b;
+  --ink:#0f0e0c;--paper:#f7f4ee;--cream:#ece7d8;--rule:rgba(15,14,12,.1);
+  --forest:#1c3825;--moss:#2e5c3f;--sage:#5c8a6a;--fern:#9dbdaa;--mist:#d4e4da;
+  --amber:#c27d1a;--amber-lt:#e8b86d;--copper:#9a4f1e;
+  --rose:#8b2a2a;--sky:#1f5878;--slate:#3a4a5c;--navy:#162535;
+  --plum:#5a3060;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito Sans',Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;}
+
+.masthead{background:var(--chf-teal-dk);border-bottom:3px solid var(--amber);position:sticky;top:0;z-index:100;}
+.mi{max-width:1360px;margin:0 auto;padding:14px 36px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.bm{width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;color:#fff;font-weight:900;}
+.bn{font-family:'Playfair Display',serif;font-size:.9rem;color:#fff;}
+.bs{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--fern);}
+.back{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fern);text-decoration:none;padding:5px 12px;border:1px solid rgba(156,189,170,.3);border-radius:2px;}
+.back:hover{color:#fff;}
+
+.hero{background:linear-gradient(150deg,#0a0f0c 0%,#1c3825 40%,#2a3545 100%);padding:52px 36px 42px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0,transparent 59px,rgba(255,255,255,.012) 59px,rgba(255,255,255,.012) 60px);}
+.hi{max-width:1360px;margin:0 auto;position:relative;}
+.eye{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.eye::before{content:'';display:inline-block;width:20px;height:1px;background:var(--amber);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.1;color:#fff;font-weight:900;max-width:820px;margin-bottom:14px;}
+.hero h1 em{color:var(--amber-lt);font-style:italic;}
+.hero-deck{color:var(--mist);font-size:.97rem;font-weight:300;max-width:700px;line-height:1.78;margin-bottom:26px;}
+.hero-sts{display:flex;gap:0;flex-wrap:wrap;max-width:960px;border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden;}
+.hs{flex:1;min-width:120px;padding:13px 16px;border-right:1px solid rgba(255,255,255,.08);}
+.hs:last-child{border-right:none;}
+.hn{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;line-height:1;color:var(--amber);}
+.hl{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fern);margin-top:3px;}
+
+.wrap{max-width:1360px;margin:0 auto;padding:0 36px 60px;}
+.sh{display:flex;align-items:center;gap:14px;padding:28px 0 18px;border-bottom:2px solid var(--rule);margin-bottom:22px;}
+.stag{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;padding:4px 11px;border-radius:2px;}
+.stag-g{background:rgba(46,92,63,.08);color:var(--moss);border:1px solid rgba(46,92,63,.2);}
+.stag-b{background:rgba(31,88,120,.08);color:var(--sky);border:1px solid rgba(31,88,120,.2);}
+.stag-a{background:rgba(194,125,26,.1);color:var(--copper);border:1px solid rgba(194,125,26,.2);}
+.stag-s{background:rgba(58,74,92,.07);color:var(--slate);border:1px solid rgba(58,74,92,.2);}
+.stag-r{background:rgba(139,42,42,.08);color:var(--rose);border:1px solid rgba(139,42,42,.2);}
+.st{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;}
+
+.rt{background:var(--cream);border-left:4px solid var(--amber);padding:14px 18px;margin-bottom:20px;border-radius:0 4px 4px 0;font-size:.87rem;color:var(--slate);line-height:1.7;}
+.rt strong{color:var(--forest);}
+.rt-label{font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:5px;}
+.rt.blue{border-left-color:var(--sky);}.rt.blue .rt-label{color:var(--sky);}
+.rt.green{border-left-color:var(--moss);}.rt.green .rt-label{color:var(--moss);}
+
+/* DATA EXPLAINER */
+.explainer{background:linear-gradient(135deg,var(--navy),#1f3a52);border-radius:6px;padding:22px 26px;margin-bottom:24px;color:#fff;}
+.ex-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:8px;}
+.ex-title{font-family:'Playfair Display',serif;font-size:1.15rem;color:#fff;margin-bottom:10px;line-height:1.3;}
+.ex-body{font-size:.87rem;color:#b8cedd;line-height:1.75;}
+.ex-body strong{color:#fff;}
+.ex-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+@media(max-width:600px){.ex-compare{grid-template-columns:1fr;}}
+.ex-col{background:rgba(0,0,0,.2);border-radius:4px;padding:12px 14px;}
+.ex-col-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:6px;}
+.ex-col-n{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:#fff;line-height:1;}
+.ex-col-desc{font-size:.75rem;color:#8ab8d0;margin-top:4px;line-height:1.5;}
+
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:11px;margin-bottom:20px;}
+.sc{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:14px 16px;box-shadow:0 1px 5px rgba(0,0,0,.04);position:relative;overflow:hidden;}
+.sc::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;}
+.sc.g::before{background:var(--moss);}  .sc.r::before{background:var(--rose);}
+.sc.a::before{background:var(--amber);} .sc.s::before{background:var(--slate);}
+.sc.b::before{background:var(--sky);}   .sc.p::before{background:var(--plum);}
+.scl{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.09em;text-transform:uppercase;color:var(--slate);margin-bottom:6px;}
+.scv{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:900;line-height:1;color:var(--forest);}
+.scv.ok{color:var(--moss);}.scv.warn{color:var(--copper);}.scv.note{color:var(--sky);}
+.scs{font-size:.77rem;color:var(--slate);margin-top:3px;line-height:1.45;}
+.tag{display:inline-block;margin-top:5px;padding:2px 7px;border-radius:2px;font-family:'DM Mono',monospace;font-size:.6rem;}
+.tg{background:rgba(46,92,63,.08);color:var(--moss);}
+.ta{background:rgba(194,125,26,.1);color:var(--copper);}
+.tb{background:rgba(31,88,120,.08);color:var(--sky);}
+.ts{background:rgba(58,74,92,.07);color:var(--slate);}
+.tr{background:rgba(139,42,42,.08);color:var(--rose);}
+
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.cg3{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px;}
+@media(max-width:860px){.cg,.cg3{grid-template-columns:1fr;}}
+.cc{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:18px 20px;box-shadow:0 1px 5px rgba(0,0,0,.04);}
+.cct{font-family:'DM Mono',monospace;font-size:.57rem;letter-spacing:.13em;text-transform:uppercase;color:var(--amber);margin-bottom:2px;}
+.cctt{font-family:'Playfair Display',serif;font-size:1rem;color:var(--forest);margin-bottom:2px;}
+.ccs{font-size:.75rem;color:var(--slate);margin-bottom:12px;}
+.cw{position:relative;}.h220{height:220px;}.h280{height:280px;}.h340{height:340px;}.h400{height:400px;}
+.src{font-size:.63rem;color:#bbb;margin-top:7px;font-style:italic;}
+
+/* WARRANT DEEP DIVE */
+.warrant-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px;}
+@media(max-width:860px){.warrant-grid{grid-template-columns:1fr;}}
+.wg-card{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:14px 16px;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.wg-rank{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--cream);line-height:1;float:right;margin-left:8px;}
+.wg-charge{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--forest);margin-bottom:3px;line-height:1.2;}
+.wg-count{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--amber);margin-bottom:5px;}
+.wg-desc{font-size:.76rem;color:var(--slate);line-height:1.5;}
+.wg-tag{display:inline-block;margin-top:5px;padding:2px 7px;border-radius:2px;font-family:'DM Mono',monospace;font-size:.58rem;}
+
+/* CHARGE BAR */
+.charge-bar{margin-bottom:22px;}
+.cb-row{display:flex;align-items:center;gap:10px;margin-bottom:7px;}
+.cb-label{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--slate);width:220px;flex-shrink:0;text-align:right;line-height:1.3;}
+.cb-wrap{flex:1;background:rgba(15,14,12,.06);border-radius:3px;height:24px;}
+.cb-bar{height:100%;border-radius:3px;display:flex;align-items:center;padding:0 8px;font-family:'DM Mono',monospace;font-size:.65rem;color:#fff;white-space:nowrap;}
+.cb-note{font-size:.72rem;color:var(--slate);margin-top:10px;line-height:1.6;font-style:italic;padding-left:230px;}
+@media(max-width:600px){.cb-label{width:130px;font-size:.55rem;}.cb-note{padding-left:0;}}
+
+/* PRIOR HISTORY CALLOUT */
+.prior-box{background:var(--cream);border:1px solid var(--rule);border-radius:4px;padding:18px 22px;margin-bottom:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+@media(max-width:700px){.prior-box{grid-template-columns:1fr;}}
+.pb-cell{text-align:center;}
+.pb-n{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--forest);line-height:1;}
+.pb-l{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin-top:4px;line-height:1.4;}
+.pb-sub{font-size:.74rem;color:var(--slate);margin-top:5px;font-style:italic;}
+
+/* ── KEY TAKEAWAYS ── */
+.key-takeaways {
+  background: #fff;
+  border: 2px solid var(--chf-teal, #6c8a8b);
+  border-radius: 6px;
+  margin: 20px auto 0;
+  max-width: 1360px;
+  overflow: hidden;
+}
+.kt-header {
+  background: var(--chf-teal-dk, #4a6364);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+.kt-label {
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--chf-amber-lt, #f0c878);
+  flex-shrink: 0;
+}
+.kt-title {
+  font-size: .95rem;
+  font-weight: 700;
+  color: #fff;
+  flex: 1;
+}
+.kt-toggle {
+  font-size: .7rem;
+  color: rgba(255,255,255,.7);
+  flex-shrink: 0;
+  font-family: monospace;
+}
+.kt-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 0;
+  border-top: 1px solid rgba(0,0,0,.06);
+}
+.kt-point {
+  display: flex;
+  gap: 14px;
+  padding: 16px 20px;
+  border-right: 1px solid rgba(0,0,0,.06);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  align-items: flex-start;
+}
+.kt-point:last-child { border-right: none; }
+.kt-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--chf-teal, #6c8a8b);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.kt-heading {
+  font-size: .87rem;
+  font-weight: 700;
+  color: var(--chf-near-black, #231f20);
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+.kt-body {
+  font-size: .8rem;
+  color: var(--chf-dark-gray, #58585a);
+  line-height: 1.65;
+}
+.kt-footer {
+  padding: 10px 20px;
+  font-size: .72rem;
+  color: #999;
+  border-top: 1px solid rgba(0,0,0,.06);
+  font-style: italic;
+}
+
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mi">
+    <a class="brand" href="index.html">
+      <div class="bm" style="display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:24px;height:20px;"><path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/><line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/><path d="M5 26.5 Q10 25 16 26.5 Q22 28 28 26.5" stroke="white" stroke-width=".8" fill="none" opacity=".35"/></svg></div>
+      <div><div class="bn">Chuckanut Health Foundation</div><div class="bs">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back" href="index.html">← All Dashboards</a>
+  </div>
+</header>
+
+<!-- ══ KEY TAKEAWAYS ══ -->
+<div class="key-takeaways" id="key-takeaways">
+  <div class="kt-header" onclick="document.getElementById('kt-content').style.display=document.getElementById('kt-content').style.display==='none'?'block':'none';this.querySelector('.kt-toggle').textContent=document.getElementById('kt-content').style.display==='none'?'▼ Show':'▲ Hide'">
+    <div class="kt-label">📋 Start Here</div>
+    <div class="kt-title">What to know before reading the charge data</div>
+    <div class="kt-toggle">▲ Hide</div>
+  </div>
+  <div id="kt-content">
+    <div class="kt-points">
+      <div class="kt-point">
+        <div class="kt-num">1</div>
+        <div class="kt-text">
+          <div class="kt-heading">The data file has 47,573 rows. That number is not the number of bookings or people.</div>
+          <div class="kt-body">Each row is a charge, not a booking. The 47,573 rows represent 4,743 bookings involving 3,519 individuals. Reading the raw file without deduplication produces figures that overstate both severity and volume.</div>
+        </div>
+      </div>
+      <div class="kt-point">
+        <div class="kt-num">2</div>
+        <div class="kt-text">
+          <div class="kt-heading">Looking at each booking's most serious charge reveals a different composition than raw row counts suggest.</div>
+          <div class="kt-body">When bookings are assigned their highest-severity charge, 31% have a warrant or administrative hold as the most serious charge; about 7.5% have a violent felony. The "most serious charge" lens is how bail, detention, and case-processing decisions are actually made.</div>
+        </div>
+      </div>
+      <div class="kt-point">
+        <div class="kt-num">3</div>
+        <div class="kt-text">
+          <div class="kt-heading">The "warrant/administrative" category uses a broad definition that includes DOC detainers and probation holds.</div>
+          <div class="kt-body">The 31.4% warrant/administrative figure covers FTA warrants, DOC detainer bookings, probation violations, fugitive warrants, and court commitments, not only Failure to Appear arrests. The top FTA original charges are largely misdemeanor-level: Theft 3rd (480), DWLS 3rd (469), and Trespass. Methodology details are in the Warrant Deep Dive section below.</div>
+        </div>
+      </div>
+    </div>
+    <div class="kt-footer">This dashboard presents data from primary sources. Percentages and counts use deduplicated booking records from the Whatcom County Sheriff&#39;s Office (WCSO) public data file. Specific methodology notes appear at the bottom of each section.</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hi">
+    <div class="eye">Deep Dive · Charges, Humans &amp; Complexity · 2025 Data</div>
+    <h1>Who is<br>in the <em>Whatcom County jail?</em></h1>
+    <p class="hero-deck">The raw booking data contains 47,573 rows, one per charge. This dashboard explains how to read the data: by deduplicating to the 4,743 unique bookings, identifying the most serious charge per booking, and examining what the underlying charge composition shows about the 2025 jail population.</p>
+    <div class="hero-sts">
+      <div class="hs"><div class="hn">47,573</div><div class="hl">charge rows in 2025 data</div></div>
+      <div class="hs"><div class="hn">4,743</div><div class="hl">actual unique bookings</div></div>
+      <div class="hs"><div class="hn">3,519</div><div class="hl">unique individuals</div></div>
+      <div class="hs"><div class="hn">31.4%</div><div class="hl">most serious charge: warrant/admin</div></div>
+      <div class="hs"><div class="hn">7.5%</div><div class="hl">most serious charge: violent felony</div></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- DATA EXPLAINER -->
+<div class="sh" style="margin-top:8px;"><span class="stag stag-b">How to Read the Data</span><div class="st">The Charges Database Problem</div></div>
+
+<div class="explainer">
+  <div class="ex-label">Critical Context, Read This First</div>
+  <div class="ex-title">The WCSO booking data is a charges database. Each row is a charge, not a booking, and not a person.</div>
+  <div class="ex-body">When a single person is booked on four charges, that creates four rows. When someone is booked three times in a year on two charges each, that creates six rows. <strong>Raw charge counts dramatically overstate the apparent severity and volume of what's happening in the jail.</strong> The correct way to understand the facility is to deduplicate to unique bookings, then identify the most serious charge per booking, because that's what actually determines how someone is held, what bail is set, and what the system's response is. The numbers below use this methodology throughout.</div>
+  <div class="ex-compare">
+    <div class="ex-col">
+      <div class="ex-col-label">Raw charge rows 2025</div>
+      <div class="ex-col-n">47,573</div>
+      <div class="ex-col-desc">What most people see when they open the dataset. Misleading for population analysis.</div>
+    </div>
+    <div class="ex-col">
+      <div class="ex-col-label">Unique bookings (deduplicated)</div>
+      <div class="ex-col-n">4,743</div>
+      <div class="ex-col-desc">The actual number of times someone entered the jail. Average 2.5 charges per booking.</div>
+    </div>
+    <div class="ex-col">
+      <div class="ex-col-label">Unique individuals (NameID)</div>
+      <div class="ex-col-n">3,519</div>
+      <div class="ex-col-desc">The number of distinct people who touched the system. Average 1.35 bookings per person.</div>
+    </div>
+    <div class="ex-col">
+      <div class="ex-col-label">Most serious charge analysis</div>
+      <div class="ex-col-n">↓</div>
+      <div class="ex-col-desc">What this dashboard uses. The highest-severity charge per booking determines the meaningful category.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MOST SERIOUS CHARGE -->
+<div class="sh"><span class="stag stag-a">Most Serious Charge</span><div class="st">What Each Booking Was Actually About, 2025</div></div>
+
+<div class="rt">
+  <span class="rt-label">Methodology</span>
+  Each booking is assigned the most serious charge it contains, using a severity hierarchy from violent felony down to administrative hold. This reflects how bail decisions, detention decisions, and case processing actually work, the most serious charge determines the response. A booking with both a misdemeanor warrant and a DUI is classified as DUI. A booking with a warrant and a burglary is classified as a felony.
+</div>
+
+<div class="charge-bar">
+  <div class="cb-row"><div class="cb-label">Warrant / Administrative</div><div class="cb-wrap"><div class="cb-bar" style="width:31.4%;background:#3a4a5c;">31.4%, 1,491 bookings</div></div></div>
+  <div class="cb-row"><div class="cb-label">DUI / Impaired Driving</div><div class="cb-wrap"><div class="cb-bar" style="width:23.9%;background:#1f5878;">23.9%, 1,132 bookings</div></div></div>
+  <div class="cb-row"><div class="cb-label">DV / Protection Order</div><div class="cb-wrap"><div class="cb-bar" style="width:15.1%;background:#8b2a2a;">15.1%, 715 bookings</div></div></div>
+  <div class="cb-row"><div class="cb-label">Other Felony</div><div class="cb-wrap"><div class="cb-bar" style="width:7.7%;background:#5a3060;">7.7%, 366 bookings</div></div></div>
+  <div class="cb-row"><div class="cb-label">Serious Violent Felony</div><div class="cb-wrap"><div class="cb-bar" style="width:4.6%;background:#8b2a2a;">4.6%, 218</div></div></div>
+  <div class="cb-row"><div class="cb-label">Drug Possession / Use</div><div class="cb-wrap"><div class="cb-bar" style="width:5.0%;background:#c27d1a;">5.0%, 239</div></div></div>
+  <div class="cb-row"><div class="cb-label">Misdemeanor / Quality of Life</div><div class="cb-wrap"><div class="cb-bar" style="width:4.8%;background:#9dbdaa;">4.8%, 229</div></div></div>
+  <div class="cb-row"><div class="cb-label">Violent Felony (most serious)</div><div class="cb-wrap"><div class="cb-bar" style="width:2.9%;background:#6a0000;">2.9%, 138</div></div></div>
+  <div class="cb-row"><div class="cb-label">DWLS / License-Related</div><div class="cb-wrap"><div class="cb-bar" style="width:1.6%;background:#bbb;min-width:60px;">1.6%, 74</div></div></div>
+  <div class="cb-note">Source: WCSO Public Booking Data 2025. Chuckanut Health Foundation analysis. Deduplicated on BookingNumber. Each booking assigned its highest-severity charge.</div>
+</div>
+
+<div class="sg">
+  <div class="sc s">
+    <div class="scl">Warrant/Admin as most serious</div>
+    <div class="scv warn">31.4%</div>
+    <div class="scs">About 1 in 3 bookings, FTA warrant, DOC detainer, probation hold, or court commitment as most serious charge</div>
+    <div class="tag ta">Warrant / Administrative</div>
+  </div>
+  <div class="sc b">
+    <div class="scl">DUI as most serious</div>
+    <div class="scv note">23.9%</div>
+    <div class="scs">Largest category involving a new offense, primarily alcohol-impaired driving</div>
+    <div class="tag tb">Traffic / DUI</div>
+  </div>
+  <div class="sc r">
+    <div class="scl">Violent felony (combined)</div>
+    <div class="scv">7.5%</div>
+    <div class="scs">2.9% violent felony + 4.6% serious violent felony as most serious charge</div>
+    <div class="tag tr">Violent Felony</div>
+  </div>
+  <div class="sc g">
+    <div class="scl">Non-violent, non-DUI total</div>
+    <div class="scv ok">68.6%</div>
+    <div class="scs">Bookings where the most serious charge falls outside violent felony and DUI categories</div>
+    <div class="tag tg">Other Categories</div>
+  </div>
+</div>
+
+<!-- CHARGE COUNT COMPLEXITY -->
+<div class="sh"><span class="stag stag-s">Complexity</span><div class="st">How Many Charges Per Booking, The Complexity Picture</div></div>
+
+<div class="rt">
+  <span class="rt-label">Why This Matters</span>
+  Multiple charges per booking don't necessarily mean multiple crimes. One incident can generate many charges, a DUI stop might produce DUI, DWLS, no valid license, and failure to appear on a prior charge all in the same booking. Understanding charge count distribution helps explain why the raw CSV has 47,573 rows when only 4,743 people were booked.
+</div>
+
+<div class="cg">
+  <div class="cc">
+    <div class="cct">2025 Booking Data · Chuckanut Health Foundation analysis</div>
+    <div class="cctt">Charges Per Booking, Distribution</div>
+    <div class="ccs">4,743 bookings · 47,573 total charge rows · avg 2.5 charges per booking</div>
+    <div class="cw h280"><canvas id="ch-charges-dist"></canvas></div>
+    <p class="src">Source: WCSO Booking Data 2025. Analysis: Chuckanut Health Foundation.</p>
+  </div>
+  <div class="cc">
+    <div class="cct">2025 Booking Data · Chuckanut Health Foundation analysis</div>
+    <div class="cctt">Bookings Per Individual</div>
+    <div class="ccs">3,519 unique individuals · most booked once · 22% returned in 2025</div>
+    <div class="cw h280"><canvas id="ch-people"></canvas></div>
+    <p class="src">Source: WCSO Booking Data 2025. NameID used as individual identifier.</p>
+  </div>
+</div>
+
+<!-- WARRANT DEEP DIVE -->
+<div class="sh"><span class="stag stag-s">Warrant Deep Dive</span><div class="st">What "Warrant / Administrative" Actually Means</div></div>
+
+<div class="rt">
+  <span class="rt-label">The 31.4%, Unpacked</span>
+  A "warrant/administrative" booking means the most serious charge on the booking is a pre-existing court order or administrative hold, not a new arrest. This category covers Failure to Appear (FTA) warrants, DOC detainers, probation violations, fugitive warrants, and court commitments. The FTA/FTC notation in the offense description indicates the warrant is for not appearing on a prior charge. The top underlying original charges are examined below; they are largely misdemeanor-level offenses.
+</div>
+
+<div class="prior-box">
+  <div class="pb-cell">
+    <div class="pb-n">2,112</div>
+    <div class="pb-l">bookings with at least one warrant/admin charge</div>
+    <div class="pb-sub">43.3% of all 2025 bookings (broad definition: incl. DOC detainers, probation holds, fugitive warrants)</div>
+  </div>
+  <div class="pb-cell">
+    <div class="pb-n">55.4%</div>
+    <div class="pb-l">of those had no other charge type</div>
+    <div class="pb-sub">1,170 bookings, all charges were warrant/administrative type</div>
+  </div>
+  <div class="pb-cell">
+    <div class="pb-n">50%</div>
+    <div class="pb-l">had no prior booking in 2023–2024</div>
+    <div class="pb-sub">First-time appearances in the 3-year dataset</div>
+  </div>
+</div>
+
+<div class="rt blue">
+  <span class="rt-label">What FTA Warrants Were Originally For</span>
+  The "/FTA" or "/FTC" suffix on an offense description means the warrant is for Failure to Appear on that prior charge. These are the top original charges people missed court on, and had warrants issued:
+</div>
+
+<div class="warrant-grid">
+  <div class="wg-card">
+    <div class="wg-rank">1</div>
+    <div class="wg-charge">Theft 3rd Degree</div>
+    <div class="wg-count">480 FTA instances</div>
+    <div class="wg-desc">Misdemeanor theft under $750. Individuals missed a court appearance on this charge, resulting in an FTA warrant being issued.</div>
+    <span class="wg-tag" style="background:rgba(58,74,92,.07);color:#3a4a5c;">Misdemeanor</span>
+  </div>
+  <div class="wg-card">
+    <div class="wg-rank">2</div>
+    <div class="wg-charge">DWLS 3rd Degree</div>
+    <div class="wg-count">469 FTA instances</div>
+    <div class="wg-desc">Driving While License Suspended, typically for unpaid fines or failure to appear on traffic infractions.</div>
+    <span class="wg-tag" style="background:rgba(58,74,92,.07);color:#3a4a5c;">Traffic / Financial</span>
+  </div>
+  <div class="wg-card">
+    <div class="wg-rank">3</div>
+    <div class="wg-charge">Assault 4th Degree</div>
+    <div class="wg-count">225 FTA instances</div>
+    <div class="wg-desc">Misdemeanor assault. A missed court appearance on this charge resulted in an FTA warrant.</div>
+    <span class="wg-tag" style="background:rgba(58,74,92,.07);color:#3a4a5c;">Misdemeanor</span>
+  </div>
+  <div class="wg-card">
+    <div class="wg-rank">4</div>
+    <div class="wg-charge">Criminal Trespass 2nd</div>
+    <div class="wg-count">172 FTA instances</div>
+    <div class="wg-desc">Misdemeanor trespass. Individuals missed a court date on this charge.</div>
+    <span class="wg-tag" style="background:rgba(194,125,26,.1);color:#9a4f1e;">Misdemeanor</span>
+  </div>
+  <div class="wg-card">
+    <div class="wg-rank">5</div>
+    <div class="wg-charge">Burglary 2nd Degree</div>
+    <div class="wg-count">143 FTA instances</div>
+    <div class="wg-desc">Entering a building unlawfully. A Class B felony; individuals missed court on this charge.</div>
+    <span class="wg-tag" style="background:rgba(90,48,96,.07);color:#5a3060;">Felony-level</span>
+  </div>
+  <div class="wg-card">
+    <div class="wg-rank">6</div>
+    <div class="wg-charge">Criminal Trespass 1st</div>
+    <div class="wg-count">120 FTA instances</div>
+    <div class="wg-desc">Gross misdemeanor trespass, returning to a location after being warned off. Individuals missed court on this charge.</div>
+    <span class="wg-tag" style="background:rgba(194,125,26,.1);color:#9a4f1e;">Gross Misdemeanor</span>
+  </div>
+</div>
+
+<div class="rt green">
+  <span class="rt-label">What the Composition Shows</span>
+  The top six FTA original charges by volume are: Theft 3rd Degree, DWLS 3rd Degree, Assault 4th Degree, Criminal Trespass 2nd, Burglary 2nd Degree, and Criminal Trespass 1st. Four of the six are misdemeanor or gross misdemeanor-level. Two involve a property or traffic offense. The research literature on FTA rates links missed appearances to factors including unstable housing, lack of transportation, and difficulty reaching counsel, though individual circumstances vary.
+</div>
+
+<!-- WARRANT RETURN RATE -->
+<div class="sh"><span class="stag stag-a">Return Analysis</span><div class="st">Warrant-Only Individuals, Prior History and Return Rates</div></div>
+
+<div class="cg">
+  <div class="cc">
+    <div class="cct">2023–2025 Booking Data · Chuckanut Health Foundation analysis</div>
+    <div class="cctt">Prior History of Warrant-Only 2025 Individuals</div>
+    <div class="ccs">What were warrant-only 2025 bookers charged with in 2023–2024?</div>
+    <div class="cw h340"><canvas id="ch-prior"></canvas></div>
+    <p class="src">Source: WCSO 2023–2025. Individuals with warrant-only bookings in 2025 tracked back through prior years. Top non-warrant charges shown.</p>
+  </div>
+  <div class="cc">
+    <div class="cct">2025 Data · Chuckanut Health Foundation analysis</div>
+    <div class="cctt">Warrant-Only Return Rate, Within 2025</div>
+    <div class="ccs">Within-year 2025 return rate for warrant-only individuals vs. general quick-release population</div>
+    <div class="cw h340"><canvas id="ch-return"></canvas></div>
+    <p class="src">Source: WCSO 2025. NameID tracked through calendar year. General BAR population return rate 20% shown for comparison.</p>
+  </div>
+</div>
+
+<div class="rt">
+  <span class="rt-label">Reading the Return Rate</span>
+  The 43.7% within-year return rate for warrant-only individuals is higher than the roughly 20% rate for the general quick-release population. The warrant-only group's original charges, when they had prior bookings, were predominantly theft, DUI, and driving violations. The research literature on recidivism documents multiple factors associated with elevated return rates, including housing instability and unaddressed behavioral health need; individual circumstances vary.
+</div>
+
+<!-- AGENCY BREAKDOWN -->
+<div class="sh"><span class="stag stag-s">By Agency</span><div class="st">Where Bookings Come From, 2025</div></div>
+
+<div class="cg">
+  <div class="cc">
+    <div class="cct">Jail Use Report 2025 · WCSO</div>
+    <div class="cctt">Bookings by Law Enforcement Agency</div>
+    <div class="ccs">4,743 total bookings · BPD: 43.6% by Arrest Origin (2,070 bookings); 45.7% by Booking Agency per WCSO Jail Use Report</div>
+    <div class="cw h280"><canvas id="ch-agency"></canvas></div>
+    <p class="src">Source: WCSO Jail Use Annual Report 2025.</p>
+  </div>
+  <div class="cc">
+    <div class="cct">2025 Data · Chuckanut Health Foundation analysis</div>
+    <div class="cctt">Most Serious Charge Category, BPD vs. WCSO</div>
+    <div class="ccs">Bellingham drives the warrant and misdemeanor share; WCSO has proportionally more serious charges</div>
+    <div class="cw h280"><canvas id="ch-agency-compare"></canvas></div>
+    <p class="src">Source: WCSO Booking Data 2025. Analysis: Chuckanut Health Foundation.</p>
+  </div>
+</div>
+
+</main>
+
+<footer style="background:var(--forest);color:var(--fern);padding:22px 36px;font-size:.72rem;line-height:1.7;">
+  <div style="max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+    <div><strong style="color:var(--mist);">Data Sources &amp; Methodology:</strong> WCSO Public Booking Data 2025 (Chuckanut Health Foundation analysis); WCSO Jail Use Annual Report 2025. All booking counts deduplicated on BookingNumber. NameID used as individual identifier. "Most serious charge" determined by severity hierarchy applied to ArrestType field. FTA original charges extracted from OffenseDescription /FTA and /FTC suffixes. Prior history analysis links 2025 NameIDs to 2023–2024 booking records.</div>
+    <div><strong style="color:var(--mist);">Important Notes:</strong> The charges database structure (one row per charge) means raw counts overstate severity and volume. All analysis on this page uses deduplicated booking-level data. Severity tiers are Chuckanut Health Foundation's analytical classification, not official legal categories. The "warrant/administrative" category uses a broad definition including FTA warrants, DOC detainers, probation holds, fugitive warrants, and court commitments. <em>Chuckanut Health Foundation, April 2026. Chuckanut Health Foundation's Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF), this disclosure is provided so readers can weigh that connection in assessing the framing of this dashboard.</em></div>
+  </div>
+</footer>
+
+<script>
+Chart.defaults.font.family = "'Nunito Sans', Helvetica, Arial, sans-serif";
+Chart.defaults.color = '#3a4a5c';
+const F='#2e5c3f',M='#5c8a6a',A='#c27d1a',R='#8b2a2a',S='#3a4a5c',K='#1f5878',N='#162535',P='#5a3060';
+
+// Charge count distribution
+new Chart(document.getElementById('ch-charges-dist'),{
+  type:'bar',
+  data:{
+    labels:['1 charge','2 charges','3 charges','4 charges','5 charges','6 charges','7 charges','8 charges','9+ charges'],
+    datasets:[{data:[2271,989,537,346,191,113,74,64,158],
+      backgroundColor:[K,K,M,M,A,A,R,R,S],borderRadius:3}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
+    tooltip:{callbacks:{label:c=>`${c.raw} bookings (${(c.raw/4743*100).toFixed(1)}%)`}}},
+    scales:{x:{grid:{display:false},ticks:{font:{size:10}}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10}}}}}
+});
+
+// People booking count
+new Chart(document.getElementById('ch-people'),{
+  type:'bar',
+  data:{
+    labels:['1 booking','2 bookings','3 bookings','4 bookings','5+ bookings'],
+    datasets:[{data:[2747,498,162,69,43],
+      backgroundColor:[F,M,A,R,S],borderRadius:3}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
+    tooltip:{callbacks:{label:c=>`${c.raw} individuals`}}},
+    scales:{x:{grid:{display:false},ticks:{font:{size:10}}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10}}}}}
+});
+
+// Prior history of warrant-only individuals
+new Chart(document.getElementById('ch-prior'),{
+  type:'bar',
+  data:{
+    labels:['Theft','Burglary 2nd','DUI/Traffic','DV Order Viol.','Assault 4th DV','Obstructing','DWLS','Traffic Citation','Stolen Property','Drug Possession'],
+    datasets:[{data:[189,107,98,82,75,64,55,50,45,44],
+      backgroundColor:S,borderRadius:3}]
+  },
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10}}},
+      y:{grid:{display:false},ticks:{font:{size:10}}}}}
+});
+
+// Return rate comparison
+new Chart(document.getElementById('ch-return'),{
+  type:'bar',
+  data:{
+    labels:['Warrant-only individuals\n(within 2025)','General BAR population\n(within 2025)'],
+    datasets:[
+      {label:'Returned',data:[43.7,20.0],backgroundColor:[R,M],borderRadius:4},
+      {label:'Did not return',data:[56.3,80.0],backgroundColor:['rgba(139,42,42,.2)','rgba(46,92,63,.2)'],borderRadius:4}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10}}}},
+    scales:{x:{grid:{display:false},ticks:{font:{size:10}}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10},callback:v=>v+'%'},max:100}}}
+});
+
+// Agency bookings
+new Chart(document.getElementById('ch-agency'),{
+  type:'bar',
+  data:{
+    labels:['BPD','WCSO','Lummi PD','Washington State Patrol (WSP)','Ferndale PD','Lynden PD','Blaine PD','Everson PD','Other'],
+    datasets:[{data:[2163,1353,319,367,162,123,137,44,75],
+      backgroundColor:[K,S,P,N,M,M,M,M,'#ccc'],borderRadius:3}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+    scales:{x:{grid:{display:false},ticks:{font:{size:10}}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10}}}}}
+});
+
+// Agency charge category comparison
+new Chart(document.getElementById('ch-agency-compare'),{
+  type:'bar',
+  data:{
+    labels:['Warrant/Admin','DUI','DV/Protection','Violent Felony','Other Felony','Drug Poss.','Misdemeanor'],
+    datasets:[
+      {label:'BPD (% of BPD bookings)',data:[34,28,13,5,6,5,9],backgroundColor:K+'cc',borderRadius:2},
+      {label:'WCSO (% of WCSO bookings)',data:[26,18,17,12,10,5,12],backgroundColor:S+'cc',borderRadius:2}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10}}}},
+    scales:{x:{grid:{display:false},ticks:{font:{size:10}}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10},callback:v=>v+'%'}}}}
+});
+</script>
+<div style="background:#f6f2ea;border-top:2px solid #d1963c;padding:14px 36px;font-size:.72rem;color:#58585a;line-height:1.7;text-align:center;">
+  <strong style="color:#231f20;">⚠ Beta Project</strong>, This data initiative is under active development. Figures, methodology, and content are subject to revision. If you notice an error, have additional data, or want to flag an omission, please email <a href="mailto:info@chuckanuthealthfoundation.org" style="color:#c07c18;font-weight:600;">info@chuckanuthealthfoundation.org</a>. We are grateful for corrections.
+</div>
+</body>
+</html>

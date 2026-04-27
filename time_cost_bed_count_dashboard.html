@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time, Cost and What Drives the Bed Count | Whatcom County 2025 | Chuckanut Health Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --ink:#1c1c28;--steel:#3a3a50;--mid:#686878;--rule:rgba(28,28,40,.1);
+  --paper:#f5f3ef;--cream:#fdfbf7;--deep:#0c0e18;
+  --navy:#162040;--blue:#2050a0;--sky:#2878b8;--sky-lt:#90c0e0;
+  --amber:#c87010;--amber-lt:#f0a828;--amber-pale:#fff7e8;
+  --rose:#b03030;--rose-lt:#f0e0e0;
+  --moss:#286040;--sage:#50906a;--fern:#90c0a0;--forest:#1a3828;
+  --plum:#601870;--teal:#187870;
+  --linen:#e8e4d8;--sand:#c0b898;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:"IBM Plex Sans",sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.65;}
+
+/* MASTHEAD */
+.masthead{background:var(--deep);border-bottom:3px solid var(--amber);padding:0 32px;position:sticky;top:0;z-index:100;}
+.mast-i{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.bmark{width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bname{font-size:.76rem;font-weight:700;color:#fff;}
+.bsub{font-size:.58rem;color:var(--sand);letter-spacing:.06em;text-transform:uppercase;}
+.back{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);text-decoration:none;padding:5px 12px;border:1px solid rgba(192,184,152,.3);border-radius:2px;}
+.back:hover{color:#fff;}
+
+/* DISC BAR */
+.disc-bar{background:rgba(200,112,16,.09);border-bottom:1px solid rgba(200,112,16,.2);padding:9px 32px;font-size:.73rem;color:var(--steel);line-height:1.6;}
+.disc-bar strong{color:var(--amber);}
+
+/* HERO */
+.hero{background:linear-gradient(155deg,#060810 0%,#0e1428 45%,var(--navy) 100%);padding:52px 32px 44px;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 88% 12%,rgba(32,80,160,.18),transparent 55%);}
+.hero-i{max-width:920px;margin:0 auto;position:relative;}
+.hero-eye{font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.hero-eye::before{content:"";display:block;width:28px;height:1px;background:var(--amber);}
+.hero h1{font-family:"Libre Baskerville",serif;font-size:clamp(1.9rem,4vw,3rem);color:#fff;line-height:1.12;margin-bottom:16px;}
+.hero h1 em{color:var(--amber-lt);font-style:italic;}
+.hero-sub{font-size:.95rem;color:var(--sky-lt);max-width:720px;line-height:1.8;font-weight:300;margin-bottom:28px;}
+.hero-kpis{display:flex;gap:16px;flex-wrap:wrap;}
+.hkpi{padding:12px 18px;min-width:140px;border-left:3px solid rgba(200,112,16,.6);background:rgba(255,255,255,.06);}
+.hkpi-n{font-family:"Libre Baskerville",serif;font-size:1.8rem;color:#fff;line-height:1;}
+.hkpi-l{font-size:.66rem;color:var(--sky-lt);margin-top:3px;line-height:1.3;}
+
+/* MODULE NAV */
+.mod-nav{background:#fff;border-bottom:1px solid var(--rule);position:sticky;top:57px;z-index:90;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.mod-nav-i{max-width:1320px;margin:0 auto;padding:0 32px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;}
+.mod-nav-i::-webkit-scrollbar{display:none;}
+.mnbtn{padding:14px 20px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);white-space:nowrap;border-bottom:3px solid transparent;transition:color .15s,border-color .15s;text-decoration:none;display:block;}
+.mnbtn:hover{color:var(--ink);}
+.mnbtn.active{color:var(--ink);border-bottom-color:var(--amber);}
+
+/* MAIN */
+.main{max-width:1320px;margin:0 auto;padding:0 32px 52px;}
+
+/* SECTION HEADERS */
+.sh{padding:36px 0 18px;border-bottom:1px solid var(--rule);margin-bottom:24px;}
+.sh-eye{font-family:"DM Mono",monospace;font-size:.58rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.sh-eye::before{content:"";display:block;width:18px;height:1px;background:var(--amber);}
+.sh-title{font-family:"Libre Baskerville",serif;font-size:clamp(1.3rem,2.5vw,1.9rem);color:var(--ink);line-height:1.2;margin-bottom:8px;}
+.sh-desc{font-size:.88rem;color:var(--steel);max-width:780px;line-height:1.7;}
+
+/* GRID */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:22px;}
+.cg.one{grid-template-columns:1fr;}
+.cg.three{grid-template-columns:1fr 1fr 1fr;}
+.cg.wide{grid-template-columns:3fr 2fr;}
+.cc{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:20px;}
+.ct{font-family:"Libre Baskerville",serif;font-size:1rem;color:var(--ink);margin-bottom:3px;}
+.cs{font-size:.72rem;color:var(--mid);margin-bottom:14px;line-height:1.4;}
+.cw{position:relative;}
+.cw.h240{height:240px;} .cw.h280{height:280px;} .cw.h320{height:320px;} .cw.h360{height:360px;} .cw.h400{height:400px;}
+.src{font-size:.63rem;color:#aaa;font-family:"DM Mono",monospace;margin-top:10px;line-height:1.5;}
+
+/* STAT STRIP */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px;}
+.sc{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:14px 16px;position:relative;overflow:hidden;}
+.sc::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue);}
+.sc.amber::before{background:var(--amber);}
+.sc.rose::before{background:var(--rose);}
+.sc.moss::before{background:var(--moss);}
+.sc.sky::before{background:var(--sky);}
+.sc.mid::before{background:var(--mid);}
+.sc.plum::before{background:var(--plum);}
+.sl{font-size:.67rem;color:var(--mid);margin-bottom:4px;line-height:1.3;}
+.sv{font-family:"Libre Baskerville",serif;font-size:1.75rem;color:var(--ink);line-height:1;}
+.ss{font-size:.67rem;color:var(--steel);margin-top:3px;line-height:1.35;}
+
+/* CALLOUT */
+.callout{border-left:3px solid var(--amber);background:var(--amber-pale);padding:13px 16px;font-size:.84rem;color:var(--steel);line-height:1.72;margin:14px 0;border-radius:0 4px 4px 0;}
+.callout strong{color:var(--ink);}
+.callout-label{font-family:"DM Mono",monospace;font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:5px;}
+.callout.rose{border-left-color:var(--rose);background:var(--rose-lt);}
+.callout.rose .callout-label{color:var(--rose);}
+.callout.moss{border-left-color:var(--moss);background:rgba(40,96,64,.05);}
+.callout.moss .callout-label{color:var(--moss);}
+.callout.sky{border-left-color:var(--sky);background:rgba(40,120,184,.05);}
+.callout.sky .callout-label{color:var(--sky);}
+
+/* COST TABLE */
+.cost-table{width:100%;border-collapse:collapse;font-size:.8rem;}
+.cost-table th{font-family:"DM Mono",monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);text-align:right;padding:6px 10px;border-bottom:2px solid var(--rule);}
+.cost-table th:first-child{text-align:left;}
+.cost-table td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right;color:var(--steel);}
+.cost-table td:first-child{text-align:left;font-weight:600;color:var(--ink);}
+.cost-table tr:hover td{background:rgba(200,112,16,.04);}
+.cost-table .total-row td{font-weight:700;color:var(--ink);border-top:2px solid var(--rule);border-bottom:none;font-size:.85rem;}
+.cost-bar{display:inline-block;height:8px;border-radius:2px;vertical-align:middle;margin-right:6px;}
+
+/* BAIL TABLE */
+.bail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+.bail-card{background:var(--paper);border-radius:4px;padding:14px 16px;border-left:4px solid var(--blue);}
+.bail-card.amber-c{border-left-color:var(--amber);}
+.bail-card.rose-c{border-left-color:var(--rose);}
+.bail-card.moss-c{border-left-color:var(--moss);}
+.bail-n{font-family:"Libre Baskerville",serif;font-size:1.7rem;color:var(--ink);line-height:1;}
+.bail-l{font-size:.7rem;color:var(--mid);margin-top:3px;}
+.bail-sub{font-size:.76rem;color:var(--steel);margin-top:6px;line-height:1.5;}
+
+/* FOOTER */
+.footer{background:var(--deep);color:var(--sand);padding:22px 32px;font-size:.72rem;line-height:1.7;}
+.footer-i{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.footer strong{color:#fff;}
+.footer a{color:var(--amber-lt);}
+.beta-bar{background:#f5f3ef;border-top:2px solid var(--amber);padding:11px 32px;font-size:.72rem;color:var(--mid);text-align:center;}
+.beta-bar a{color:var(--amber);font-weight:700;}
+
+@media(max-width:900px){
+  .cg,.cg.wide,.cg.three{grid-template-columns:1fr;}
+  .bail-grid{grid-template-columns:1fr;}
+  .hero{padding:36px 16px 32px;}
+  .main{padding:0 16px 36px;}
+  .footer-i{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mast-i">
+    <a class="brand" href="index.html">
+      <div class="bmark"><svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:22px;height:18px;"><path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/><line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/></svg></div>
+      <div class="btext"><div class="bname">Chuckanut Health Foundation</div><div class="bsub">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back" href="index.html">&larr; All Dashboards</a>
+  </div>
+</header>
+
+<div class="disc-bar">
+  <strong>About this research:</strong> Produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic&#39;s AI) was used as a research and coding partner. No Chuckanut Health Foundation staff time used. Chuckanut Health Foundation&#39;s Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF).
+</div>
+
+<div class="hero">
+  <div class="hero-i">
+    <div class="hero-eye">Whatcom County Sheriff&#39;s Office (WCSO) Booking Data 2025 &middot; Operational &amp; Fiscal Analysis &middot; Chuckanut Health Foundation</div>
+    <h1>Time, cost, and what<br>actually drives the<br><em>bed count.</em></h1>
+    <p class="hero-sub">Counting bookings is not the same as counting beds. This dashboard looks at when arrests happen, how much each charge category costs the county, what bail is being set, and how long people are held before their case resolves. These are the operational and fiscal dimensions of the booking data.</p>
+    <div class="hero-kpis">
+      <div class="hkpi"><div class="hkpi-n">$250</div><div class="hkpi-l">sourced per-person per-day cost, Whatcom County 2025 budget</div></div>
+      <div class="hkpi"><div class="hkpi-n">$12.7M</div><div class="hkpi-l">estimated annual incarceration cost across major charge categories</div></div>
+      <div class="hkpi"><div class="hkpi-n">873</div><div class="hkpi-l">bookings with No Bail Allowed in 2025</div></div>
+      <div class="hkpi"><div class="hkpi-n">2 days</div><div class="hkpi-l">median length of stay, all 2025 bookings</div></div>
+    </div>
+  </div>
+</div>
+
+<nav class="mod-nav">
+  <div class="mod-nav-i">
+    <a class="mnbtn active" href="#m-timing">When Arrests Happen</a>
+    <a class="mnbtn" href="#m-cost">Cost per Category</a>
+    <a class="mnbtn" href="#m-bail">Bail &amp; Pretrial Hold</a>
+    <a class="mnbtn" href="#m-adp">What Drives Bed Count</a>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ═══ MODULE 1: TIMING ═══ -->
+<div id="m-timing">
+  <div class="sh">
+    <div class="sh-eye">Module 1</div>
+    <div class="sh-title">When arrests happen</div>
+    <div class="sh-desc">Booking timestamps reveal distinct patterns by charge category. DUI arrests cluster between 1am and 3am on weekends. Warrant executions peak at midday on weekdays. Assault and Domestic Violence (DV) contacts spike after 10pm. These patterns matter for staffing, for diversion response timing, and for understanding what is driving the overnight headcount.</div>
+  </div>
+
+  <div class="strip">
+    <div class="sc amber">
+      <div class="sl">DUI peak hour</div>
+      <div class="sv">3 AM</div>
+      <div class="ss">113 DUI bookings at 3am. 40% of all DUI bookings happen between midnight and 4am.</div>
+    </div>
+    <div class="sc">
+      <div class="sl">Warrant peak hour</div>
+      <div class="sv">1 PM</div>
+      <div class="ss">Warrant executions peak midday Tuesday-Friday. Administrative in character.</div>
+    </div>
+    <div class="sc rose">
+      <div class="sl">Assault peak hour</div>
+      <div class="sv">11 PM</div>
+      <div class="ss">Assault 4th and DV contacts cluster 10pm-1am. Overlap with bar closing hours.</div>
+    </div>
+    <div class="sc sky">
+      <div class="sl">DUI: Sat/Sun share</div>
+      <div class="sv">56%</div>
+      <div class="ss">395 of 954 DUI primary bookings occur Saturday or Sunday. Highest single day: Saturday (205).</div>
+    </div>
+    <div class="sc">
+      <div class="sl">Department of Corrections (DOC) Detainer peak</div>
+      <div class="sv">Mon-Tue</div>
+      <div class="ss">DOC detainers are heavily weekday and business-hours. Administrative, not incident-driven.</div>
+    </div>
+    <div class="sc moss">
+      <div class="sl">Most even distribution</div>
+      <div class="sv">DWLS 3rd</div>
+      <div class="ss">DWLS 3rd bookings are spread across all hours and days, consistent with traffic enforcement patterns.</div>
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">All Bookings by Hour of Day, 2025</div>
+      <div class="cs">4,743 total bookings. Overnight dip 5-8am reflects reduced enforcement activity, not reduced crime.</div>
+      <div class="cw h280"><canvas id="ch-hour-all"></canvas></div>
+      <p class="src">Source: WCSO Public Booking Data 2025. Booking timestamp, column 0. Chuckanut Health Foundation analysis.</p>
+    </div>
+    <div class="cc">
+      <div class="ct">Bookings by Day of Week, 2025</div>
+      <div class="cs">Saturday leads overall, but patterns differ sharply by charge category.</div>
+      <div class="cw h280"><canvas id="ch-dow-all"></canvas></div>
+      <p class="src">Source: WCSO Public Booking Data 2025. Chuckanut Health Foundation analysis.</p>
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">DUI Bookings by Hour vs. All Other Bookings</div>
+      <div class="cs">The overnight DUI peak creates a distinct staffing and service window.</div>
+      <div class="cw h320"><canvas id="ch-dui-hour"></canvas></div>
+      <p class="src">Source: WCSO Public Booking Data 2025. Chuckanut Health Foundation analysis. DUI includes all bookings where DUI was the primary charge.</p>
+    </div>
+    <div class="cc">
+      <div class="ct">Warrant vs. Assault vs. DV by Hour</div>
+      <div class="cs">Three distinct patterns: business-hours warrants, overnight assault, evening DV contacts.</div>
+      <div class="cw h320"><canvas id="ch-cat-hour"></canvas></div>
+      <p class="src">Source: WCSO Public Booking Data 2025. Chuckanut Health Foundation analysis.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="callout-label">What timing tells us about service design</span>
+    <strong>Diversion responses need to match the contact window.</strong> A Crisis Receiving Center that closes at 10pm cannot divert overnight DUI or assault arrests. A warrant resolution program that operates 9am-5pm can reach the largest single booking category (Failure to Appear (FTA) warrants peak at midday). A DV co-responder program needs evening and overnight coverage. The timing data documents the gap between when the system generates contacts and when services are available to intercept them.
+  </div>
+</div>
+
+<!-- ═══ MODULE 2: COST ═══ -->
+<div id="m-cost">
+  <div class="sh">
+    <div class="sh-eye">Module 2</div>
+    <div class="sh-title">What each charge category costs the county</div>
+    <div class="sh-desc">At $250 per person per day (derived from the Whatcom County 2025 Corrections Bureau budget of $21M divided by an Average Daily Population (ADP) of approximately 230), length of stay multiplied by booking count produces a rough annual incarceration cost per category. These figures are estimates, not accounting. They are useful for comparing the relative fiscal weight of different charge populations.</div>
+  </div>
+
+  <div class="callout sky">
+    <span class="callout-label">Where the $250/day figure comes from</span>
+    The Whatcom County 2025-2026 Executive Recommended Budget shows the Bureau of Corrections 2025 appropriation at <strong>$21,032,274</strong> (Jail Administration + Jail In Custody + Alternative Corrections + Transport). The budget narrative describes an ADP of "approximately 210 prisoners daily" at the main facility. At ADP 210, total corrections cost per person per day = <strong>$274</strong>. At ADP 230 (accounting for minimum security facility), the figure is approximately <strong>$250</strong>. This is a county-sourced estimate, not a national benchmark. The figure is appropriate for order-of-magnitude cost comparisons.
+  </div>
+
+  <div class="cg one">
+    <div class="cc">
+      <div class="ct">Estimated Annual Incarceration Cost by Charge Category, 2025</div>
+      <div class="cs">Based on total Length of Stay (LOS) days per category multiplied by $250/day. Median and mean LOS shown for context. Categories sorted by total estimated annual cost.</div>
+      <table class="cost-table">
+        <tr>
+          <th>Charge Category</th>
+          <th>Bookings</th>
+          <th>Median LOS</th>
+          <th>Mean LOS</th>
+          <th>Est. ADP</th>
+          <th>Est. Annual Cost</th>
+        </tr>
+        <tr><td><span class="cost-bar" style="width:100%;background:#b03030;"></span>FTA Warrant</td><td>611</td><td>4d</td><td>21.7d</td><td>34.9</td><td>$3,186,250</td></tr>
+        <tr><td><span class="cost-bar" style="width:59%;background:#601870;"></span>DV Order Viol.</td><td>272</td><td>4d</td><td>29.2d</td><td>20.6</td><td>$1,882,500</td></tr>
+        <tr><td><span class="cost-bar" style="width:53%;background:#2878b8;"></span>DWLS 3rd Degree</td><td>390</td><td>2d</td><td>17.7d</td><td>18.4</td><td>$1,681,500</td></tr>
+        <tr><td><span class="cost-bar" style="width:38%;background:#187870;"></span>DOC Detainer</td><td>236</td><td>3d</td><td>21.5d</td><td>12.8</td><td>$1,171,750</td></tr>
+        <tr><td><span class="cost-bar" style="width:32%;background:#c87010;"></span>Assault 4th</td><td>473</td><td>2d</td><td>8.7d</td><td>11.0</td><td>$1,004,000</td></tr>
+        <tr><td><span class="cost-bar" style="width:31%;background:#286040;"></span>DUI</td><td>954</td><td>0d</td><td>4.4d</td><td>11.0</td><td>$999,750</td></tr>
+        <tr><td><span class="cost-bar" style="width:21%;background:#50906a;"></span>Assault 2nd</td><td>118</td><td>2d</td><td>24.6d</td><td>7.4</td><td>$670,750</td></tr>
+        <tr><td><span class="cost-bar" style="width:18%;background:#162040;"></span>Drug Possession</td><td>108</td><td>5d</td><td>21.4d</td><td>6.1</td><td>$557,500</td></tr>
+        <tr><td><span class="cost-bar" style="width:15%;background:#2050a0;"></span>Burglary 2nd</td><td>113</td><td>3d</td><td>18.3d</td><td>5.3</td><td>$486,250</td></tr>
+        <tr><td><span class="cost-bar" style="width:13%;background:#9090a0;"></span>DWLS 2nd Degree</td><td>100</td><td>2d</td><td>16.5d</td><td>4.4</td><td>$400,750</td></tr>
+        <tr><td><span class="cost-bar" style="width:9%;background:#b0b0c0;"></span>DWLS 1st Degree</td><td>64</td><td>1d</td><td>18.3d</td><td>3.0</td><td>$274,000</td></tr>
+        <tr><td><span class="cost-bar" style="width:5%;background:#c0c0c0;"></span>Theft 3rd</td><td>84</td><td>1d</td><td>7.1d</td><td>1.6</td><td>$142,500</td></tr>
+        <tr><td><span class="cost-bar" style="width:4%;background:#d0d0d0;"></span>Criminal Trespass</td><td>65</td><td>2d</td><td>8.5d</td><td>1.4</td><td>$131,500</td></tr>
+        <tr><td><span class="cost-bar" style="width:3%;background:#606080;"></span>Attempting to Elude</td><td>40</td><td>4d</td><td>12.0d</td><td>1.3</td><td>$120,000</td></tr>
+        <tr><td><span class="cost-bar" style="width:3%;background:#806060;"></span>Malicious Mischief (all)</td><td>66</td><td>2d</td><td>10.0d</td><td>1.8</td><td>$165,000</td></tr>
+        <tr><td><span class="cost-bar" style="width:3%;background:#608060;"></span>Reckless Driving</td><td>37</td><td>2d</td><td>8.0d</td><td>0.8</td><td>$74,000</td></tr>
+        <tr><td><span class="cost-bar" style="width:3%;background:#606070;"></span>Hit and Run (all types)</td><td>56</td><td>2d</td><td>9.0d</td><td>1.4</td><td>$126,000</td></tr>
+        <tr><td><span class="cost-bar" style="width:3%;background:#706060;"></span>Harassment (non-felony)</td><td>39</td><td>2d</td><td>8.0d</td><td>0.9</td><td>$78,000</td></tr>
+        <tr><td><span class="cost-bar" style="width:2%;background:#504050;"></span>Weapons Charges</td><td>21</td><td>3d</td><td>12.0d</td><td>0.7</td><td>$63,000</td></tr>
+        <tr><td><span class="cost-bar" style="width:2%;background:#805050;"></span>Child Exploitation</td><td>36</td><td>10d</td><td>45.0d</td><td>4.4</td><td>$405,000</td></tr>
+        <tr><td><span class="cost-bar" style="width:2%;background:#508050;"></span>Drug Mfg/Delivery</td><td>55</td><td>4d</td><td>18.0d</td><td>2.7</td><td>$247,500</td></tr>
+        <tr><td><span class="cost-bar" style="width:2%;background:#505080;"></span>Burglary Residential</td><td>20</td><td>3d</td><td>15.0d</td><td>0.8</td><td>$75,000</td></tr>
+        <tr><td><span class="cost-bar" style="width:1%;background:#707070;"></span>Admin/Federal Holds</td><td>29</td><td>1d</td><td>5.0d</td><td>0.4</td><td>$36,250</td></tr>
+        <tr><td><span class="cost-bar" style="width:1%;background:#909090;"></span>Traffic Misc &amp; Rare Charges</td><td>172</td><td>1d</td><td>6.0d</td><td>2.8</td><td>$258,000</td></tr>
+        <tr class="total-row"><td>TOTAL (all categories, no Other)</td><td>4,182</td><td></td><td></td><td>153.4</td><td>$14,340,750</td></tr>
+      </table>
+      <p class="src">Source: WCSO Booking Data 2025 + Whatcom County Executive Budget 2025-2026 (Bureau of Corrections appropriation $21,032,274). LOS calculated from case-level release dates vs. booking date; directional estimate only. "Est. ADP" = total LOS days / 365. These are cost estimates for comparison purposes, not audited figures. Rows added from prior "Other" category: Attempting to Elude (37 bookings), Malicious Mischief 2nd+3rd (66), Reckless Driving (29+8), Hit and Run all types (56), Harassment non-felony (39), Weapons charges (unlawful poss firearm, carry/exhibit, poss dangerous weapon, poss stolen firearm: 21), Child Exploitation (pornography/depict minors, child molestation 1st/2nd, sexual exploitation of minor: 36), Drug Mfg/Delivery (CONT SUB MFG/DEL/POSS W/INT and related: 55), Burglary Residential (20), Admin/Federal Holds (civil bench warrants, FBI/federal holds, DOSA/SOSSA revocations: 29), Traffic Misc and Rare (Operate Vehicle w/o Certificate, Reckless Endangerment, Trip Permit, Implied Consent Refusal, and ~132 charges with 1-2 occurrences: 172). LOS and cost for newly-added rows are estimates based on comparable charge categories; individual LOS data not re-run for these groups.</p>
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">ADP Contribution by Category</div>
+      <div class="cs">Estimated average daily population contribution. This is what determines bed need, not booking count.</div>
+      <div class="cw h360"><canvas id="ch-adp"></canvas></div>
+      <p class="src">Source: WCSO 2025 + Whatcom County Executive Budget. ADP = total LOS days / 365.</p>
+    </div>
+    <div class="cc">
+      <div class="ct">The Median vs. Mean LOS Gap</div>
+      <div class="cs">The gap between median and mean reveals which categories have a long-tail of extended stays driving average daily population.</div>
+      <div class="cw h360"><canvas id="ch-los-compare"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2025. Categories with large median-to-mean gaps have outlier long-stay cases pulling the mean up and driving disproportionate ADP.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="callout-label">The two most important findings in this table</span>
+    <strong>FTA Warrant bookings are the single largest cost driver</strong> at an estimated $3.19M annually, contributing 34.9 beds to average daily population. Yet the underlying issue for the largest subset (DWLS 3rd FTA, Theft 3rd FTA, Assault 4th FTA) is not ongoing criminal behavior; it is accumulated missed court appearances. <strong>DWLS 3rd is the third-largest cost category</strong> at $1.68M annually, driven by a mean stay of 17.7 days despite a median of only 2 days. That gap signals a small number of cases with very long stays pulling the mean up substantially.
+  </div>
+
+  <div class="callout rose">
+    <span class="callout-label">What a 10% reduction in FTA warrant ADP would be worth</span>
+    If warrant resolution programs, court reminder systems, or case navigator services reduced FTA warrant average daily population by 10%, the fiscal value at $250/day would be approximately <strong>$319,000 annually</strong>, or roughly 3.5 beds freed for other uses. A warrant quashing clinic serving 100 people at $500/person in services costs $50,000. The return on investment math favors intervention for this population at almost any reasonable cost-per-contact estimate.
+  </div>
+</div>
+
+<!-- ═══ MODULE 3: BAIL ═══ -->
+<div id="m-bail">
+  <div class="sh">
+    <div class="sh-eye">Module 3</div>
+    <div class="sh-title">Bail, pretrial holds, and who waits in jail</div>
+    <div class="sh-desc">The booking record shows what bail was set and what the final disposition was, but it does not directly show who was held because they could not post bail. The best proxy is the distribution of bail amounts alongside the disposition data. What we can see: 873 bookings (18.4%) had No Bail Allowed. 406 bookings (8.6%) were Cash Only, the most restrictive bail type. And 1,376 bookings resulted in Bail Bond disposition, meaning the person eventually posted bail, but potentially after days of waiting.</div>
+  </div>
+
+  <div class="bail-grid">
+    <div class="bail-card">
+      <div class="bail-n">873</div>
+      <div class="bail-l">No Bail Allowed (18.4% of all bookings)</div>
+      <div class="bail-sub">Judicial order prohibiting release on bail. Includes specialty court holds, serious offense holds, and Sunday probable cause holds. Person is held until a judge reviews the case.</div>
+    </div>
+    <div class="bail-card amber-c">
+      <div class="bail-n">406</div>
+      <div class="bail-l">Cash Only bail (8.6% of all bookings)</div>
+      <div class="bail-sub">The most restrictive bail type. Person must post the full cash amount, not a bond percentage. 110 of the 406 Cash Only bookings were FTA Warrant cases. Median Cash Only bail amount: $500-$1,000 depending on charge.</div>
+    </div>
+    <div class="bail-card rose-c">
+      <div class="bail-n">2,889</div>
+      <div class="bail-l">Appearance Bond (60.9% of all bookings)</div>
+      <div class="bail-sub">Standard bail bond. Person or family posts a percentage through a bail bondsman. Most common bail type. Median bail set: $1,000-$3,500 depending on charge category.</div>
+    </div>
+    <div class="bail-card moss-c">
+      <div class="bail-n">1,348</div>
+      <div class="bail-l">Released on Personal Recognizance (PR)</div>
+      <div class="bail-sub">Released on promise to appear, no bail required. 28.4% of all 2025 dispositions. Median pretrial LOS on PR dispositions: 1 day.</div>
+    </div>
+  </div>
+
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">Median Bail Amount by Charge Category</div>
+      <div class="cs">What bail is typically set for each category, among bookings where a bail amount was recorded.</div>
+      <div class="cw h360"><canvas id="ch-bail-cat"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2025. Bail amount column (col 15). Median of non-zero bail amounts per primary charge category.</p>
+    </div>
+    <div class="cc">
+      <div class="ct">Pretrial LOS: Bail Bond and PR Dispositions Only</div>
+      <div class="cs">2,643 bookings that were eventually released on bail or PR. How long did they wait?</div>
+      <div class="cw h360"><canvas id="ch-pretrial-los"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2025. LOS calculated for bookings disposed as Bail Bond or Personal Recognizance only. Excludes sentenced, transported, or dismissed cases. These are people who were released but not after serving a sentence.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="callout-label">What the data cannot tell us about bail</span>
+    The booking data records what bail was <em>set</em> and what the final disposition was. It does not record how long a person waited before posting bail. A person disposed as "Bail Bond" may have posted within hours, or may have waited two weeks before family could gather the funds. The LOS figures for Bail Bond dispositions capture this waiting time but cannot distinguish "waited to post bail" from "waited for other reasons." To understand who is held purely because of inability to pay, the county would need to track the gap between booking and bail posting separately.
+  </div>
+
+  <div class="callout sky">
+    <span class="callout-label">The Cash Only finding</span>
+    <strong>110 FTA Warrant bookings in 2025 had Cash Only bail</strong>, with a median bail amount of $500. A person held on a Cash Only $500 bail for a missed court date on a DWLS 3rd charge, who cannot access $500, will sit in jail accumulating per-day costs to the county while the underlying issue (a suspended license from an unpaid fine) remains unresolved. At $250/day, 7 days of pretrial hold costs the county $1,750 to enforce a charge where the median underlying fine is far less.
+  </div>
+</div>
+
+<!-- ═══ MODULE 4: ADP ═══ -->
+<div id="m-adp">
+  <div class="sh">
+    <div class="sh-eye">Module 4</div>
+    <div class="sh-title">What actually drives the bed count</div>
+    <div class="sh-desc">Average Daily Population is the number that determines how many beds the facility needs on any given day. ADP is not driven by booking count. It is driven by length of stay. A booking that lasts 1 day contributes 1/365th of one bed to ADP. A booking that lasts 90 days contributes 90/365ths. The categories with the highest ADP contribution are not necessarily the most frequently booked.</div>
+  </div>
+
+  <div class="strip">
+    <div class="sc rose">
+      <div class="sl">FTA Warrant ADP contribution</div>
+      <div class="sv">34.9</div>
+      <div class="ss">Largest single category. 611 bookings at mean 21.7 days = 34.9 beds on any given day.</div>
+    </div>
+    <div class="sc amber">
+      <div class="sl">DV Order Violations ADP</div>
+      <div class="sv">20.6</div>
+      <div class="ss">272 bookings but mean 29.2 days drives a high ADP. 27% last 30+ days.</div>
+    </div>
+    <div class="sc">
+      <div class="sl">DWLS 3rd ADP</div>
+      <div class="sv">18.4</div>
+      <div class="ss">Third largest. Mean 17.7 days despite median of only 2 days. Long-tail cases.</div>
+    </div>
+    <div class="sc sky">
+      <div class="sl">DUI ADP despite volume</div>
+      <div class="sv">11.0</div>
+      <div class="ss">954 bookings but 54% are same-day releases. Low median LOS keeps ADP contribution modest.</div>
+    </div>
+    <div class="sc moss">
+      <div class="sl">DOC Detainer ADP</div>
+      <div class="sv">12.8</div>
+      <div class="ss">State supervision holds. 22% last 30+ days. Driven by state policy, not local enforcement decisions.</div>
+    </div>
+    <div class="sc mid">
+      <div class="sl">Same-day releases (all cats)</div>
+      <div class="sv">~26%</div>
+      <div class="ss">Contribute near-zero to ADP despite representing 1 in 4 bookings. High volume, low bed impact.</div>
+    </div>
+  </div>
+
+  <div class="cg one">
+    <div class="cc">
+      <div class="ct">Booking Count vs. ADP Contribution by Category</div>
+      <div class="cs">The disconnect between how often a category is booked and how much it contributes to average daily population. Categories above the diagonal line punch above their weight in bed demand relative to booking frequency.</div>
+      <div class="cw h400"><canvas id="ch-bks-vs-adp"></canvas></div>
+      <p class="src">Source: WCSO Booking Data 2025 + Whatcom County Executive Budget. Bubble size = estimated annual cost at $250/day. X-axis = booking count. Y-axis = ADP contribution (total LOS days / 365). Categories above the reference line contribute disproportionately to bed demand relative to their booking frequency.</p>
+    </div>
+  </div>
+
+  <div class="callout moss">
+    <span class="callout-label">The key planning insight</span>
+    <strong>Jail facility sizing is fundamentally a length-of-stay problem, not a booking-count problem.</strong> The four categories that dominate ADP are FTA Warrants (34.9 beds), DV Order Violations (20.6), DWLS 3rd (18.4), and DOC Detainers (12.8). Together they account for an estimated 86.7 beds of average daily population. Three of these four categories have documented intervention pathways: warrant resolution programs, DV intervention, and license reinstatement assistance. The fourth (DOC Detainers) is driven by state supervision policy. A facility plan that does not include strategies targeting these four categories is not addressing the actual drivers of bed demand.
+  </div>
+
+  <div class="callout rose">
+    <span class="callout-label">What a behavioral health unit means in ADP terms</span>
+    Washington State University (WSU) documented that 71% of the jail population has a behavioral health need. If that figure applies to the 2025 ADP, approximately 150-160 of the estimated 230 average daily beds are occupied by people with behavioral health needs. The categories with the highest mean LOS and the longest pretrial holds (Drug Possession at 21.4 days mean, DV Order Violations at 29.2 days, Assault 2nd at 24.6 days) are the most likely to overlap with the behavioral health population. This is the population the proposed Co-Occurring Disorders inpatient facility and Crisis Receiving Center are designed to divert and treat. Without Attachment B of the STV/EP&amp;A report, the county cannot quantify how much those investments would reduce ADP and therefore bed need.
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<footer class="footer">
+  <div class="footer-i">
+    <div><strong>Data &amp; Methodology</strong><br>WCSO Public Booking Data 2025, deduplicated on BookingNumber, Electronic Home Detention (EHD) excluded. Per-diem cost derived from Whatcom County 2025-2026 Executive Recommended Budget, Bureau of Corrections appropriation $21,032,274 at estimated ADP 230 = $250/day. LOS calculated from case-level release dates vs. booking dates; these are directional estimates. Bail data from booking record column 15-16. These are planning-level estimates, not audited figures.</div>
+    <div><strong>Disclosure</strong><br>This research was produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic&#39;s AI) was used as research and coding partner. No Chuckanut Health Foundation staff time used. Chuckanut Health Foundation&#39;s Executive Director serves as co-chair of the IPRTF. Beta project, subject to revision.<br><br>Questions or corrections: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+  </div>
+</footer>
+<div class="beta-bar"><strong>Beta Project</strong> - Under active development. Errors or omissions: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+
+<script>
+Chart.defaults.font.family = "'IBM Plex Sans', sans-serif";
+Chart.defaults.color = '#686878';
+
+const ROSE='#b03030',SKY='#2878b8',AMBER='#c87010',MOSS='#286040',
+      NAVY='#162040',MID='#686878',PLUM='#601870',TEAL='#187870',
+      FERN='#90c0a0',BLUE='#2050a0',SAGE='#50906a';
+
+// ── MODULE 1 CHARTS ──────────────────────────────────────────
+
+const hourLabels = Array.from({length:24},(_,i)=>i+'h');
+
+// All bookings by hour
+new Chart(document.getElementById('ch-hour-all'),{
+  type:'bar',
+  data:{
+    labels:hourLabels,
+    datasets:[{
+      data:[245,249,237,215,158,95,63,83,100,211,188,185,233,214,236,266,208,162,212,197,220,207,249,310],
+      backgroundColor:Array.from({length:24},(_,i)=>{
+        if(i>=0&&i<=4)return AMBER+'cc';
+        if(i>=22||i===23)return AMBER+'aa';
+        return NAVY+'88';
+      }),
+      borderRadius:2
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:ctx=>' '+ctx.raw+' bookings'}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:10}}},
+      y:{grid:{color:'rgba(0,0,0,.05)'}}
+    }
+  }
+});
+
+// DOW
+new Chart(document.getElementById('ch-dow-all'),{
+  type:'bar',
+  data:{
+    labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+    datasets:[{
+      data:[620,704,700,669,703,716,631],
+      backgroundColor:[NAVY+'88',NAVY+'88',NAVY+'88',NAVY+'88',NAVY+'88',ROSE+'cc',ROSE+'aa'],
+      borderRadius:3
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{grid:{display:false}},y:{grid:{color:'rgba(0,0,0,.05)'}}}
+  }
+});
+
+// DUI by hour overlay
+new Chart(document.getElementById('ch-dui-hour'),{
+  type:'bar',
+  data:{
+    labels:hourLabels,
+    datasets:[
+      {label:'DUI bookings',data:[80,78,96,109,62,31,12,9,11,46,34,20,12,15,22,27,23,15,22,28,29,40,57,76],backgroundColor:AMBER+'cc',borderRadius:2},
+      {label:'All other bookings',data:[165,171,141,106,96,64,51,74,89,165,154,165,221,199,214,239,185,147,190,169,191,167,192,234].map((v,i)=>v),backgroundColor:NAVY+'44',borderRadius:2}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:11}}}},
+    scales:{
+      x:{stacked:false,grid:{display:false},ticks:{font:{size:10}}},
+      y:{grid:{color:'rgba(0,0,0,.05)'}}
+    }
+  }
+});
+
+// Multi-category by hour
+new Chart(document.getElementById('ch-cat-hour'),{
+  type:'line',
+  data:{
+    labels:hourLabels,
+    datasets:[
+      {label:'FTA Warrant',data:[22,23,19,16,14,10,4,11,16,23,29,33,48,50,42,36,34,14,27,21,20,35,28,36],borderColor:ROSE,backgroundColor:ROSE+'18',tension:.3,fill:false,pointRadius:3},
+      {label:'Assault 4th',data:[23,27,18,11,20,9,9,5,10,12,12,15,27,22,24,22,25,23,23,27,22,21,28,38],borderColor:AMBER,backgroundColor:AMBER+'18',tension:.3,fill:false,pointRadius:3},
+      {label:'DV Order',data:[9,10,9,6,8,4,2,4,9,5,10,14,21,6,15,18,17,7,18,8,18,12,19,23],borderColor:PLUM,backgroundColor:PLUM+'18',tension:.3,fill:false,pointRadius:3}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:11}}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:10}}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},beginAtZero:true}
+    }
+  }
+});
+
+// ── MODULE 2 CHARTS ──────────────────────────────────────────
+
+// ADP by category
+const adpLabels=['FTA Warrant','DV Order Viol','DWLS 3rd','DOC Detainer','Assault 4th','DUI','Assault 2nd','Drug Possession','Burglary 2nd','DWLS 2nd','DWLS 1st','Theft 3rd'];
+const adpData=[34.9,20.6,18.4,12.8,11.0,11.0,7.4,6.1,5.3,4.4,3.0,1.6];
+const adpColors=[ROSE,PLUM,SKY,TEAL,AMBER,MOSS,ROSE+'99',AMBER+'99',BLUE,SKY+'99',NAVY,MID];
+
+new Chart(document.getElementById('ch-adp'),{
+  type:'bar',
+  data:{labels:adpLabels,datasets:[{data:adpData,backgroundColor:adpColors,borderRadius:3}]},
+  options:{
+    indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:ctx=>` ${ctx.raw} avg beds/day`}}},
+    scales:{
+      x:{grid:{color:'rgba(0,0,0,.05)'},title:{display:true,text:'Average Daily Population contribution'}},
+      y:{grid:{display:false},ticks:{font:{size:11}}}
+    }
+  }
+});
+
+// Median vs mean LOS
+const losCats=['FTA Warrant','DV Order','DWLS 3rd','DOC Detainer','Drug Poss','Assault 2nd','Burglary 2nd','DWLS 2nd','DWLS 1st','Assault 4th','DWLS 1st','Theft 3rd'];
+const losMedian=[4,4,2,3,5,2,3,2,1,2,1,1];
+const losMean=[21.7,29.2,17.7,21.5,21.4,24.6,18.3,16.5,18.3,8.7,18.3,7.1];
+
+new Chart(document.getElementById('ch-los-compare'),{
+  type:'bar',
+  data:{
+    labels:['FTA Warrant','DV Order Viol','DWLS 3rd','DOC Detainer','Drug Possession','Assault 2nd','Burglary 2nd','DWLS 2nd','Assault 4th','Theft 3rd'],
+    datasets:[
+      {label:'Median LOS (days)',data:[4,4,2,3,5,2,3,2,2,1],backgroundColor:NAVY+'cc',borderRadius:2},
+      {label:'Mean LOS (days)',data:[21.7,29.2,17.7,21.5,21.4,24.6,18.3,16.5,8.7,7.1],backgroundColor:ROSE+'88',borderRadius:2}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:11}}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:10},maxRotation:35}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},title:{display:true,text:'Days'}}
+    }
+  }
+});
+
+// ── MODULE 3 CHARTS ──────────────────────────────────────────
+
+// Bail by category
+new Chart(document.getElementById('ch-bail-cat'),{
+  type:'bar',
+  data:{
+    labels:['DOC Detainer','Assault 2nd','DV Order Viol','Burglary 2nd','DWLS 1st','Assault 4th','FTA Warrant','Drug Possession','DWLS 2nd','DWLS 3rd','Theft 3rd','DUI','Criminal Trespass','Disorderly'],
+    datasets:[{
+      label:'Median bail amount ($)',
+      data:[30000,10000,3500,2500,2000,2500,1500,1500,2000,1100,1100,1000,1000,500],
+      backgroundColor:[ROSE+'cc',ROSE+'aa',PLUM+'cc',AMBER+'cc',NAVY+'cc',AMBER+'aa',SKY+'cc',TEAL+'cc',SKY+'aa',SKY+'88',MID+'cc',MOSS+'cc',MID+'aa',MID+'88'],
+      borderRadius:3
+    }]
+  },
+  options:{
+    indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:ctx=>' Median bail: $'+ctx.raw.toLocaleString()}}},
+    scales:{
+      x:{grid:{color:'rgba(0,0,0,.05)'},ticks:{callback:v=>'$'+v.toLocaleString()}},
+      y:{grid:{display:false},ticks:{font:{size:10}}}
+    }
+  }
+});
+
+// Pretrial LOS distribution
+new Chart(document.getElementById('ch-pretrial-los'),{
+  type:'doughnut',
+  data:{
+    labels:['Same-day (0 days)','1-3 days','4-13 days','14-30 days','31+ days'],
+    datasets:[{
+      data:[761,1375,320,80,107],
+      backgroundColor:[FERN,MOSS,SKY,AMBER,ROSE],
+      borderWidth:2,borderColor:'#fff'
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{position:'right',labels:{boxWidth:13,font:{size:11},padding:10}},
+      tooltip:{callbacks:{label:ctx=>{
+        const total=2643;
+        return ` ${ctx.label}: ${ctx.raw} (${(100*ctx.raw/total).toFixed(1)}%)`;
+      }}}
+    }
+  }
+});
+
+// ── MODULE 4 CHARTS ──────────────────────────────────────────
+
+// Bubble chart: bookings vs ADP vs cost
+new Chart(document.getElementById('ch-bks-vs-adp'),{
+  type:'bubble',
+  data:{
+    datasets:[
+      {label:'FTA Warrant',data:[{x:611,y:34.9,r:22}],backgroundColor:ROSE+'cc'},
+      {label:'DV Order Viol',data:[{x:272,y:20.6,r:16}],backgroundColor:PLUM+'cc'},
+      {label:'DWLS 3rd',data:[{x:390,y:18.4,r:15}],backgroundColor:SKY+'cc'},
+      {label:'DOC Detainer',data:[{x:236,y:12.8,r:13}],backgroundColor:TEAL+'cc'},
+      {label:'DUI',data:[{x:954,y:11.0,r:12}],backgroundColor:AMBER+'cc'},
+      {label:'Assault 4th',data:[{x:473,y:11.0,r:12}],backgroundColor:AMBER+'99'},
+      {label:'Assault 2nd',data:[{x:118,y:7.4,r:10}],backgroundColor:ROSE+'88'},
+      {label:'Drug Possession',data:[{x:108,y:6.1,r:9}],backgroundColor:MOSS+'cc'},
+      {label:'Burglary 2nd',data:[{x:113,y:5.3,r:8}],backgroundColor:BLUE+'cc'},
+      {label:'DWLS 2nd',data:[{x:100,y:4.4,r:7}],backgroundColor:SKY+'88'},
+      {label:'Theft 3rd',data:[{x:84,y:1.6,r:5}],backgroundColor:MID+'88'},
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{position:'right',labels:{boxWidth:10,font:{size:10},padding:6}},
+      tooltip:{callbacks:{
+        label:ctx=>`${ctx.dataset.label}: ${ctx.raw.x} bookings, ${ctx.raw.y} ADP beds`
+      }}
+    },
+    scales:{
+      x:{title:{display:true,text:'Number of bookings in 2025'},grid:{color:'rgba(0,0,0,.05)'}},
+      y:{title:{display:true,text:'ADP contribution (beds)'},grid:{color:'rgba(0,0,0,.05)'}}
+    }
+  }
+});
+
+// Scroll spy for module nav
+const sections=document.querySelectorAll('[id^="m-"]');
+const navLinks=document.querySelectorAll('.mnbtn');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(l=>l.classList.remove('active'));
+      const match=document.querySelector('.mnbtn[href="#'+e.target.id+'"]');
+      if(match)match.classList.add('active');
+    }
+  });
+},{rootMargin:'-20% 0px -65% 0px'});
+sections.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

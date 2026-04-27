@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bellingham: The Upstream Pipeline | Chuckanut Health Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --teal:#6c8a8b; --teal-dk:#4a6364; --teal-lt:#d0dfe0;
+  --olive:#96a821; --olive-dk:#758246;
+  --amber:#d1963c; --amber-lt:#f0cfa0;
+  --near-black:#231f20; --dk-gray:#58585a; --mid-gray:#939598;
+  --paper:#f9f8f4; --cream:#f0ece2; --rule:rgba(35,31,32,.09);
+  --rose:#8b2a2a;
+  --prev:#2e5c3f; --bh:#1f5878; --just:#8b2a2a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito Sans',sans-serif;background:var(--paper);color:var(--near-black);line-height:1.65;}
+
+/* MASTHEAD */
+.mast{background:var(--teal-dk);border-bottom:3px solid var(--amber);position:sticky;top:0;z-index:100;}
+.mast-i{max-width:1320px;margin:0 auto;padding:11px 32px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.bmark{width:36px;height:36px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bmark svg{width:22px;height:22px;}
+.bname{font-size:.92rem;font-weight:800;color:#fff;line-height:1.1;}
+.bsub{font-size:.58rem;font-weight:400;letter-spacing:.13em;text-transform:uppercase;color:var(--teal-lt);}
+.back-link{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-lt);text-decoration:none;padding:4px 11px;border:1px solid rgba(208,223,224,.3);border-radius:2px;}
+.back-link:hover{color:#fff;}
+
+/* HERO */
+.hero{background:linear-gradient(148deg,#0c1a0e 0%,var(--olive-dk) 45%,var(--teal-dk) 100%);padding:52px 32px 42px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 75% 30%,rgba(150,168,33,.2),transparent 65%);}
+.hero-i{max-width:1320px;margin:0 auto;position:relative;}
+.hero-eye{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:9px;display:flex;align-items:center;gap:8px;}
+.hero-eye::before{content:'';display:inline-block;width:18px;height:1px;background:var(--amber);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3.2vw,2.8rem);line-height:1.1;color:#fff;font-weight:900;max-width:820px;margin-bottom:12px;}
+.hero h1 em{color:var(--amber-lt);font-style:italic;}
+.hero-deck{color:var(--teal-lt);font-size:.92rem;max-width:700px;line-height:1.78;margin-bottom:22px;}
+.hero-stats{display:flex;gap:0;flex-wrap:wrap;max-width:900px;border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden;}
+.hs{flex:1;min-width:110px;padding:12px 15px;border-right:1px solid rgba(255,255,255,.08);}
+.hs:last-child{border-right:none;}
+.hs-n{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:900;line-height:1;color:var(--amber);}
+.hs-l{font-size:.56rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-lt);margin-top:3px;}
+
+/* PIPELINE FLOW */
+.pipeline-flow{max-width:1320px;margin:0 auto;padding:20px 32px 0;}
+.pf-inner{display:flex;align-items:stretch;gap:0;border:1px solid var(--rule);border-radius:5px;overflow:hidden;}
+@media(max-width:700px){.pf-inner{flex-direction:column;}}
+.pf-step{flex:1;padding:14px 16px;border-right:1px solid var(--rule);position:relative;}
+.pf-step:last-child{border-right:none;}
+.pf-step.prev{background:rgba(46,92,63,.05);border-top:3px solid var(--prev);}
+.pf-step.bh{background:rgba(31,88,120,.05);border-top:3px solid var(--bh);}
+.pf-step.just{background:rgba(139,42,42,.04);border-top:3px solid var(--just);}
+.pf-label{font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;}
+.pf-step.prev .pf-label{color:var(--prev);}
+.pf-step.bh .pf-label{color:var(--bh);}
+.pf-step.just .pf-label{color:var(--just);}
+.pf-title{font-family:'Playfair Display',serif;font-size:.88rem;font-weight:700;color:var(--near-black);line-height:1.2;margin-bottom:3px;}
+.pf-sub{font-size:.72rem;color:var(--dk-gray);line-height:1.4;}
+.pf-arrow{display:flex;align-items:center;padding:0 6px;color:var(--amber);font-size:1.1rem;flex-shrink:0;}
+
+/* MAIN LAYOUT */
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px 52px;}
+
+/* SECTION HEADERS */
+.section-hdr{margin:32px 0 0;padding:16px 0 12px;border-bottom:2px solid var(--rule);}
+.sh-eyebrow{font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px;}
+.sh-eyebrow.prev{color:var(--prev);}
+.sh-eyebrow.bh{color:var(--bh);}
+.sh-eyebrow.just{color:var(--just);}
+.sh-eyebrow.budget{color:var(--amber);}
+.sh-eyebrow.ila{color:var(--teal-dk);}
+.section-hdr h2{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:900;color:var(--near-black);}
+
+/* CONTEXT BOXES */
+.context-box{background:var(--cream);border-left:4px solid var(--amber);border-radius:0 5px 5px 0;padding:16px 20px;margin:16px 0;font-size:.87rem;color:var(--dk-gray);line-height:1.75;}
+.context-box.prev{border-left-color:var(--prev);}
+.context-box.bh{border-left-color:var(--bh);}
+.context-box.just{border-left-color:var(--just);}
+.context-box strong{color:var(--near-black);}
+.context-label{font-size:.56rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;display:block;margin-bottom:6px;}
+.context-box .context-label{color:var(--amber);}
+.context-box.prev .context-label{color:var(--prev);}
+.context-box.bh .context-label{color:var(--bh);}
+.context-box.just .context-label{color:var(--just);}
+
+/* RESEARCH THREAD */
+.research{background:linear-gradient(135deg,#0d1a10,#1a2d20);border-radius:5px;padding:18px 22px;margin:16px 0;color:#fff;}
+.research-label{font-size:.56rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:6px;}
+.research p{font-size:.84rem;color:#c8dcd0;line-height:1.78;}
+.research strong{color:#fff;}
+
+/* KPI GRIDS */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin:14px 0;}
+.kpi{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;position:relative;overflow:hidden;}
+.kpi::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;}
+.kpi.prev::before{background:var(--prev);}
+.kpi.bh::before{background:var(--bh);}
+.kpi.just::before{background:var(--just);}
+.kpi.amber::before{background:var(--amber);}
+.kpi.teal::before{background:var(--teal);}
+.kpi-l{font-size:.56rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mid-gray);margin-bottom:4px;}
+.kpi-v{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:900;line-height:1;color:var(--near-black);}
+.kpi-s{font-size:.71rem;color:var(--dk-gray);margin-top:3px;line-height:1.4;}
+.kpi-tag{display:inline-block;margin-top:5px;padding:2px 7px;border-radius:2px;font-size:.6rem;font-weight:700;}
+.tag-warn{background:rgba(139,42,42,.08);color:var(--rose);}
+.tag-ok{background:rgba(46,92,63,.08);color:var(--prev);}
+.tag-note{background:rgba(31,88,120,.08);color:var(--bh);}
+
+/* CHART GRIDS */
+.cg2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;}
+@media(max-width:820px){.cg2{grid-template-columns:1fr;}}
+.cg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:14px 0;}
+@media(max-width:900px){.cg3{grid-template-columns:1fr;}}
+.cc{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:16px 18px;}
+.cc-label{font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:2px;}
+.cc-title{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--near-black);margin-bottom:2px;}
+.cc-sub{font-size:.72rem;color:var(--dk-gray);margin-bottom:10px;line-height:1.4;}
+.cw{position:relative;}.h240{height:240px;}.h200{height:200px;}.h280{height:280px;}
+.src{font-size:.62rem;color:#bbb;margin-top:6px;font-style:italic;}
+
+/* INSIGHT CALLOUTS */
+.insight{background:#fff;border:1px solid var(--rule);border-left:3px solid var(--amber);border-radius:0 4px 4px 0;padding:12px 16px;margin:12px 0;font-size:.84rem;color:var(--dk-gray);font-style:italic;line-height:1.65;}
+.insight strong{color:var(--near-black);font-style:normal;}
+
+/* COMPARISON TABLE */
+.compare-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.82rem;}
+.compare-table th{text-align:left;padding:8px 12px;background:var(--teal-dk);color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.compare-table th:first-child{border-radius:4px 0 0 0;}
+.compare-table th:last-child{border-radius:0 4px 0 0;}
+.compare-table td{padding:9px 12px;border-bottom:1px solid var(--rule);}
+.compare-table tr:last-child td{border-bottom:none;}
+.compare-table tr:hover td{background:var(--cream);}
+.compare-table td.num{text-align:right;font-family:'Playfair Display',serif;font-weight:700;font-size:.92rem;}
+.compare-table .highlight{background:rgba(108,138,139,.06);}
+
+/* BUDGET VISUAL */
+.budget-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:14px 0;}
+@media(max-width:820px){.budget-cols{grid-template-columns:1fr;}}
+.budget-col{border-radius:5px;padding:16px 18px;border:1px solid;}
+.budget-col.prev{background:rgba(46,92,63,.05);border-color:rgba(46,92,63,.2);}
+.budget-col.bh{background:rgba(31,88,120,.05);border-color:rgba(31,88,120,.2);}
+.budget-col.just{background:rgba(139,42,42,.04);border-color:rgba(139,42,42,.15);}
+.bc-label{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+.budget-col.prev .bc-label{color:var(--prev);}
+.budget-col.bh .bc-label{color:var(--bh);}
+.budget-col.just .bc-label{color:var(--rose);}
+.bc-row{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid rgba(35,31,32,.07);}
+.bc-row:last-child{border-bottom:none;}
+.bc-name{font-size:.78rem;color:var(--dk-gray);}
+.bc-val{font-size:.82rem;font-weight:700;color:var(--near-black);}
+.bc-note{font-size:.68rem;color:var(--mid-gray);font-style:italic;}
+
+/* Interlocal Agreement (ILA) SCHEDULE */
+.ila-schedule{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:14px 0;}
+@media(max-width:700px){.ila-schedule{grid-template-columns:1fr;}}
+.ila-cell{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:14px 16px;text-align:center;}
+.ila-period{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid-gray);margin-bottom:4px;}
+.ila-pct{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;line-height:1;color:var(--teal-dk);}
+.ila-desc{font-size:.75rem;color:var(--dk-gray);margin-top:4px;line-height:1.4;}
+
+/* ARROW DIVIDER */
+.arrow-div{text-align:center;padding:10px 0;font-size:1.4rem;color:var(--amber);}
+
+/* DATA PHILOSOPHY BOX */
+.philosophy{background:linear-gradient(135deg,#0d1a10,#162535);border-radius:5px;padding:20px 26px;margin:18px 32px 0;color:#fff;max-width:1320px;margin-left:auto;margin-right:auto;}
+.philosophy-inner{max-width:1320px;margin:0 auto;}
+.phil-label{font-size:.56rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:8px;}
+.phil-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:#fff;font-weight:700;margin-bottom:10px;line-height:1.3;}
+.phil-body{font-size:.83rem;color:#c8dcd0;line-height:1.8;}
+.phil-body strong{color:#fff;}
+.phil-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px;}
+@media(max-width:700px){.phil-cols{grid-template-columns:1fr;}}
+.phil-col{background:rgba(255,255,255,.07);border-radius:4px;padding:12px 14px;}
+.phil-col-label{font-size:.56rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:5px;}
+.phil-col-text{font-size:.78rem;color:#c0d8cc;line-height:1.65;}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-i">
+    <a class="brand" href="index.html">
+      <div class="bmark">
+        <svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/>
+          <line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".5"/>
+        </svg>
+      </div>
+      <div><div class="bname">Chuckanut Health Foundation</div><div class="bsub">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back-link" href="index.html">← All Dashboards</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-i">
+    <div class="hero-eye">Prevention · Behavioral Health · Justice · April 2026</div>
+    <h1>Bellingham: <em>Community Conditions &amp; Justice Data</em></h1>
+    <p class="hero-deck">This dashboard assembles community-condition indicators for Bellingham, Asset Limited, Income Constrained, Employed (ALICE) economic hardship, kindergarten readiness, literacy, graduation, youth mental health, school discipline, alongside justice-system data: booking composition, crime trends, and the ILA budget framework. Published research documents associations between many of these indicators; readers can examine the data and reach their own conclusions about the relationships.</p>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-n">60%</div><div class="hs-l">Households below ALICE threshold</div></div>
+      <div class="hs"><div class="hs-n">40.9%</div><div class="hs-l">3rd graders reading proficiently</div></div>
+      <div class="hs"><div class="hs-n">29%</div><div class="hs-l">10th graders with persistent depression</div></div>
+      <div class="hs"><div class="hs-n">2,168</div><div class="hs-l">Jail bookings 2025 · 44% of county</div></div>
+      <div class="hs"><div class="hs-n">$50.6M</div><div class="hs-l">City police budget FY2026 proposed</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PIPELINE FLOW DIAGRAM -->
+<div class="pipeline-flow">
+  <div class="pf-inner">
+    <div class="pf-step prev">
+      <div class="pf-label">Prevention</div>
+      <div class="pf-title">Economic Hardship</div>
+      <div class="pf-sub">60% of households cannot afford basic necessities. Financial instability is the first link in the chain.</div>
+    </div>
+    <div class="pf-arrow">→</div>
+    <div class="pf-step prev">
+      <div class="pf-label">Prevention</div>
+      <div class="pf-title">Early Childhood</div>
+      <div class="pf-sub">Stress, instability, and lack of enrichment in the first five years shape kindergarten readiness, and brain development.</div>
+    </div>
+    <div class="pf-arrow">→</div>
+    <div class="pf-step prev">
+      <div class="pf-label">Prevention</div>
+      <div class="pf-title">Literacy &amp; Graduation</div>
+      <div class="pf-sub">Kids who start strong tend to stay strong. Kids who don't read proficiently by 3rd grade are four times less likely to graduate.</div>
+    </div>
+    <div class="pf-arrow">→</div>
+    <div class="pf-step bh">
+      <div class="pf-label">Behavioral Health</div>
+      <div class="pf-title">Mental Health &amp; Trauma</div>
+      <div class="pf-sub">Accumulated Adverse Childhood Experiences compound. Youth without a trusted adult face dramatically higher risk.</div>
+    </div>
+    <div class="pf-arrow">→</div>
+    <div class="pf-step just">
+      <div class="pf-label">Public Safety</div>
+      <div class="pf-title">Justice Contact</div>
+      <div class="pf-sub">44% of county jail bookings come from Bellingham. 60% of Bellingham households cannot meet basic needs. These facts are not coincidental.</div>
+    </div>
+  </div>
+</div>
+
+<div class="philosophy">
+  <div class="phil-label">How Chuckanut Health Foundation Looks at Data</div>
+  <div class="phil-title">Data as a community question, not a community verdict</div>
+  <p class="phil-body">
+    Numbers in a dashboard can easily become conclusions. We try to use them differently, as the beginning of a question, not the end of one. When we show that 29% of 10th graders report persistent sadness, or that 81% of Black households in Whatcom County fall below the ALICE threshold, we are not describing who those people are. <strong>We are describing the conditions our community has created, and hasn't yet created, for people to thrive.</strong> That distinction matters enormously for how we respond.
+  </p>
+  <div class="phil-cols">
+    <div class="phil-col">
+      <div class="phil-col-label">Targeted Universalism</div>
+      <div class="phil-col-text">We believe in universal goals, every child ready for kindergarten, every family with enough stability to thrive, every young person with a trusted adult. And we believe that reaching those universal goals requires targeted strategies that account for the specific barriers facing specific communities. Universal programs alone do not close gaps. <strong>Targeted investment within a universal frame does.</strong> The data in this dashboard helps us identify where that targeted investment is most needed.</div>
+    </div>
+    <div class="phil-col">
+      <div class="phil-col-label">Community Health Practice</div>
+      <div class="phil-col-text">Community health practice starts with the understanding that health, and by extension, safety, stability, and opportunity, is shaped more by the conditions of daily life than by individual choices or clinical interventions. Zip code predicts health outcomes more reliably than genetic code. <strong>This dashboard maps those conditions.</strong> It does not tell us what any individual will do or become. It tells us what our community has built, and what it still needs to build, to give everyone a real chance.</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ══════════════════════════════════════════════
+     SECTION 1, ECONOMIC CONDITIONS
+═══════════════════════════════════════════════ -->
+<div class="section-hdr">
+  <div class="sh-eyebrow prev">Prevention, Stage 1</div>
+  <h2>Economic Conditions &amp; Early Childhood</h2>
+</div>
+
+<div class="context-box prev">
+  <span class="context-label">Why this matters</span>
+  <strong>The ALICE (Asset Limited, Income Constrained, Employed) threshold</strong> identifies households whose income falls above the federal poverty line but below the cost of basic necessities, food, housing, healthcare, childcare, in their local market. 60% of Bellingham households fall below this threshold, the highest rate among major ILA cities. Published research documents associations between household economic stress, Adverse Childhood Experiences, and later justice system contact; four or more ACEs are associated with elevated rates of arrest and incarceration in multiple published studies.
+</div>
+
+<div class="research">
+  <div class="research-label">Research Basis, The Heckman Equation &amp; ALICE Framework</div>
+  <p>Nobel laureate economist James Heckman's research shows birth-to-five early childhood programs yield a <strong>13% annual return per child</strong>, comparable to long-term stock market returns, through reduced crime, higher lifetime earnings, and lower social service costs. Critically, the return is highest precisely for children in the highest-stress households. United for ALICE documents that households below the ALICE threshold are not failing, they are being failed by wages that haven't kept pace with the real cost of living. <strong>Child care alone in Whatcom County costs $3,168 per month for a family of four</strong>, more than rent in many markets. Chuckanut Health Foundation's Healthy Children Fund focuses on supporting children and families from birth to age five, a period documented in developmental research as significant for long-term outcomes.</p>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi prev">
+    <div class="kpi-l">Households Below ALICE</div>
+    <div class="kpi-v">60%</div>
+    <div class="kpi-s">Bellingham city · 42,207 households · cannot afford basic necessities while working</div>
+    <div class="kpi-tag tag-warn">23pts above WA State avg (37%)</div>
+  </div>
+  <div class="kpi amber">
+    <div class="kpi-l">Single Adult Survival Wage</div>
+    <div class="kpi-v">$17.66</div>
+    <div class="kpi-s">Per hour minimum to cover basics in Whatcom County · no savings included</div>
+  </div>
+  <div class="kpi amber">
+    <div class="kpi-l">Family of 4 Survival Wage</div>
+    <div class="kpi-v">$59.54/hr</div>
+    <div class="kpi-s">$119,076/yr · child care alone is $3,168/month · most families don't come close</div>
+  </div>
+  <div class="kpi just">
+    <div class="kpi-l">Black Households Below ALICE</div>
+    <div class="kpi-v">81%</div>
+    <div class="kpi-s">Whatcom County · 76% ALICE + 5% poverty · reflects cumulative impact of structural barriers: wage gaps, housing discrimination, wealth exclusion across generations</div>
+    <div class="kpi-tag tag-note">Systemic, historical causes</div>
+  </div>
+  <div class="kpi just">
+    <div class="kpi-l">Hispanic Households Below ALICE</div>
+    <div class="kpi-v">51%</div>
+    <div class="kpi-s">Whatcom County · 42% ALICE + 9% poverty · includes agricultural workforce with limited access to benefits, housing stability, and healthcare</div>
+  </div>
+  <div class="kpi prev">
+    <div class="kpi-l">Heckman ROI, Birth to 5</div>
+    <div class="kpi-v">13%</div>
+    <div class="kpi-s">Annual return per child · University of Chicago · highest ROI of any public investment</div>
+    <div class="kpi-tag tag-ok">Evidence-based case</div>
+  </div>
+</div>
+<div class="context-box" style="border-left-color:var(--teal);margin-top:4px;">
+  <span class="context-label" style="color:var(--teal-dk);">Why racial disparities in hardship are structural, a brief background</span>
+  The higher ALICE rates among Black and Hispanic/Latino households are not random. They are the documented, cumulative result of policies and practices that systematically limited access to wealth-building, stable housing, and economic opportunity across generations: redlining and exclusionary zoning that blocked homeownership; wage discrimination in hiring; under-resourced schools in segregated neighborhoods; and immigration and labor policies that left agricultural and service workers without basic protections. <strong>These are historical facts, not moral judgments about any community.</strong> The communities most affected by these policies are also often the communities with the deepest roots, the strongest networks of mutual support, and the most direct knowledge of what their families need. This data tells us where structural barriers remain highest, and where targeted investment can have the greatest impact.
+</div>
+
+<!-- KINDERGARTEN READINESS -->
+<div class="section-hdr" style="margin-top:24px;">
+  <div class="sh-eyebrow prev">Prevention, Stage 2</div>
+  <h2>Kindergarten Readiness</h2>
+</div>
+
+<div class="context-box prev">
+  <span class="context-label">What we're measuring, and how to read it</span>
+  The Washington Kindergarten Inventory of Developing Skills (WaKIDS) measures how children are doing when they arrive at kindergarten across six developmental domains: physical, social-emotional, cognitive, language and literacy, math and science, and approaches to learning. <strong>We use this data as a guidepost, not a verdict.</strong> Any single assessment has limitations, it captures one point in time, in one setting, and may not fully reflect children's capabilities across different cultural contexts, languages, or ways of demonstrating knowledge. What it does reflect, in aggregate, is how much support, enrichment, and stability children experienced in their first five years. A child who arrives at kindergarten not yet meeting benchmarks is not failing. They are showing us something about the conditions available to their family. <strong>Kids who start strong tend to stay strong</strong>, the research consistently shows kindergarten readiness predicts 3rd grade proficiency, graduation rates, and long-term opportunity. That trajectory is not destiny, but it is real, and it tells us where the investment leverage is highest. When we see gaps by income or race/ethnicity, we are not seeing differences in children's potential. <strong>We are seeing differences in access to the conditions that allow potential to develop.</strong> This is the baseline we need to understand before we can thoughtfully ask: where does our community need to build more support?
+</div>
+
+<div class="cg2">
+  <div class="cc">
+    <div class="cc-label">WaKIDS 2023–24 · Bellingham SD · Office of Superintendent of Public Instruction (OSPI)</div>
+    <div class="cc-title">Kindergarten Readiness, By Income</div>
+    <div class="cc-sub">% of students meeting all 6 developmental domains · the gap mirrors the ALICE gap above</div>
+    <div class="cw h240"><canvas id="ch-k-income"></canvas></div>
+    <p class="src">Source: WA State Report Card WaKIDS 2023–24. Bellingham SD. All-6-domains readiness.</p>
+  </div>
+  <div class="cc">
+    <div class="cc-label">WaKIDS 2023–24 · Bellingham SD · OSPI</div>
+    <div class="cc-title">Kindergarten Readiness, By Race/Ethnicity</div>
+    <div class="cc-sub">Bellingham SD 2023–24 · Black/AA n=11, use as directional only</div>
+    <div class="cw h240"><canvas id="ch-k-race"></canvas></div>
+    <p class="src">Source: WA State Report Card WaKIDS 2023–24. Note: small subgroup sizes in some categories.</p>
+  </div>
+</div>
+
+<div class="insight">
+  The 37-point gap between low-income (43.3%) and non-low-income (80.4%) kindergarteners is not a mystery, it maps directly onto which households are above and below the ALICE survival threshold. <strong>It is not a gap in children's capacity. It is a gap in access to the conditions that allow capacity to develop:</strong> quality early learning, stable housing, consistent nutrition, and caregivers with enough bandwidth to be fully present. When we see lower readiness rates among Hispanic/Latino and Black children, we are looking at the same structural conditions expressed along racial lines, the result of documented, cumulative disparities in access to economic stability, affordable housing, and early learning opportunity. This data doesn't tell us what any child can do. It tells us where our community has more work to do.
+</div>
+
+<!-- COMPARISON TABLE: All ILA-area districts -->
+<div style="margin-top:16px;">
+  <div class="context-label" style="color:var(--teal-dk);font-size:.56rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:8px;">Whatcom County District Comparison, WaKIDS 2023–24 (All Students)</div>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>School District</th>
+        <th>K-Readiness 2023–24</th>
+        <th>vs. WA State (52.5%)</th>
+        <th>ALICE Rate (city)</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight">
+        <td><strong>Bellingham SD</strong></td>
+        <td class="num">65.3%</td>
+        <td class="num" style="color:var(--prev);">+12.8pts</td>
+        <td class="num">60%</td>
+        <td>High readiness despite high household hardship, the gap between these two numbers warrants further examination</td>
+      </tr>
+      <tr>
+        <td>Blaine SD</td>
+        <td class="num">61.5%</td>
+        <td class="num" style="color:var(--prev);">+9.0pts</td>
+        <td class="num">39%</td>
+        <td>2025–26 jumped to 74.3%</td>
+      </tr>
+      <tr>
+        <td>Mt. Baker SD</td>
+        <td class="num">64.6%</td>
+        <td class="num" style="color:var(--prev);">+12.1pts</td>
+        <td class="num">Rural</td>
+        <td>Rural district; covered by Whatcom County Sheriff&#39;s Office (WCSO) for policing</td>
+      </tr>
+      <tr>
+        <td>Ferndale SD</td>
+        <td class="num">58.8%</td>
+        <td class="num" style="color:var(--prev);">+6.3pts</td>
+        <td class="num">39%</td>
+        <td>2025–26: 60.2%</td>
+      </tr>
+      <tr>
+        <td>Lummi Nation Tribal School</td>
+        <td class="num">55.2%</td>
+        <td class="num" style="color:var(--prev);">+2.7pts</td>
+        <td class="num">47% (CCD)</td>
+        <td>2025–26: 75.0% (n≈20, small sample)</td>
+      </tr>
+      <tr>
+        <td>Meridian SD</td>
+        <td class="num">48.1%</td>
+        <td class="num" style="color:var(--rose);">−4.4pts</td>
+        <td class="num">39%</td>
+        <td>Serves Bellingham/Ferndale fringe</td>
+      </tr>
+      <tr>
+        <td>Nooksack Valley SD</td>
+        <td class="num">48.5%</td>
+        <td class="num" style="color:var(--rose);">−4.0pts</td>
+        <td class="num">39%</td>
+        <td>2025–26 declined to 39.6%, concerning trend</td>
+      </tr>
+      <tr>
+        <td>Lynden SD</td>
+        <td class="num">49.2%</td>
+        <td class="num" style="color:var(--rose);">−3.3pts</td>
+        <td class="num">30%</td>
+        <td>Lowest city ALICE rate but near-lowest readiness; Hispanic/Latino subgroup at 29.1% (2025–26)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="context-box" style="background:#fff;border-left:3px solid var(--teal);border-radius:0 4px 4px 0;padding:10px 16px;margin:8px 0 0;">
+  <span style="font-size:.56rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-dk);display:block;margin-bottom:4px;">A note on school data</span>
+  <span style="font-size:.82rem;color:var(--dk-gray);line-height:1.65;">We're showing Bellingham school district data here as a worked example, tracing the pipeline in the city with the highest share of county jail bookings by arrest origin. School data for Ferndale, Lynden, Blaine, Lummi, and the smaller districts are included on the <a href="whatcom_city_snapshots_v2.html" style="color:var(--teal-dk);font-weight:600;">City Snapshots pages</a>.</span>
+</div>
+
+<div class="arrow-div">↓</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 2, LITERACY & GRADUATION
+═══════════════════════════════════════════════ -->
+<div class="section-hdr">
+  <div class="sh-eyebrow prev">Prevention, Stage 3</div>
+  <h2>3rd Grade Literacy &amp; High School Graduation</h2>
+</div>
+
+<div class="context-box prev">
+  <span class="context-label">Why literacy and graduation belong in this dashboard</span>
+  The research is consistent: students who are not reading proficiently by the end of 3rd grade are <strong>four times less likely to graduate high school on time.</strong> For low-income students, that multiplier rises to six times. And non-graduation is one of the strongest predictors of lifetime justice system contact. The research documents associations between early literacy, graduation rates, and later outcomes. When examining 3rd grade proficiency data at the community level, the research literature documents associations with factors including housing stability, school attendance, and access to early childhood supports. Stable housing. Consistent attendance. Adult bandwidth. Freedom from chronic stress. <strong>These are the documented correlates of reading proficiency in the research literature.</strong>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi prev">
+    <div class="kpi-l">3rd Grade ELA, All Students</div>
+    <div class="kpi-v">40.9%</div>
+    <div class="kpi-s">Bellingham SD 2024–25 · Smarter Balanced · n=847</div>
+    <div class="kpi-tag tag-warn">Below WA State avg (~47%)</div>
+  </div>
+  <div class="kpi just">
+    <div class="kpi-l">3rd Grade ELA, Low Income</div>
+    <div class="kpi-v">24.0%</div>
+    <div class="kpi-s">n=384 students · vs. 54.9% non-low income</div>
+    <div class="kpi-tag tag-warn">30.9pt income gap</div>
+  </div>
+  <div class="kpi just">
+    <div class="kpi-l">3rd Grade ELA, Hispanic/Latino</div>
+    <div class="kpi-v">17.3%</div>
+    <div class="kpi-s">n=173 students · 23pts below district average</div>
+  </div>
+  <div class="kpi just">
+    <div class="kpi-l">3rd Grade ELA, Homeless Students</div>
+    <div class="kpi-v">~6%</div>
+    <div class="kpi-s">Suppressed (small n) · directional · roughly 1 in 17 meeting standard</div>
+    <div class="kpi-tag tag-warn">Most acute gap</div>
+  </div>
+  <div class="kpi prev">
+    <div class="kpi-l">4-Year Graduation Rate 2024</div>
+    <div class="kpi-v">89%</div>
+    <div class="kpi-s">Class of 2024 · highest ever recorded · WA State: 83%</div>
+    <div class="kpi-tag tag-ok">+4pts year-over-year</div>
+  </div>
+  <div class="kpi prev">
+    <div class="kpi-l">Graduation, Low Income Students</div>
+    <div class="kpi-v">84%</div>
+    <div class="kpi-s">4-year rate class of 2024 · new historic high · 5pt gap vs. all students</div>
+    <div class="kpi-tag tag-ok">New historic high</div>
+  </div>
+</div>
+
+<div class="cg2">
+  <div class="cc">
+    <div class="cc-label">OSPI Assessment 2024–25 · Bellingham SD</div>
+    <div class="cc-title">3rd Grade ELA Proficiency by Student Group</div>
+    <div class="cc-sub">% meeting standard · Smarter Balanced Assessment · income and housing status drive the gap</div>
+    <div class="cw h240"><canvas id="ch-3rd-ela"></canvas></div>
+    <p class="src">Source: OSPI Report Card Assessment Data 2024–25. "Percent Consistent DAT" = % meeting standard.</p>
+  </div>
+  <div class="cc">
+    <div class="cc-label">BPS Ends 2.1 Report 2025 · OSPI</div>
+    <div class="cc-title">4-Year Graduation Trend, Bellingham vs. Washington State</div>
+    <div class="cc-sub">Bellingham has exceeded state average for five consecutive years · low-income gap is narrowing</div>
+    <div class="cw h240"><canvas id="ch-grad-trend"></canvas></div>
+    <p class="src">Source: Bellingham Public Schools Ends 2.1 Monitoring Report, March 2025. OSPI Report Card graduation data.</p>
+  </div>
+</div>
+
+<!-- Cross-district 3rd grade comparison -->
+<div style="margin-top:16px;">
+  <div class="context-label" style="color:var(--teal-dk);font-size:.56rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:8px;">3rd Grade ELA, All Interlocal Agreement–Area Districts Compared · 2023–24 · OSPI</div>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>School District</th>
+        <th>3rd Grade ELA (All Students)</th>
+        <th>vs. WA State (~47%)</th>
+        <th>4-Year Grad Rate</th>
+        <th>City ALICE Rate</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Lynden SD</td>
+        <td class="num">48.5%</td>
+        <td class="num" style="color:var(--prev);">+1.5pts</td>
+        <td class="num">80.8%</td>
+        <td class="num">30%</td>
+      </tr>
+      <tr class="highlight">
+        <td><strong>Bellingham SD</strong></td>
+        <td class="num">40.9%</td>
+        <td class="num" style="color:var(--rose);">−6.1pts</td>
+        <td class="num">89.0%</td>
+        <td class="num">60%</td>
+      </tr>
+      <tr>
+        <td>Nooksack Valley SD</td>
+        <td class="num">38.6%</td>
+        <td class="num" style="color:var(--rose);">−8.4pts</td>
+        <td class="num">~91%</td>
+        <td class="num">39%</td>
+      </tr>
+      <tr>
+        <td>Meridian SD</td>
+        <td class="num">37.1%</td>
+        <td class="num" style="color:var(--rose);">−9.9pts</td>
+        <td class="num">85.4%</td>
+        <td class="num">39%</td>
+      </tr>
+      <tr>
+        <td>Mt. Baker SD</td>
+        <td class="num">36.1%</td>
+        <td class="num" style="color:var(--rose);">−10.9pts</td>
+        <td class="num">77.8%</td>
+        <td class="num">Rural</td>
+      </tr>
+      <tr>
+        <td>Blaine SD</td>
+        <td class="num">37.9%</td>
+        <td class="num" style="color:var(--rose);">−9.1pts</td>
+        <td class="num">87.1%</td>
+        <td class="num">39%</td>
+      </tr>
+      <tr>
+        <td>Ferndale SD</td>
+        <td class="num">32.6%</td>
+        <td class="num" style="color:var(--rose);">−14.4pts</td>
+        <td class="num">85.2%</td>
+        <td class="num">39%</td>
+      </tr>
+      <tr>
+        <td>Lummi Nation Tribal School</td>
+        <td class="num">Suppressed</td>
+        <td class="num">-</td>
+        <td class="num">63.3%</td>
+        <td class="num">47% (CCD)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:.68rem;color:var(--mid-gray);margin-top:6px;font-style:italic;">Note: Lummi Nation 3rd grade ELA suppressed due to small enrollment, OSPI reporting threshold. Lummi graduation gap (63.3% vs. 83% state avg) is the most acute educational disparity in the county.</p>
+</div>
+
+<div class="arrow-div">↓</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 3, BEHAVIORAL HEALTH
+═══════════════════════════════════════════════ -->
+<div class="section-hdr">
+  <div class="sh-eyebrow bh">Behavioral Health</div>
+  <h2>Youth Mental Health &amp; School Discipline</h2>
+</div>
+
+<div class="context-box bh">
+  <span class="context-label">Why this is in a public safety dashboard</span>
+  Mental health struggles among young people are not a separate issue from justice system contact, they are a direct pathway to it. The ACE (Adverse Childhood Experience) research is among the most replicated in public health: children who accumulate four or more ACEs are significantly more likely to experience substance use, mental health crises, arrest, and incarceration as adults. <strong>Incarceration itself is an ACE</strong>, children of incarcerated parents are twice as likely to be incarcerated themselves, creating a documented intergenerational loop. The most powerful protective factor identified in the research is simple: always having a trusted adult. School-based mental health supports, mentorship, and youth-connected programming are not soft investments. They are the specific intervention that the research identifies as most protective. When we look at the numbers below, 29% of 10th graders with persistent sadness, 16% who have considered suicide, 26% who say they have no adult to turn to, we are looking at Adverse Childhood Experiences accumulating in real time. <strong>We need this baseline to begin asking the right questions as a community: where are the gaps, who is most affected, and what kinds of support, in schools, in neighborhoods, in healthcare, would actually meet people where they are?</strong>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi bh">
+    <div class="kpi-l">Persistent Sadness or Hopelessness</div>
+    <div class="kpi-v">29.1%</div>
+    <div class="kpi-s">10th graders · Whatcom County Healthy Youth Survey 2023 · 358 of 1,232 students</div>
+  </div>
+  <div class="kpi just">
+    <div class="kpi-l">Considered Attempting Suicide</div>
+    <div class="kpi-v">16.1%</div>
+    <div class="kpi-s">10th graders · Healthy Youth Survey 2023 · 197 of 1,220 students</div>
+    <div class="kpi-tag tag-warn">1 in 6 students</div>
+  </div>
+  <div class="kpi just">
+    <div class="kpi-l">Actually Attempted Suicide</div>
+    <div class="kpi-v">7.4%</div>
+    <div class="kpi-s">10th grade Whatcom 2023 · ~44 of ~597 responding students</div>
+  </div>
+  <div class="kpi bh">
+    <div class="kpi-l">Anxious Nearly Every Day</div>
+    <div class="kpi-v">31.2%</div>
+    <div class="kpi-s">More than half days or nearly every day · Healthy Youth Survey Grade 10 Whatcom 2023</div>
+  </div>
+  <div class="kpi just">
+    <div class="kpi-l">No Trusted Adult to Turn To</div>
+    <div class="kpi-v">26.3%</div>
+    <div class="kpi-s">12.8% no + 13.5% not sure · the absence of a trusted adult is itself an Adverse Childhood Experience risk factor</div>
+    <div class="kpi-tag tag-warn">Key protective factor absent</div>
+  </div>
+  <div class="kpi just">
+    <div class="kpi-l">Black Students Excluded 10+ Days</div>
+    <div class="kpi-v">28.6%</div>
+    <div class="kpi-s">Bellingham SD 2024–25 · vs. 8.4% all students · 3.4× racial disparity</div>
+    <div class="kpi-tag tag-warn">Largest disparity in county</div>
+  </div>
+</div>
+
+<div class="cg2">
+  <div class="cc">
+    <div class="cc-label">Healthy Youth Survey 2023 · Whatcom County Grade 10</div>
+    <div class="cc-title">Youth Mental Health Indicators</div>
+    <div class="cc-sub">% of 10th graders reporting each indicator · county-level · 2023</div>
+    <div class="cw h240"><canvas id="ch-mh"></canvas></div>
+    <p class="src">Source: Washington State Healthy Youth Survey 2023. Whatcom County Grade 10.</p>
+  </div>
+  <div class="cc">
+    <div class="cc-label">OSPI Discipline Data 2024–25 · Bellingham SD</div>
+    <div class="cc-title">School Exclusion Rate by Student Group</div>
+    <div class="cc-sub">% of students excluded 10+ days · discipline as proxy for unmet behavioral health need</div>
+    <div class="cw h240"><canvas id="ch-discipline"></canvas></div>
+    <p class="src">Source: OSPI Discipline Data 2024–25. Bellingham SD. 10+ days exclusion rate.</p>
+  </div>
+</div>
+
+<div class="insight">
+  The 3.4× disparity in exclusionary discipline rates for Black students compared to white students in Bellingham SD is notable. Published research documents that exclusionary discipline is associated with increased risk of justice system contact, and that racial disparities in discipline rates have been documented across many school systems nationally. The research literature discusses a range of factors contributing to these patterns, as well as approaches, including restorative practices and behavioral health support, that school systems have used to reduce exclusionary discipline rates.
+</div>
+
+<div class="arrow-div">↓</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 4, PUBLIC SAFETY & JUSTICE
+═══════════════════════════════════════════════ -->
+<div class="section-hdr">
+  <div class="sh-eyebrow just">Public Safety &amp; Justice</div>
+  <h2>Law Enforcement, Courts &amp; Incarceration</h2>
+</div>
+
+<div class="context-box just">
+  <span class="context-label">The downstream cost of upstream underinvestment</span>
+  Bellingham (arrest-origin methodology) accounts for approximately 44% of Whatcom County jail bookings in 2025, while representing roughly 38% of the county's incorporated population. Bellingham also has the highest ALICE rate (60%) among major ILA cities, the largest unhoused population, and a concentrated behavioral health population. Washington State University (WSU)'s 2023 Progress Report documented that 1-year recidivism fell from 35% to 18% between 2015 and 2019. The research literature documents associations between housing instability, unmet behavioral health need, and rebooking rates; individual booking circumstances vary.
+</div>
+
+<div class="kpi-row">
+  <div class="kpi just">
+    <div class="kpi-l">BPD Bookings 2025</div>
+    <div class="kpi-v">2,070</div>
+    <div class="kpi-s">43.6% of county bookings (arrest origin) · #1 agency in county</div>
+  </div>
+  <div class="kpi amber">
+    <div class="kpi-l">Top Charge: Warrant</div>
+    <div class="kpi-v">564</div>
+    <div class="kpi-s">26% of all BPD bookings · failure to appear + outstanding warrants · not a new crime</div>
+    <div class="kpi-tag tag-warn">Warrant / Failure to Appear (FTA)</div>
+  </div>
+  <div class="kpi amber">
+    <div class="kpi-l">DUI, 2nd Largest Charge</div>
+    <div class="kpi-v">343</div>
+    <div class="kpi-s">16% of BPD bookings · behavioral health and substance use nexus</div>
+  </div>
+  <div class="kpi amber">
+    <div class="kpi-l">Drug Possession Bookings</div>
+    <div class="kpi-v">107</div>
+    <div class="kpi-s">Post-SB 5536 (2023) · up 133% since 2023 · follows SB 5536 re-establishment of criminal penalties</div>
+  </div>
+  <div class="kpi prev">
+    <div class="kpi-l">Total Offenses (National Incident-Based Reporting System (NIBRS) 2024)</div>
+    <div class="kpi-v">8,297</div>
+    <div class="kpi-s">BPD jurisdiction · down 11.3% from 2023 · WASPC NIBRS 2024</div>
+  </div>
+  <div class="kpi bh">
+    <div class="kpi-l">Suicide Risk Flag at Booking</div>
+    <div class="kpi-v">12%</div>
+    <div class="kpi-s">Of all booked individuals flagged suicide risk at least once · WSU 2023 · behavioral health need at the door</div>
+  </div>
+</div>
+
+<div class="cg2">
+  <div class="cc">
+    <div class="cc-label">WCSO Booking Data 2025 · Chuckanut Health Foundation analysis</div>
+    <div class="cc-title">Top 10 Booking Charges, Bellingham PD, 2025</div>
+    <div class="cc-sub">2,070 unique bookings (BPD arrest origin) · deduplicated on BookingNumber · primary charge per booking</div>
+    <div class="cw h280"><canvas id="ch-charges"></canvas></div>
+    <p class="src">Source: WCSO Public Booking Data 2025. Analysis: Chuckanut Health Foundation.</p>
+  </div>
+  <div class="cc">
+    <div class="cc-label">WASPC NIBRS 2024 · WCSO Booking Data</div>
+    <div class="cc-title">Crime Offenses vs. Jail Bookings, The Divergence</div>
+    <div class="cc-sub">Crime offenses fell 11.3% (2023→2024, NIBRS). Bookings rose 26.4% over the same period (2023→2025, WCSO). Both indexed to 2023 = 100. Crime line stops at 2024, 2025 NIBRS data not yet published.</div>
+    <div class="cw h280"><canvas id="ch-diverge"></canvas></div>
+    <p class="src">Source: WASPC Crime in Washington 2024; WCSO Booking Data 2023–2025. Indexed to 2023 baseline.</p>
+  </div>
+</div>
+
+<div class="arrow-div">↓</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 5, BUDGET ANALYSIS
+═══════════════════════════════════════════════ -->
+<div class="section-hdr">
+  <div class="sh-eyebrow budget">Budget Analysis</div>
+  <h2>City of Bellingham, Prevention vs. Response Investment</h2>
+</div>
+
+<div class="context-box">
+  <span class="context-label">Why this comparison is appropriate</span>
+  The City of Bellingham, along with Blaine, Everson, Ferndale, Lynden, Nooksack, and Sumas, is a signatory to the <strong>Interlocal Agreement on the Public Health, Safety and Justice Facility Financing</strong>. Parties to this Interlocal Agreement have contractual obligations regarding jail use, bear the costs of law enforcement that generates bookings, and are jointly committed to both the capital costs of the new justice facility and the upstream investment commitments in Ordinance 2023-039. School districts are not parties to the Interlocal Agreement, do not book people into the jail, and are not parties to the capital decision. This analysis covers the fiscal responsibilities of ILA signatory parties. School districts are not party to the ILA and are not included in the budget comparison.
+</div>
+
+<div class="context-box" style="background:#fff;border-left-color:var(--teal);margin-bottom:14px;">
+  <span class="context-label" style="color:var(--teal-dk);">How to read this data, and what we might have gotten wrong</span>
+  Municipal budget documents are structured differently across jurisdictions, and even within a single city, whether a figure is "all funds" or "general fund only" changes the number dramatically. The Bellingham Planning Department, for example, has an all-funds budget of $31.5M, but that includes federal HUD grants and county housing levy pass-throughs that the city does not control. The general fund appropriation is $4.3M. Both are real numbers. They tell different stories. <strong>We have tried to use the most comparable figures available and to note where numbers may mislead.</strong> We welcome corrections. If you have additional budget information, a better read on a line item, or knowledge of grant funding not captured here, we want to know. This is a baseline, not a verdict.
+</div>
+
+<!-- BELLINGHAM BUDGET TABLES, matching county format -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;">
+  <div>
+    <div class="context-label" style="color:var(--rose);font-size:.56rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:8px;">Public Safety &amp; Justice, City of Bellingham FY2026</div>
+    <table class="compare-table">
+      <thead>
+        <tr><th>Department / Fund</th><th>2026 Budget</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Police Department (all funds)</strong></td><td class="num"><strong>$50.6M</strong></td><td style="font-size:.7rem;color:var(--mid-gray);">Includes WhatComm regional dispatch ($7.3M). Confirmed.</td></tr>
+        <tr><td><strong>Fire Department (all funds)</strong></td><td class="num"><strong>$59.7M</strong></td><td style="font-size:.7rem;color:var(--mid-gray);">Includes fire dispatch &amp; Medic One ALS. Confirmed.</td></tr>
+        <tr><td>Municipal Court</td><td class="num">$3.7M</td><td style="font-size:.7rem;color:var(--mid-gray);">General Fund. Confirmed.</td></tr>
+        <tr><td>Interlocal Agreement contribution (2024)</td><td class="num">$1.32M</td><td style="font-size:.7rem;color:var(--mid-gray);">Actual, Fund 3502. Bellingham is 68% of city share.</td></tr>
+        <tr><td>New justice facility capital share</td><td class="num">TBD</td><td style="font-size:.7rem;color:var(--mid-gray);">Pending Interlocal Agreement renegotiation.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <div class="context-label" style="color:var(--prev);font-size:.56rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:8px;">Prevention &amp; Upstream, City of Bellingham FY2026</div>
+    <table class="compare-table">
+      <thead>
+        <tr><th>Department / Fund</th><th>2026 Budget</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Parks &amp; Recreation (all funds)*</td><td class="num">$22.3M</td><td style="font-size:.7rem;color:var(--mid-gray);">Incl. $6.5M Greenways capital levy. GF only: $13.0M.</td></tr>
+        <tr><td>Planning &amp; Community Dev. (GF only)**</td><td class="num">$4.3M</td><td style="font-size:.7rem;color:var(--mid-gray);">All-funds is $31.5M but incl. HUD grants &amp; housing levy not city-controlled.</td></tr>
+        <tr><td>Ground-Level Response and Coordinated Engagement (GRACE) Program (city-hosted staff)</td><td class="num">Not extracted</td><td style="font-size:.7rem;color:var(--mid-gray);">4 of 5 GRACE case managers are stationed at BPD and Bellingham Fire. City contribution embedded in those dept budgets; not separately reported.</td></tr>
+        <tr><td>ART (city-hosted, county-operated)</td><td class="num">Not extracted</td><td style="font-size:.7rem;color:var(--mid-gray);">ART launched in Bellingham; county-operated. City of Bellingham contributes; specific city dollar amount not separately reported.</td></tr>
+        <tr><td>School mental health grants (expiring)</td><td class="num">$1.5M+/yr</td><td style="font-size:.7rem;color:var(--mid-gray);">Grant-funded; expiration timeline uncertain.</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.68rem;color:var(--mid-gray);margin-top:6px;font-style:italic;">* Parks prevention value is real but partial, not every parks dollar is upstream health investment. ** Planning all-funds inflated by pass-throughs; GF figure is more comparable.</p>
+  </div>
+</div>
+
+<!-- MULTI-CITY COMPARISON TABLE -->
+<div style="margin-top:20px;">
+  <div class="context-label" style="color:var(--teal-dk);font-size:.56rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:8px;">Interlocal Agreement City Police Budgets, Preliminary Comparison</div>
+  <div class="context-box" style="margin-bottom:10px;padding:10px 14px;">
+    <span class="context-label">Methodological caution</span>
+    These numbers come from different budget documents, different fiscal years (2025–2026), and different accounting structures. Bellingham's figure includes a regional 911 dispatch center that serves the whole county. Ferndale's total is estimated from partial data. Blaine's figure is from the 2025 budget, 2026 was not available. <strong>These comparisons are illustrative, not precise.</strong> We welcome any corrections.
+  </div>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>City</th>
+        <th>Budget Year</th>
+        <th>Police Budget</th>
+        <th>Population</th>
+        <th>Per Resident</th>
+        <th>2025 Jail Bookings</th>
+        <th>Source / Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight">
+        <td><strong>Bellingham</strong></td>
+        <td>2026 Proposed</td>
+        <td class="num">$50,619,723</td>
+        <td class="num">97,270</td>
+        <td class="num">$520</td>
+        <td class="num">2,163</td>
+        <td style="font-size:.7rem;color:var(--mid-gray);">Confirmed. Includes WhatComm dispatch $7.3M.</td>
+      </tr>
+      <tr>
+        <td>Ferndale</td>
+        <td>2026 Preliminary</td>
+        <td class="num">~$8,536,000*</td>
+        <td class="num">17,020</td>
+        <td class="num">~$502</td>
+        <td class="num">162</td>
+        <td style="font-size:.7rem;color:var(--mid-gray);">*Estimated, no single total in document. Sum of visible sections.</td>
+      </tr>
+      <tr>
+        <td>Lynden</td>
+        <td>2026 Adopted</td>
+        <td class="num">$4,919,816</td>
+        <td class="num">16,710</td>
+        <td class="num">$294</td>
+        <td class="num">123</td>
+        <td style="font-size:.7rem;color:var(--mid-gray);">Confirmed from line item total.</td>
+      </tr>
+      <tr>
+        <td>Blaine</td>
+        <td>2025 Budget</td>
+        <td class="num">$3,671,497</td>
+        <td class="num">6,500</td>
+        <td class="num">$565</td>
+        <td class="num">137</td>
+        <td style="font-size:.7rem;color:var(--mid-gray);">2025 budget, 2026 not available. Admin $1.19M + Ops $2.48M.</td>
+      </tr>
+      <tr>
+        <td>Everson</td>
+        <td>2026 Adopted</td>
+        <td class="num">~$1,506,511*</td>
+        <td class="num">~2,400</td>
+        <td class="num">~$628</td>
+        <td class="num">44</td>
+        <td style="font-size:.7rem;color:var(--mid-gray);">*Estimated from visible line items: salaries $770K + benefits $384K + operations $353K. Total GF is $4.79M.</td>
+      </tr>
+      <tr>
+        <td>Nooksack / small cities</td>
+        <td>Varies</td>
+        <td class="num">Not extracted</td>
+        <td class="num">~3,500 combined</td>
+        <td class="num">-</td>
+        <td class="num">62 combined</td>
+        <td style="font-size:.7rem;color:var(--mid-gray);">Everson Nooksack Police is a shared agency. Nooksack city budget not available in project documents.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:.68rem;color:var(--mid-gray);margin-top:6px;font-style:italic;">Population figures from OFM 2023–2024 estimates. Booking figures from WCSO Jail Use Annual Report 2025. Note: Everson, Nooksack, and Sumas police budgets were not available in extractable form in project documents.</p>
+</div>
+
+<div class="cc" style="margin-top:14px;">
+  <div class="cc-label">City of Bellingham FY2026 Proposed Budget, Confirmed Line Items</div>
+  <div class="cc-title">Public Safety vs. Prevention, Selected Departmental Totals</div>
+  <div class="cc-sub">General Fund figures used where noted to allow more direct comparison · all-funds figures shown for Police and Fire · total city budget ~$543M</div>
+  <div class="cw h240"><canvas id="ch-budget"></canvas></div>
+  <p class="src">Source: City of Bellingham 2026 Preliminary Budget. Police and Fire are all-funds. Parks and Planning are general fund only for comparability. Healthy Children Fund is county-level, not city budget. ILA contribution from Fund 3502 2024 actuals. Note: Police total includes $7.3M WhatComm regional dispatch; Fire total includes fire dispatch and Medic One ALS.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 6, INTERLOCAL AGREEMENT FRAMEWORK
+═══════════════════════════════════════════════ -->
+<div class="section-hdr">
+  <div class="sh-eyebrow ila">Interlocal Agreement Framework</div>
+  <h2>The 0.2% Sales Tax &amp; Upstream Investment Commitment</h2>
+</div>
+
+<div class="context-box">
+  <span class="context-label">What the Interlocal Agreement commits to</span>
+  In 2023, Whatcom County voters approved a 0.2% public safety sales tax. The revenue is governed by the <strong>Interlocal Agreement on the Public Health, Safety and Justice Facility Financing</strong>, a legally binding agreement between Whatcom County and the seven signatory cities. The agreement funds both the new justice facility (capital and operations) and upstream behavioral health and diversion programs. Critically, the Interlocal Agreement contains a commitment that no less than 50% of ongoing revenue will flow to upstream behavioral health and diversion programs once capital contributions are complete, no later than 2030. This 50% floor is described in the ILA as applying to <em>ongoing</em> (non-capital) revenue starting no later than 2030. The ILA is subject to periodic renegotiation; the outcome will determine the specific financial terms going forward.
+</div>
+
+<div class="ila-schedule">
+  <div class="ila-cell">
+    <div class="ila-period">2024–2028</div>
+    <div class="ila-pct">75%</div>
+    <div class="ila-desc">of new sales tax revenue directed to the Justice Project (capital + operations)</div>
+  </div>
+  <div class="ila-cell">
+    <div class="ila-period">2029–2031</div>
+    <div class="ila-pct">50%</div>
+    <div class="ila-desc">of new sales tax revenue directed to the Justice Project · transition period</div>
+  </div>
+  <div class="ila-cell">
+    <div class="ila-period">2032 and beyond</div>
+    <div class="ila-pct">50% floor</div>
+    <div class="ila-desc">of ongoing revenue committed to behavioral health and diversion programs, per ILA Recital (d), starting no later than 2030</div>
+  </div>
+</div>
+
+<div class="context-box">
+  <span class="context-label">City contributions to the Interlocal Agreement, 2024 actuals</span>
+  Bellingham represents 20.6% of total city contributions and 68% of the combined city share. The county-collected sales tax ($4.51M in 2024) is the primary revenue source, city contributions supplement it. The assumed 5.0% annual growth rate used in all Interlocal Agreement financing models was not met in 2024; actual growth was negative. This creates compounding fiscal pressure over the bond period and puts additional strain on the upstream investment floor.
+  <table class="compare-table" style="margin-top:12px;">
+    <thead>
+      <tr><th>Party</th><th>2024 Contribution</th><th>% of City Total</th><th>2025 Bookings Generated</th></tr>
+    </thead>
+    <tbody>
+      <tr class="highlight"><td><strong>Bellingham</strong></td><td class="num">$1,316,667</td><td class="num">68.3%</td><td class="num">2,070</td></tr>
+      <tr><td>Lynden</td><td class="num">$226,670</td><td class="num">11.8%</td><td class="num">152</td></tr>
+      <tr><td>Ferndale</td><td class="num">$158,189</td><td class="num">8.2%</td><td class="num">221</td></tr>
+      <tr><td>Blaine</td><td class="num">$86,579</td><td class="num">4.5%</td><td class="num">126</td></tr>
+      <tr><td>Everson</td><td class="num">$35,405</td><td class="num">1.8%</td><td class="num">44</td></tr>
+      <tr><td>Sumas</td><td class="num">$24,835</td><td class="num">1.3%</td><td class="num">28</td></tr>
+      <tr><td>Nooksack</td><td class="num">$17,629</td><td class="num">0.9%</td><td class="num">9</td></tr>
+      <tr style="border-top:2px solid var(--rule);"><td><strong>County sales tax</strong></td><td class="num"><strong>$4,512,867</strong></td><td class="num"><strong>-</strong></td><td class="num">-</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="insight">
+  The ILA's 50% upstream investment target, the Pasquo Planners forecast, the STV/EP&amp;A Behavioral Health Analysis, and the data on this dashboard are all inputs into the planning decisions now before the County Council. The published research on early childhood investment (Heckman), ACEs, and recidivism trends provides an evidence base for evaluating those decisions; readers can examine the primary research and draw their own conclusions.
+</div>
+
+<!-- ══════════════════════════════════════════════
+     WHATCOM COUNTY BUDGET DETAIL
+═══════════════════════════════════════════════ -->
+<div class="section-hdr">
+  <div class="sh-eyebrow budget">County Budget Detail</div>
+  <h2>Whatcom County, Where the County Dollar Goes</h2>
+</div>
+
+<div class="context-box">
+  <span class="context-label">Why we're showing more detail on Bellingham and Whatcom County</span>
+  We provide more detailed budget breakdowns for Bellingham and Whatcom County than for the other Interlocal Agreement parties because they are, by significant margins, the two largest parties to the agreement, Bellingham is the arrest origin for approximately 44% of county jail bookings, and Whatcom County operates the jail, the Sheriff's Office, the courts, the Prosecuting Attorney's Office, and the Public Defender's Office. Together, these two governments account for the majority of both justice system utilization and justice system cost. The smaller cities generate bookings but do not operate criminal justice infrastructure. Understanding where county tax dollars flow is relevant context for the Interlocal Agreement renegotiation.
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;">
+  <div>
+    <div class="context-label" style="color:var(--rose);font-size:.56rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:8px;">Justice &amp; Public Safety, Whatcom County 2026</div>
+    <table class="compare-table">
+      <thead>
+        <tr><th>Department / Fund</th><th>2026 Budget</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Sheriff's Office (total)</strong></td><td class="num"><strong>$49.2M</strong></td><td style="font-size:.7rem;color:var(--mid-gray);">All programs. Source: Exec Rec. Budget.</td></tr>
+        <tr><td style="padding-left:18px;">→ Patrol &amp; Investigations</td><td class="num">$17.1M</td><td style="font-size:.7rem;color:var(--mid-gray);">Bureau of LE &amp; Investigation</td></tr>
+        <tr><td style="padding-left:18px;">→ Jail Operations (Corrections Bureau)</td><td class="num">$22.2M</td><td style="font-size:.7rem;color:var(--mid-gray);">In-custody, alternative corrections, transport</td></tr>
+        <tr><td style="padding-left:18px;">→ Sheriff Administration</td><td class="num">$5.6M</td><td style="font-size:.7rem;color:var(--mid-gray);"></td></tr>
+        <tr><td><strong>Jail Fund (Fund 118)</strong></td><td class="num"><strong>$22.7M</strong></td><td style="font-size:.7rem;color:var(--mid-gray);">Separate fund for jail operations including IGSA. Largely overlaps with Corrections Bureau above, do not add together.</td></tr>
+        <tr><td>Prosecuting Attorney</td><td class="num">$9.9M</td><td style="font-size:.7rem;color:var(--mid-gray);">General Fund. 2026 budget.</td></tr>
+        <tr><td>Public Defender</td><td class="num">$8.7M</td><td style="font-size:.7rem;color:var(--mid-gray);">General Fund. Constitutionally mandated.</td></tr>
+        <tr><td>District Court (incl. Probation)</td><td class="num">$6.6M</td><td style="font-size:.7rem;color:var(--mid-gray);">Court $3.8M + Probation $2.8M</td></tr>
+        <tr><td>Superior Court (incl. Juvenile, Clerk)</td><td class="num">$17.1M</td><td style="font-size:.7rem;color:var(--mid-gray);">Admin $5.8M + Juvenile $6.3M + Clerk $5.0M</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <div class="context-label" style="color:var(--prev);font-size:.56rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:8px;">Prevention, Health &amp; Upstream, Whatcom County 2026</div>
+    <table class="compare-table">
+      <thead>
+        <tr><th>Department / Fund</th><th>2026 Budget</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Health &amp; Community Services (GF)</strong></td><td class="num"><strong>$22.4M</strong></td><td style="font-size:.7rem;color:var(--mid-gray);">General Fund portion. Includes BH Admin, housing admin, prevention programs.</td></tr>
+        <tr><td style="padding-left:18px;">→ GRACE / ART / Law Enforcement Assisted Diversion (LEAD) / Street Medicine</td><td class="num">~$2.2M</td><td style="font-size:.7rem;color:var(--mid-gray);">~4.5% of H&amp;CS budget. Funded primarily by county Behavioral Health Fund (own dedicated sales tax) plus grants. These programs predate the Interlocal Agreement and are named in the Implementation Plan as Interlocal Agreement–eligible to ensure continuity of funding regardless of grant fluctuations.</td></tr>
+        <tr><td style="padding-left:18px;">→ Healthy Children &amp; Families</td><td class="num">$949K</td><td style="font-size:.7rem;color:var(--mid-gray);">Within H&amp;CS. County staff support for early childhood.</td></tr>
+        <tr><td><strong>Behavioral Health Program Fund</strong></td><td class="num"><strong>$13.75M</strong></td><td style="font-size:.7rem;color:var(--mid-gray);">Separate fund. Treatment, peer support, BH services. Significant federal/state pass-through.</td></tr>
+        <tr><td><strong>Healthy Children Fund</strong></td><td class="num"><strong>$9.95M</strong></td><td style="font-size:.7rem;color:var(--mid-gray);">Separate county fund. Funded by a dedicated county property tax (~$10M annually, sunsets 2033).</td></tr>
+        <tr><td>Homeless Housing Fund</td><td class="num">$5.8M</td><td style="font-size:.7rem;color:var(--mid-gray);">2026 budget. Includes emergency shelter, housing supports. Federal &amp; state pass-through significant.</td></tr>
+        <tr><td>Parks &amp; Recreation (GF)</td><td class="num">$6.5M</td><td style="font-size:.7rem;color:var(--mid-gray);">General Fund. County manages 18,000 acres across 57 parks.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="context-box" style="border-left-color:var(--teal);">
+  <span class="context-label" style="color:var(--teal-dk);">Reading the county numbers honestly</span>
+  Several important cautions apply. First, the <strong>Behavioral Health Program Fund has its own dedicated county sales tax</strong> (~$7.2M of its $13.75M budget) plus state and federal intergovernmental revenue (~$3.7M), it is not primarily a pass-through fund, though federal and state dollars are a real component. The <strong>Homeless Housing Fund is different</strong>: its revenue is primarily intergovernmental ($3.3M of $4.5M in 2026), meaning the county administers and directs federal and state housing dollars but does not independently fund this work at scale. Second, the Jail Fund and the Sheriff's Corrections Bureau budget largely represent the same dollars reported in two places, do not add them together. Third, the Healthy Children Fund has its own dedicated county property tax (~$10M annually, sunsets 2033) and is counted here as a significant upstream investment by county taxpayers. Fourth, GRACE, ART, and LEAD predate the Interlocal Agreement and are funded through the county Behavioral Health Fund, grants, and city contributions, the City of Bellingham hosts four of five GRACE case managers at BPD and Bellingham Fire. <strong>These programs are named in the Implementation Plan as Interlocal Agreement–eligible specifically to ensure that if any outside funding fluctuates, the public safety sales tax can backstop continuity, protecting programs that are already working, regardless of what happens to grants or state funding.</strong> That was the point: to build a more stable, community-controlled system. The contrast between the justice system total (~$113M across Sheriff, Jail Fund, courts, prosecution, and defense) and the upstream investment total (Healthy Children Fund + Behavioral Health Fund + HCS programs ≈ $46M) is real, and it is what the Interlocal Agreement's upstream floor is designed to rebalance over time.
+</div>
+
+</div><!-- end .wrap -->
+
+<footer style="background:var(--teal-dk);color:var(--teal-lt);padding:22px 32px;font-size:.7rem;line-height:1.75;margin-top:8px;">
+  <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+    <div>
+      <strong style="color:#fff;">Data Sources:</strong> ALICE 2025 State of ALICE Report (United for ALICE / United Way, 2023 ACS); WA State Report Card WaKIDS 2023–24; OSPI Assessment Summary Dashboard 2024–25; Bellingham Public Schools Ends 2.1 Monitoring Report (March 2025); Washington State Healthy Youth Survey 2023 (Whatcom County Grade 10); OSPI Discipline Data 2024–25; WCSO Public Booking Data 2023–2025; WASPC Crime in Washington 2024; City of Bellingham 2026 Preliminary Budget; Whatcom County Interlocal Agreement and Fund 3502 Report; WSU Washington Rural Jails Network Progress Report 2023.
+    </div>
+    <div>
+      <strong style="color:#fff;">Analytical Notes:</strong> WCSO booking data is a charges database; all counts deduplicated on BookingNumber. The claim that correctional institutions formally use 3rd grade reading scores in bed projections is a documented myth (PolitiFact). The research connection literacy → graduation → incarceration risk is well-established and separately documented. Black/AA kindergarten readiness n=11; directional only. School districts are not Interlocal Agreement parties; budget comparisons reflect Interlocal Agreement signatories. The 50% upstream investment floor resides in the Interlocal Agreement document, not in Ordinance 2023-039 text. <em>Chuckanut Health Foundation, April 2026. Chuckanut Health Foundation's Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF), this disclosure is provided so readers can weigh that connection in assessing the framing of this dashboard.</em>
+    </div>
+  </div>
+</footer>
+
+<script>
+Chart.defaults.font.family = "'Nunito Sans', sans-serif";
+Chart.defaults.color = '#58585a';
+var PREV='#2e5c3f', BH='#1f5878', JUST='#8b2a2a', AMB='#d1963c',
+    T='#6c8a8b', S='#58585a', R='#8b2a2a', O='#96a821';
+
+function hbar(id, labels, data, colors, xmax, nopct) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  new Chart(el, {
+    type: 'bar',
+    data: { labels: labels, datasets: [{ data: data, backgroundColor: colors, borderRadius: 3 }] },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { size: 10 }, callback: function(v) { return nopct ? v : v + '%'; } }, max: xmax || 100 },
+        y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+      }
+    }
+  });
+}
+
+// K-Readiness by income
+hbar('ch-k-income',
+  ['Non-Low Income', 'All Students', 'Low Income', 'English Language Learners (ELL) Students', 'Homeless'],
+  [80.4, 65.3, 43.3, 38.1, 33.3],
+  [PREV, T, JUST, BH, R]);
+
+// K-Readiness by race
+hbar('ch-k-race',
+  ['White', 'Asian', 'Two+ Races', 'All Students', 'Hispanic/Latino', 'Black/AA (n=11)'],
+  [76.2, 72.0, 67.4, 65.3, 46.5, 36.4],
+  [PREV, PREV, T, T, JUST, R]);
+
+// 3rd Grade ELA by group
+hbar('ch-3rd-ela',
+  ['Non-Low Income', 'All Students', 'Low Income', 'Black/AA', 'Hispanic/Latino', 'Homeless (~est.)'],
+  [54.9, 40.9, 24.0, 22.0, 17.3, 6.0],
+  [PREV, T, JUST, R, R, R]);
+
+// Grad trend
+new Chart(document.getElementById('ch-grad-trend'), {
+  type: 'line',
+  data: {
+    labels: ['2019', '2020', '2021', '2022', '2023', '2024'],
+    datasets: [
+      { label: 'Bellingham SD', data: [82, 83, 85, 86, 85, 89], borderColor: PREV, backgroundColor: 'rgba(46,92,63,.08)', tension: 0.3, pointRadius: 4, borderWidth: 2.5, fill: true },
+      { label: 'WA State', data: [80, 81, 80, 82, 83, 83], borderColor: S, backgroundColor: 'transparent', tension: 0.3, pointRadius: 4, borderWidth: 1.5, borderDash: [5, 3] }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      y: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { size: 10 }, callback: function(v) { return v + '%'; } }, min: 75, max: 95 }
+    }
+  }
+});
+
+// Mental health
+hbar('ch-mh',
+  ['Anxious nearly every day', 'Persistent sadness/hopelessness', 'Considered suicide attempt', 'No trusted adult', 'Actually attempted suicide'],
+  [31.2, 29.1, 16.1, 26.3, 7.4],
+  [BH, BH, JUST, JUST, R]);
+
+// Discipline
+hbar('ch-discipline',
+  ['Black Students', 'Students w/ IEP', 'Low Income', 'Homeless', 'All Students', 'White Students'],
+  [28.6, 10.1, 9.7, 8.9, 8.4, 6.9],
+  [R, JUST, JUST, BH, T, S]);
+
+// Booking charges
+new Chart(document.getElementById('ch-charges'), {
+  type: 'bar',
+  data: {
+    labels: ['Warrant', 'DUI/Traffic', 'Assault 4th Domestic Violence (DV)', 'Drug Possession', 'Department of Corrections (DOC) Detainer', 'DV Order Viol.', 'DWLS', 'Burglary 2nd', 'Assault 4th', 'In From Court'],
+    datasets: [{ data: [564, 343, 115, 107, 105, 80, 70, 66, 58, 56], backgroundColor: [S,T,R,T,S,R,AMB,O,R,S], borderRadius: 3 }]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { size: 10 } } },
+      y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// Crime vs bookings divergence
+// Crime: 2023=9350, 2024=8297 offenses (NIBRS). 2025 not yet published, WASPC annual lag.
+// Bookings: 2023=1715, 2024=1788, 2025=2168 (WCSO CSV, BPD, deduplicated).
+new Chart(document.getElementById('ch-diverge'), {
+  type: 'line',
+  data: {
+    labels: ['2023', '2024', '2025'],
+    datasets: [
+      { label: 'BPD Crime Offenses (indexed, NIBRS)', data: [100, 88.7, null], borderColor: PREV,
+        backgroundColor: 'transparent', tension: 0.3, pointRadius: 5, borderWidth: 2.5,
+        spanGaps: false },
+      { label: 'BPD Jail Bookings (indexed, WCSO)', data: [100, 104.3, 126.4], borderColor: JUST,
+        backgroundColor: 'transparent', tension: 0.3, pointRadius: 5, borderWidth: 2.5,
+        borderDash: [5, 3], spanGaps: false }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } },
+      tooltip: { callbacks: { label: function(c) {
+        if (c.raw === null) return c.dataset.label + ': not yet published';
+        return c.dataset.label + ': ' + c.raw + ' (2023 = 100)';
+      }}}
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      y: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { size: 10 } }, min: 80,
+           title: { display: true, text: 'Index (2023 = 100)', font: { size: 10 } } }
+    }
+  }
+});
+
+// Budget chart, confirmed from 2026 Preliminary Budget
+// Police/Fire all-funds; Parks/Planning GF only for comparability
+new Chart(document.getElementById('ch-budget'), {
+  type: 'bar',
+  data: {
+    labels: ['Police (all funds,\nincl. dispatch)', 'Fire (all funds,\nincl. dispatch)', 'Parks & Rec\n(GF only)', 'Planning & Dev\n(GF only)', 'ILA Contribution\n(2024 actual)', 'BH Programs\n(ILA-funded est.)'],
+    datasets: [{
+      data: [50.6, 59.7, 13.0, 4.3, 1.32, 1.5],
+      backgroundColor: [JUST, JUST, PREV, PREV, T, BH],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: function(c) { return '$' + c.raw + 'M'; } } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 9 } } },
+      y: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { size: 10 }, callback: function(v) { return '$' + v + 'M'; } },
+           title: { display: true, text: 'Millions USD (selected confirmed line items)', font: { size: 10 } } }
+    }
+  }
+});
+</script>
+<div style="background:#f6f2ea;border-top:2px solid #d1963c;padding:14px 36px;font-size:.72rem;color:#58585a;line-height:1.7;text-align:center;">
+  <strong style="color:#231f20;">⚠ Beta Project</strong>, This data initiative is under active development. Figures, methodology, and content are subject to revision. If you notice an error, have additional data, or want to flag an omission, please email <a href="mailto:info@chuckanuthealthfoundation.org" style="color:#c07c18;font-weight:600;">info@chuckanuthealthfoundation.org</a>. We are grateful for corrections.
+</div>
+</body>
+</html>

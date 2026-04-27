@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Prevents Crime, The Evidence Base & Chuckanut Health Foundation's Work | Chuckanut Health Foundation</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* ── Chuckanut Health Foundation BRAND COLORS ── */
+:root {
+  --chf-teal:#6c8a8b;
+  --chf-teal-dk:#4a6364;
+  --chf-teal-lt:#d0dfe0;
+  --chf-olive:#96a821;
+  --chf-olive-dk:#758246;
+  --chf-olive-lt:#dce8a0;
+  --chf-amber:#d1963c;
+  --chf-amber-lt:#f0cfa0;
+  --chf-near-black:#231f20;
+  --chf-dark-gray:#58585a;
+  --chf-mid-gray:#939598;
+  --chf-light-gray:#bcbdc0;
+  --paper:#f9f8f4;
+  --cream:#f0ece2;
+  --rule:rgba(35,31,32,.1);
+  --white:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito Sans',Helvetica,Arial,sans-serif;background:var(--paper);color:var(--chf-near-black);line-height:1.65;font-weight:400;}
+
+/* ── MASTHEAD ── */
+.masthead{background:var(--chf-teal-dk);border-bottom:3px solid var(--chf-amber);position:sticky;top:0;z-index:100;}
+.mi{max-width:1360px;margin:0 auto;padding:12px 36px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.bmark{width:38px;height:38px;border-radius:50%;background:var(--chf-amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
+.bmark svg{width:26px;height:26px;}
+.btext{color:#fff;}
+.bname{font-size:.95rem;font-weight:800;color:#fff;letter-spacing:.01em;line-height:1.1;}
+.bsub{font-size:.6rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--chf-teal-lt);margin-top:1px;}
+.back{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chf-teal-lt);text-decoration:none;padding:5px 13px;border:1px solid rgba(208,223,224,.35);border-radius:2px;transition:all .15s;}
+.back:hover{color:#fff;border-color:rgba(255,255,255,.5);}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(150deg,#1a2010 0%,var(--chf-olive-dk) 40%,var(--chf-teal-dk) 100%);padding:52px 36px 42px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 75% 30%,rgba(150,168,33,.25),transparent 65%);}
+.hi{max-width:1360px;margin:0 auto;position:relative;}
+.eye{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--chf-amber);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.eye::before{content:'';display:inline-block;width:20px;height:1px;background:var(--chf-amber);}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.1;color:#fff;font-weight:900;max-width:820px;margin-bottom:14px;}
+.hero h1 em{color:var(--chf-amber-lt);font-style:italic;}
+.hero-deck{color:var(--chf-teal-lt);font-size:.97rem;font-weight:300;max-width:700px;line-height:1.78;margin-bottom:26px;}
+.hero-sts{display:flex;gap:0;flex-wrap:wrap;max-width:900px;border:1px solid rgba(255,255,255,.12);border-radius:4px;overflow:hidden;}
+.hs{flex:1;min-width:120px;padding:13px 16px;border-right:1px solid rgba(255,255,255,.08);}
+.hs:last-child{border-right:none;}
+.hn{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;line-height:1;color:var(--chf-amber);}
+.hl{font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--chf-teal-lt);margin-top:3px;}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1360px;margin:0 auto;padding:0 36px 60px;}
+.sh{display:flex;align-items:center;gap:14px;padding:28px 0 18px;border-bottom:2px solid var(--rule);margin-bottom:22px;}
+.stag{font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:4px 11px;border-radius:2px;}
+.stag-t{background:rgba(108,138,139,.1);color:var(--chf-teal-dk);border:1px solid rgba(108,138,139,.25);}
+.stag-o{background:rgba(150,168,33,.1);color:var(--chf-olive-dk);border:1px solid rgba(150,168,33,.25);}
+.stag-a{background:rgba(209,150,60,.12);color:#8a5a10;border:1px solid rgba(209,150,60,.3);}
+.stag-g{background:rgba(116,130,70,.1);color:var(--chf-olive-dk);border:1px solid rgba(116,130,70,.25);}
+.st{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;}
+
+.rt{background:var(--cream);border-left:4px solid var(--chf-amber);padding:14px 18px;margin-bottom:20px;border-radius:0 4px 4px 0;font-size:.87rem;color:var(--chf-dark-gray);line-height:1.7;}
+.rt strong{color:var(--chf-near-black);}
+.rt-label{font-size:.57rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--chf-amber);display:block;margin-bottom:5px;}
+.rt.olive{border-left-color:var(--chf-olive);}
+.rt.olive .rt-label{color:var(--chf-olive-dk);}
+.rt.teal{border-left-color:var(--chf-teal);}
+.rt.teal .rt-label{color:var(--chf-teal-dk);}
+
+/* ── LIFESPAN TRACK ── */
+.lifespan{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:24px;}
+@media(max-width:1100px){.lifespan{grid-template-columns:1fr 1fr 1fr;}}
+@media(max-width:700px){.lifespan{grid-template-columns:1fr 1fr;}}
+.ls-cell{padding:18px 16px;border-right:1px solid var(--rule);background:#fff;}
+.ls-cell:last-child{border-right:none;}
+.ls-top{height:6px;margin:-18px -16px 14px;border-radius:0;}
+.ls-icon{font-size:1.6rem;margin-bottom:6px;}
+.ls-age{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;}
+.ls-title{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--chf-near-black);margin-bottom:6px;line-height:1.2;}
+.ls-research{font-size:.75rem;color:var(--chf-dark-gray);line-height:1.55;margin-bottom:8px;}
+.ls-chf{font-size:.73rem;font-weight:600;color:var(--chf-olive-dk);line-height:1.5;padding-top:8px;border-top:1px solid var(--rule);}
+.ls-chf-label{font-size:.57rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chf-amber);display:block;margin-bottom:3px;}
+
+/* ── Chuckanut Health Foundation PROGRAM CARDS ── */
+.prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px;}
+@media(max-width:860px){.prog-grid{grid-template-columns:1fr;}}
+.prog-card{background:#fff;border:1px solid var(--rule);border-radius:5px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.05);}
+.pc-top{height:5px;}
+.pc-body{padding:18px 20px;}
+.pc-icon{font-size:1.5rem;margin-bottom:6px;}
+.pc-tag{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:2px;display:inline-block;margin-bottom:8px;}
+.pc-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--chf-near-black);margin-bottom:6px;line-height:1.25;}
+.pc-desc{font-size:.82rem;color:var(--chf-dark-gray);line-height:1.68;margin-bottom:10px;}
+.pc-bullets{list-style:none;padding:0;}
+.pc-bullets li{font-size:.79rem;color:var(--chf-dark-gray);padding:3px 0 3px 14px;position:relative;line-height:1.5;}
+.pc-bullets li::before{content:'→';position:absolute;left:0;color:var(--chf-amber);font-size:.7rem;}
+.pc-win{background:var(--cream);border-left:3px solid var(--chf-olive);padding:9px 12px;margin-top:10px;border-radius:0 3px 3px 0;font-size:.78rem;color:var(--chf-olive-dk);font-weight:600;line-height:1.5;}
+.pc-win-label{font-size:.57rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chf-olive-dk);display:block;margin-bottom:3px;}
+
+/* ── REEFNET ── */
+.ls-list{margin:4px 0 0 0;padding-left:14px;font-size:.72rem;color:var(--chf-dark-gray);line-height:1.75;}
+.ls-list li{margin-bottom:1px;}
+.reefnet{background:linear-gradient(140deg,#0c1f20,var(--chf-teal-dk),#1a2a10);border-radius:6px;padding:28px 32px;margin-bottom:24px;color:#fff;position:relative;overflow:hidden;}
+.reefnet::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(150,168,33,.08);}
+.rf-label{font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--chf-amber-lt);margin-bottom:8px;}
+.rf-title{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--chf-amber-lt);margin-bottom:16px;line-height:1.3;font-style:italic;}
+.rf-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:700px){.rf-grid{grid-template-columns:1fr;}}
+.rf-passage{font-size:.87rem;color:var(--chf-teal-lt);line-height:1.85;font-style:italic;border-left:2px solid var(--chf-amber);padding-left:16px;}
+.rf-meaning{display:flex;flex-direction:column;gap:10px;}
+.rf-element{background:rgba(255,255,255,.07);border-radius:4px;padding:11px 13px;}
+.rf-el-label{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chf-amber-lt);margin-bottom:4px;}
+.rf-el-text{font-size:.78rem;color:var(--chf-teal-lt);line-height:1.55;}
+.rf-src{font-size:.65rem;color:rgba(208,223,224,.5);margin-top:14px;font-style:normal;}
+
+/* ── AHW IMPACT ── */
+.ahw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+@media(max-width:760px){.ahw-grid{grid-template-columns:1fr 1fr;}}
+.ahw-card{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:14px 16px;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.ahw-icon{font-size:1.1rem;margin-bottom:5px;}
+.ahw-title{font-size:.8rem;font-weight:700;color:var(--chf-near-black);margin-bottom:4px;line-height:1.3;}
+.ahw-text{font-size:.75rem;color:var(--chf-dark-gray);line-height:1.55;}
+
+/* ── STAT GRID ── */
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:11px;margin-bottom:20px;}
+.sc{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:14px 16px;box-shadow:0 1px 5px rgba(0,0,0,.04);position:relative;overflow:hidden;}
+.sc::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;}
+.sc.t::before{background:var(--chf-teal);}
+.sc.o::before{background:var(--chf-olive);}
+.sc.a::before{background:var(--chf-amber);}
+.sc.g::before{background:var(--chf-olive-dk);}
+.scl{font-size:.58rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--chf-mid-gray);margin-bottom:6px;}
+.scv{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:900;line-height:1;color:var(--chf-near-black);}
+.scv.ok{color:var(--chf-olive-dk);}
+.scs{font-size:.77rem;color:var(--chf-dark-gray);margin-top:3px;line-height:1.45;}
+.stag-sm{display:inline-block;margin-top:5px;padding:2px 7px;border-radius:2px;font-size:.6rem;font-weight:700;}
+.tg{background:rgba(150,168,33,.1);color:var(--chf-olive-dk);}
+.ta{background:rgba(209,150,60,.1);color:#8a5a10;}
+
+/* ── HECKMAN CALLOUT ── */
+.heckman{background:var(--cream);border:1px solid var(--rule);border-radius:5px;padding:20px 24px;margin-bottom:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;align-items:center;}
+@media(max-width:760px){.heckman{grid-template-columns:1fr;}}
+.hk-center{text-align:center;}
+.hk-n{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:var(--chf-olive-dk);line-height:1;}
+.hk-l{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--chf-dark-gray);margin-top:4px;}
+.hk-sub{font-size:.75rem;color:var(--chf-dark-gray);margin-top:6px;font-style:italic;}
+.hk-text{font-size:.83rem;color:var(--chf-dark-gray);line-height:1.7;}
+.hk-text strong{color:var(--chf-near-black);}
+
+/* CHART */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+@media(max-width:860px){.cg{grid-template-columns:1fr;}}
+.cc{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:18px 20px;box-shadow:0 1px 5px rgba(0,0,0,.04);}
+.cct{font-size:.57rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--chf-amber);margin-bottom:2px;}
+.cctt{font-family:'Playfair Display',serif;font-size:1rem;color:var(--chf-near-black);margin-bottom:2px;}
+.ccs{font-size:.75rem;color:var(--chf-dark-gray);margin-bottom:12px;}
+.cw{position:relative;}.h250{height:250px;}.h280{height:280px;}
+.src{font-size:.63rem;color:#bbb;margin-top:7px;font-style:italic;}
+
+/* ACE CALLOUT */
+.ace{background:linear-gradient(135deg,#1a1010,#3a1820);border-radius:6px;padding:22px 26px;margin-bottom:22px;color:#fff;}
+.ace-label{font-size:.58rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--chf-amber-lt);margin-bottom:7px;}
+.ace-title{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--chf-amber-lt);margin-bottom:10px;line-height:1.3;}
+.ace-body{font-size:.86rem;color:#d8c8cc;line-height:1.75;}
+.ace-body strong{color:#fff;}
+.ace-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px;}
+@media(max-width:700px){.ace-stats{grid-template-columns:1fr 1fr;}}
+.as-cell{background:rgba(255,255,255,.07);border-radius:4px;padding:10px 12px;text-align:center;}
+.as-n{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--chf-amber-lt);line-height:1;}
+.as-l{font-size:.62rem;font-weight:700;letter-spacing:.06em;color:#d8c8cc;margin-top:3px;line-height:1.35;}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mi">
+    <a class="brand" href="index.html">
+      <div class="bmark">
+        <svg viewBox="0 0 40 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Mountains -->
+          <path d="M4 26 L13 10 L19 18 L24 8 L36 26 Z" fill="white" opacity=".9"/>
+          <!-- Water/reflection line -->
+          <line x1="2" y1="28.5" x2="38" y2="28.5" stroke="white" stroke-width="1.2" opacity=".6"/>
+          <!-- Reflection ripples -->
+          <path d="M8 31.5 Q13 30 18 31.5 Q23 33 28 31.5 Q32 30 36 31.5" stroke="white" stroke-width=".9" fill="none" opacity=".4"/>
+          <!-- Sun/moon -->
+          <circle cx="30" cy="12" r="3" fill="white" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="btext">
+        <div class="bname">Chuckanut Health Foundation</div>
+        <div class="bsub">Community Health &amp; Justice Data</div>
+      </div>
+    </a>
+    <a class="back" href="index.html">← All Dashboards</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hi">
+    <div class="eye">Prevention &amp; Investment · Lifespan Framework · April 2026</div>
+    <h1>What the research shows about prevention -<br>and what <em>Chuckanut Health Foundation</em><br>is doing in Whatcom County.</h1>
+    <p class="hero-deck">Published research documents associations between community conditions, early childhood supports, economic stability, behavioral health access, housing, social connection, and rates of justice system contact. This dashboard summarizes that research evidence and describes Chuckanut Health Foundation's work across the full lifespan in Whatcom County.</p>
+    <div class="hero-sts">
+      <div class="hs"><div class="hn">13%</div><div class="hl">annual ROI on birth-to-5 investment (Heckman)</div></div>
+      <div class="hs"><div class="hn">4+ ACEs</div><div class="hl">significantly associated with incarceration</div></div>
+      <div class="hs"><div class="hn">35%→18%</div><div class="hl">1-yr recidivism 2015→2019 as diversion expanded (Washington State University (WSU))</div></div>
+      <div class="hs"><div class="hn">5</div><div class="hl">Chuckanut Health Foundation program areas across the full lifespan</div></div>
+      <div class="hs"><div class="hn">$250M</div><div class="hl">Leveraged in public dollars for upstream investments, including the 0.2% Public Safety &amp; Health Sales Tax and the Healthy Children's Fund (county property tax)</div></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- ══ THE RESEARCH CASE ══ -->
+<div class="sh" style="margin-top:8px;"><span class="stag stag-o">The Evidence Base</span><div class="st">What the Research Shows</div></div>
+
+<div class="heckman">
+  <div class="hk-text">
+    <strong>James Heckman's Nobel Prize-winning research</strong> on early childhood investment showed that the earlier the investment in a child's development, the greater the return, economically, socially, and in terms of long-term contact with the justice system. Birth-to-5 interventions that address nutrition, stress, learning, and family stability produce adults who are more employed, healthier, and significantly less likely to be incarcerated.
+  </div>
+  <div class="hk-center">
+    <div class="hk-n">13%</div>
+    <div class="hk-l">Annual return on investment</div>
+    <div class="hk-sub">Birth-to-5 early childhood investment, Heckman reports returns among the highest documented for any public investment studied</div>
+  </div>
+  <div class="hk-text">
+    The investment case does not weaken as people age, it shifts. Teen mental health, third spaces, mentorship, and housing stability during adulthood all reduce justice system contact. And the research on aging well is equally clear: social isolation in older adults is a profound health risk, with consequences for the entire community. The research literature documents associations between conditions at each life stage and later health and justice outcomes.
+  </div>
+</div>
+
+<!-- ACE CALLOUT -->
+<div class="ace">
+  <div class="ace-label">Adverse Childhood Experiences (ACEs) Research</div>
+  <div class="ace-title">Incarceration meets the ACE definition. The research documents associations between ACE exposure, behavioral health challenges, and justice system contact.</div>
+  <div class="ace-body">The landmark ACE Study found that traumatic childhood experiences, abuse, neglect, household dysfunction, parental incarceration, housing instability, accumulate and compound over time. <strong>Four or more ACEs are significantly associated with mental health challenges, substance use disorder, and contact with the justice system.</strong> Poverty is an ACE. Housing instability is an ACE. Experiencing racism is an ACE. The 2025 homelessness report shows 75% of unhoused Whatcom County households have a mental health disability, the research literature documents associations between childhood adversity, housing instability, and behavioral health challenges.</div>
+  <div class="ace-stats">
+    <div class="as-cell"><div class="as-n">4+</div><div class="as-l">ACEs significantly associated with incarceration</div></div>
+    <div class="as-cell"><div class="as-n">75%</div><div class="as-l">of unhoused county households have mental health disability</div></div>
+    <div class="as-cell"><div class="as-n">29%</div><div class="as-l">of Whatcom 10th graders report persistent sadness</div></div>
+    <div class="as-cell"><div class="as-n">1 in 24</div><div class="as-l">Whatcom students experienced homelessness in 2024-25</div></div>
+  </div>
+</div>
+
+<!-- ══ LIFESPAN TRACK ══ -->
+<div class="sh"><span class="stag stag-t">The Lifespan Framework</span><div class="st">Every Stage Is a Prevention Opportunity</div></div>
+
+<div class="rt olive">
+  <span class="rt-label">The Frame</span>
+  Published research documents associations between conditions at each life stage, prenatal care through aging well, and rates of justice system contact. Chuckanut Health Foundation's work is organized around this lifespan continuum, investing across all five stages described below.
+</div>
+
+<div class="lifespan">
+  <div class="ls-cell">
+    <div class="ls-top" style="background:linear-gradient(90deg,var(--chf-olive),var(--chf-olive-dk));"></div>
+    <div class="ls-icon">🌱</div>
+    <div class="ls-age" style="color:var(--chf-olive-dk);">Birth to 5</div>
+    <div class="ls-title">Healthy Starts</div>
+    <div class="ls-research">Heckman: 13% annual ROI. Quality childcare, parental support, nutrition, and stress reduction produce measurable cognitive and social-emotional development. Studies including the Perry Preschool longitudinal research document long-term cost reductions including in justice system contact.</div>
+    <div class="ls-chf"><span class="ls-chf-label" style="color:var(--chf-olive-dk);">Chuckanut Health Foundation's Work</span><ul class="ls-list"><li>Established Whatcom County's Healthy Children's Fund, one of the county's most significant upstream health investments</li><li>Technical assistance and grant-writing support to childcare providers; 8 awards from the childcare innovation RFP</li><li>Collaborated with Family Council, parents with a pathway to impact policy</li><li>Ongoing engagement with Healthy Children's Fund governance</li><li>Litigation to challenge repeal of the Fund, affirmed by the Court of Appeals</li></ul></div>
+  </div>
+  <div class="ls-cell">
+    <div class="ls-top" style="background:linear-gradient(90deg,var(--chf-teal),var(--chf-teal-dk));"></div>
+    <div class="ls-icon">🧠</div>
+    <div class="ls-age" style="color:var(--chf-teal-dk);">Youth &amp; Teens</div>
+    <div class="ls-title">Mental Health &amp; Connection</div>
+    <div class="ls-research">Adolescents with trusted adults and safe third spaces have dramatically lower rates of substance use, depression, and justice system contact. 29.1% of Whatcom 10th graders report persistent sadness. 16.1% have considered suicide. Connection is protective.</div>
+    <div class="ls-chf"><span class="ls-chf-label" style="color:var(--chf-teal-dk);">Chuckanut Health Foundation's Work</span>
+<ul class="ls-list">
+  <li>Community needs assessments on youth mental health</li>
+  <li>Convened groups around third spaces and mentorship</li>
+  <li>Created space for relationship-building and healing for K–12 teachers and medical professionals</li>
+  <li>Generated youth mental health report, then hosted ongoing roundtables to activate it</li>
+  <li>Funding partner projects to build third spaces and mentorship opportunities</li>
+  <li>Elevating student and parent voice in policy and program design</li>
+</ul></div>
+  </div>
+  <div class="ls-cell">
+    <div class="ls-top" style="background:linear-gradient(90deg,var(--chf-amber),#b87020);"></div>
+    <div class="ls-icon">🏘️</div>
+    <div class="ls-age" style="color:#8a5a10;">Community &amp; Place</div>
+    <div class="ls-title">Civic Power &amp; Belonging</div>
+    <div class="ls-research">Community connectedness and civic participation are documented protective factors against crime. Places where residents have decision-making power over their own community health produce better outcomes than places where decisions are made for them.</div>
+    <div class="ls-chf"><span class="ls-chf-label" style="color:#8a5a10;">Chuckanut Health Foundation's Work</span><ul class="ls-list"><li>Supporting community leadership from the ground up in East Whatcom</li><li>Piloted community-owned process for policy development</li><li>Celebrated, grieved, protested, and co-created with communities of color</li><li>Elevated community voice through a study designed and led by community members</li><li>Founding sponsor and backbone for the <strong>Whatcom Racial Equity Commission</strong>, built through an exhaustive, inclusive community-led process; now independently led</li><li>Began process for an NAACP chapter and potentially a youth chapter</li></ul></div>
+  </div>
+  <div class="ls-cell">
+    <div class="ls-top" style="background:linear-gradient(90deg,#c05a1a,#8a3a0a);"></div>
+    <div class="ls-icon">🤝</div>
+    <div class="ls-age" style="color:#7a3010;">Adults &amp; Recovery</div>
+    <div class="ls-title">Opioid Response &amp; Re-entry</div>
+    <div class="ls-research">Addiction is a health condition. Medication-assisted treatment (Medication-Assisted Treatment (MAT)), peer support, and harm reduction approaches are documented in published research as associated with reduced mortality and reduced rates of justice system contact. Re-entry with connection is the difference between cycling and stability.</div>
+    <div class="ls-chf"><span class="ls-chf-label" style="color:#7a3010;">Chuckanut Health Foundation's Work</span><ul class="ls-list"><li>Buprenorphine in the Field by select EMS personnel, cutting-edge access to MOUD at the point of crisis</li><li>MOUD treatment expanded at PeaceHealth Emergency Room; ScaleNW network developed</li><li>Impact Fund: 133 families, $32,000 in one year, critical flexible emergency support</li><li>Criminal justice system change: Prosecutorial Diversion, warrant quashing, ITA reimagining</li><li>~1,460 people engaged across summits, webinars, Native Transformations, Re-Entry Simulations</li><li>Government declarations of emergency: Lummi Nation, County Council, Bellingham, Ferndale</li><li>Lunches between prosecutors and formerly incarcerated individuals, building relationships that changed policy</li></ul></div>
+  </div>
+  <div class="ls-cell">
+    <div class="ls-top" style="background:linear-gradient(90deg,var(--chf-mid-gray),var(--chf-dark-gray));"></div>
+    <div class="ls-icon">🌿</div>
+    <div class="ls-age" style="color:var(--chf-dark-gray);">Older Adults</div>
+    <div class="ls-title">Aging Well</div>
+    <div class="ls-research">Social isolation in older adults is associated with cognitive decline, depression, and increased emergency service use. Communities where older adults age with dignity and connection have lower overall rates of crisis-driven system contact.</div>
+    <div class="ls-chf"><span class="ls-chf-label" style="color:var(--chf-dark-gray);">Chuckanut Health Foundation's Work</span><ul class="ls-list"><li>Conducted extensive community needs assessments across the county</li><li>Developed the Aging Well Whatcom Blueprint, 6 focus areas, policy recommendations</li><li>Pathways for intergenerational connection; leveraged arts to shift culture around aging</li><li>Created opportunities for older adults to tell their own stories</li><li>Advocacy for sustainable senior centers across Whatcom County</li><li>Support for <strong>Dementia Support NW</strong>, connecting families facing dementia to care and community</li><li>Lara Welker's leadership: helped City of Bellingham pilot <strong>Nesterly</strong>, roommate matching for seniors seeking connection, belonging, and income, and people seeking affordable housing</li><li>Supported feasibility and growth for <strong>Lummi Island Health &amp; Wellness Program</strong></li></ul></div>
+  </div>
+  
+  <div class="ls-cell">
+    <div class="ls-top" style="background:linear-gradient(90deg,var(--chf-teal),var(--chf-teal-dk));"></div>
+    <div class="ls-icon">♾️</div>
+    <div class="ls-age" style="color:var(--chf-teal-dk);">Across the Lifespan</div>
+    <div class="ls-title">Care for a Lifetime</div>
+    <div class="ls-research">Health is not a destination, it is a practice across a whole life. This year, Chuckanut Health Foundation's cross-cutting focus includes: <strong>healthcare access</strong> as Medicaid cuts loom, with ripple effects across every system we touch; <strong>human-centered system design</strong> to ensure care works for the people who need it most; and <strong>care for the caregivers</strong>, workforce support for the people who hold this community together.</div>
+    <div class="ls-chf"><span class="ls-chf-label" style="color:var(--chf-teal-dk);">Chuckanut Health Foundation's Work</span><ul class="ls-list"><li>Advocacy for healthcare access as federal Medicaid cuts threaten the most vulnerable, with ripple effects across every system Chuckanut Health Foundation touches</li><li>Convening and supporting the <strong>Family Care Network Primary Care Fund &amp; Partnership</strong> and the <strong>Northwest Medical Society Partnership</strong> to strengthen primary care capacity</li><li>Human-centered system design, ensuring care works for the people who need it most, not only those easiest to serve</li><li>Workforce support and development across the care system, from clinicians to community health workers to peer support</li><li>Care for the caregivers, because the people who hold our community together need to be held too</li><li>Backbone support for <strong>Healthy Whatcom Partnership</strong> (with the Whatcom County Health Department) and the <strong>Oral Health Coalition</strong></li><li>Fiscal sponsorship of the <strong>Health Ministries Network</strong> and <strong>Oasis</strong>, community health workers serving migrant communities</li></ul></div>
+  </div>
+<!-- CROSS-CUTTING BANNER -->
+<div style="grid-column:1/-1;background:linear-gradient(90deg,var(--chf-teal-dk),#2e5c3f);border-radius:0 0 4px 4px;padding:14px 20px;">
+  <span style="font-size:.58rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.7);display:block;margin-bottom:8px;">Cross-Cutting Themes, Running Through All Five Stages</span>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px 20px;">
+    <div style="font-size:.75rem;color:#fff;line-height:1.5;"><strong>Science of aging well</strong>, promoting what we know keeps people healthy longer.</div>
+    <div style="font-size:.75rem;color:#fff;line-height:1.5;"><strong>Civic connection &amp; belonging</strong>, supporting community belonging and full participation in civic life.</div>
+    <div style="font-size:.75rem;color:#fff;line-height:1.5;"><strong>Structural equity</strong>, addressing the underlying causes and conditions that shape healthy opportunities and outcomes.</div>
+    <div style="font-size:.75rem;color:#fff;line-height:1.5;"><strong>Grassroots leadership</strong>, ensuring every issue Chuckanut Health Foundation works on is informed and led by authentic community voices and those most impacted.</div>
+    <div style="font-size:.75rem;color:#fff;line-height:1.5;"><strong>Early childhood as prevention</strong>, the first years as the foundation for a lifetime of health.</div>
+    <div style="font-size:.75rem;color:#fff;line-height:1.5;"><strong>Care across the lifespan</strong>, healthcare access, care for the caregivers, and human-centered system design at every stage.</div>
+  </div>
+</div>
+</div>
+
+<!-- ══ Chuckanut Health Foundation PROGRAMS ══ -->
+<div class="sh"><span class="stag stag-o">Chuckanut Health Foundation's Work</span><div class="st">How Chuckanut Health Foundation Works, and What We're Doing Across the Lifespan</div></div>
+
+<!-- LUMMI HONOR + REEFNET -->
+<div class="reefnet">
+  <div class="rf-label">All Hands Whatcom · Lummi Nation · A Teaching We Are Honored to Follow</div>
+  <div class="rf-title">The Reefnet Model of Wellness, a framework for how we hold each other.</div>
+
+  <!-- SOVEREIGNTY FRAMING -->
+  <div style="background:rgba(0,0,0,.22);border-left:3px solid var(--chf-amber);border-radius:0 4px 4px 0;padding:14px 18px;margin-bottom:22px;max-width:960px;">
+    <div style="font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--chf-amber-lt);margin-bottom:6px;">Honoring Lummi Leadership &amp; Sovereignty</div>
+    <div style="font-size:.84rem;color:var(--chf-teal-lt);line-height:1.8;">
+      Lummi Nation is a sovereign nation and a leader in this region, in governance, in cultural knowledge, in community care, and in how a community can respond to crisis with wisdom, relationship, and accountability. Lummi Nation leaders have been present and influential in every aspect of All Hands Whatcom's work. The Reefnet Model of Wellness is rooted in Coast Salish oral tradition and the Lummi practice of reefnet fishing, one of the most complete expressions of community health we have encountered. <strong style="color:#fff;">Chuckanut Health Foundation does not own this framework and does not claim it as ours.</strong> What follows is Chuckanut Health Foundation's interpretation of a teaching we have been honored to receive, and how it shapes how we show up across the lifespan of our work. We are grateful to have been taught, to have listened, and to follow where Lummi Nation leads.
+    </div>
+  </div>
+
+  <!-- PASSAGE + FOUR ELEMENTS SIDE BY SIDE -->
+  <div class="rf-grid">
+    <div class="rf-passage">
+      In Coast Salish oral traditions, salmon were once people, and people just like the salmon today, are most drawn to swim with the currents. The forces in people's lives, their families and communities, can be like currents pulling and carrying them in different directions.
+      <br><br>
+      Properly set reef nets can guide the salmon on either ebb or flow of the tide. The anchors of the net are like the individual and spiritual characteristics of a person. Some anchors do not carry enough weight to keep the net strong, but with time the right amount of weight can be added to hold the line and shore up the passage.
+      <br><br>
+      Protective factors, like floats on a net, help keep a person, family and community open to wellness, and provide for safe passage through life's ebbs and flows. The net, like a mother's womb, represents life and transformation, outcomes of a safe passage.
+      <br><br>
+      Watchmen in the cedar canoes keep lookout for salmon entering the net. At the right moment the net is pulled into the inshore canoe and fish are deposited in the shore canoe. The people on the canoes each know their place and purpose as part of the crew. And working together, they support the net from both sides.
+    </div>
+
+    <div class="rf-meaning">
+      <div class="rf-element">
+        <div class="rf-el-label">⤳ The Current</div>
+        <div class="rf-el-text">The forces in a person's life, family, community, historical trauma, structural conditions, the economy, the policies we live inside. These are real and they are moving. Chuckanut Health Foundation's work begins with reading the current honestly: naming what is actually carrying people toward or away from wellness, rather than assigning blame to the person being carried.</div>
+      </div>
+      <div class="rf-element">
+        <div class="rf-el-label">⚓ The Anchors</div>
+        <div class="rf-el-text">Individual and spiritual characteristics, the things that hold a person in place: culture, identity, relationship, belonging, faith, a sense of purpose. Treatment and services that do not engage the anchors do not hold. Chuckanut Health Foundation's partnerships with culturally grounded organizations, lived-experience leaders, and community-based providers are about strengthening anchors, not replacing them.</div>
+      </div>
+      <div class="rf-element">
+        <div class="rf-el-label">🜂 The Floats</div>
+        <div class="rf-el-text">Protective factors, what keeps the net open to wellness. Housing, connection, access to care, cultural affirmation, economic stability, safe community. These are what Chuckanut Health Foundation's upstream investments build. Floats are not luxuries; without them, the net closes and people are lost to currents that were never theirs to fight alone.</div>
+      </div>
+      <div class="rf-element">
+        <div class="rf-el-label">🛶 The Crew</div>
+        <div class="rf-el-text">No one holds the net alone. EMS, hospitals, prosecutors, public defenders, schools, tribal health centers, faith communities, families, Chuckanut Health Foundation, each knows their place and purpose. Working together from both sides of the canoe is what All Hands Whatcom means. It is what real coordination looks like when a community chooses to hold each other.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING NOTE -->
+  <div style="margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:.78rem;color:var(--chf-teal-lt);line-height:1.75;max-width:960px;">
+    Chuckanut Health Foundation is also guided by other frameworks for community health practice, the Spectrum of Community Engagement to Ownership, the PRECEDE-PROCEED model, and the Groundwater approach to health equity, each of which affirms what the Reefnet Model embodies: <em style="color:var(--chf-amber-lt);">health is relational, structural, and communal.</em>
+  </div>
+
+  <div class="rf-src">
+    Passage: Coast Salish oral tradition as shared through the Lummi Nation's work on the Opioid Response Framework and in partnership with All Hands Whatcom. Interpretation: Chuckanut Health Foundation's understanding of how this teaching shapes our work, offered with gratitude and without claim of ownership.
+  </div>
+</div>
+
+<div class="sh"><span class="stag stag-g">Uplifting Grassroots Leadership</span><div class="st">Fiscally Sponsored Partners &amp; 2026 Grant Investments</div></div>
+
+<div style="background:linear-gradient(135deg,#0d1a10,#1a2d20);border-radius:6px;padding:20px 26px;margin:16px 0;">
+  <p style="font-size:.9rem;color:#fff;font-family:'Playfair Display',serif;font-style:italic;line-height:1.6;margin-bottom:10px;">Every child gets a healthy start. Every person receives the care they need throughout their lifetime.</p>
+  <p style="font-size:.83rem;color:#c8dcd0;line-height:1.75;">Chuckanut Health Foundation is the nonprofit backbone home for a growing family of fiscally sponsored partners, organizations doing direct care, community health work, and grassroots leadership across Whatcom County. We are honored and proud to support so many partners whose work advances our shared vision across the full lifespan.</p>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;">
+  <div style="background:#fff;border:1px solid rgba(35,31,32,.08);border-radius:4px;padding:16px 18px;border-top:3px solid #2e5c3f;">
+    <div style="font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#2e5c3f;margin-bottom:10px;">Fiscally Sponsored Programs &amp; Partners</div>
+    <div style="font-size:.82rem;color:#58585a;line-height:2.1;">
+      Recovery Café Bellingham &nbsp;·&nbsp; Chardi Kala Project<br>
+      BIPOC Women's ReStorying Retreat &nbsp;·&nbsp; Hearts to Soles<br>
+      Health Ministries Network &nbsp;·&nbsp; Whatcom Food Network<br>
+      Oral Health Coalition<br>
+      Oasis, Community Health Workers for Migrant Communities<br>
+      Healthy Whatcom Partnership (with Whatcom County Health Dept.)<br>
+      Northwest Medical Society Partnership<br>
+      Family Care Network Primary Care Fund &amp; Partnership<br>
+      Halogen, Support for Black and Brown Youth<br>
+      Catch Me, Rural Mental Health Support for Youth<br>
+      PRIME Sports Clinics, Free Sports Clinics for Youth<br>
+    </div>
+    <p style="font-size:.68rem;color:#939598;margin-top:8px;font-style:italic;">Not exhaustive, Chuckanut Health Foundation continues to onboard new partners as community needs evolve.</p>
+  </div>
+  <div style="background:#fff;border:1px solid rgba(35,31,32,.08);border-radius:4px;padding:16px 18px;border-top:3px solid #d1963c;">
+    <div style="font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#c17a28;margin-bottom:8px;">2026 Open Grant Round, 45 Organizations · $588,020</div>
+    <p style="font-size:.78rem;color:#58585a;line-height:1.65;margin-bottom:10px;">71 organizations applied across 7 priority areas requesting $1.67M. Chuckanut Health Foundation funded 45, our most expansive round to date. These organizations are Chuckanut Health Foundation's boots on the ground: the practitioners, navigators, educators, clinicians, and community builders who translate our vision into lived reality.</p>
+    <table style="width:100%;font-size:.73rem;border-collapse:collapse;">
+      <tr style="background:#f9f8f4;"><td style="padding:4px 8px;font-weight:700;color:#231f20;border-bottom:1px solid rgba(35,31,32,.08);">Priority Area</td><td style="padding:4px 8px;color:#58585a;border-bottom:1px solid rgba(35,31,32,.08);">Selected Recipients</td></tr>
+      <tr><td style="padding:5px 8px;font-weight:600;color:#1f5878;vertical-align:top;border-bottom:1px solid rgba(35,31,32,.06);">Youth Mental Health</td><td style="padding:5px 8px;color:#58585a;border-bottom:1px solid rgba(35,31,32,.06);">Ferndale Youth Collective · NAMI Whatcom · Nooksack Valley SD · Whatcom Dispute Resolution · The Resilient Project · FuturesNW · Make.Shift · Gifts of Music NW · Roots &amp; Resilience · Compass Health · Animals as Natural Therapy</td></tr>
+      <tr style="background:#fafaf8;"><td style="padding:5px 8px;font-weight:600;color:#1f5878;vertical-align:top;border-bottom:1px solid rgba(35,31,32,.06);">Healthcare Access</td><td style="padding:5px 8px;color:#58585a;border-bottom:1px solid rgba(35,31,32,.06);">Clean Cut Futures · Unity Care NW · Planned Parenthood · WC Medical Reserve Corps · WC Fire District 16 · Health Ministries Network · Opportunity Council/WRIC</td></tr>
+      <tr><td style="padding:5px 8px;font-weight:600;color:#2e5c3f;vertical-align:top;border-bottom:1px solid rgba(35,31,32,.06);">Civic Belonging &amp; Equity</td><td style="padding:5px 8px;color:#58585a;border-bottom:1px solid rgba(35,31,32,.06);">Racial Unity Now · Vamos Outdoors · HEZ Foothills Engage · HEZ Vehicle Scholarship · Whatcom Literacy Council · Downtown Bellingham Partnership · Community Boating Center · Max Higbee Center · BPS Racial Literacy</td></tr>
+      <tr style="background:#fafaf8;"><td style="padding:5px 8px;font-weight:600;color:#2e5c3f;vertical-align:top;border-bottom:1px solid rgba(35,31,32,.06);">Healthy Children &amp; Families</td><td style="padding:5px 8px;color:#58585a;border-bottom:1px solid rgba(35,31,32,.06);">Communities in Schools · Skookum Kids · Common Threads Farm · Kids in Motion Therapy · United Way of Whatcom County</td></tr>
+      <tr><td style="padding:5px 8px;font-weight:600;color:#6c8a8b;vertical-align:top;border-bottom:1px solid rgba(35,31,32,.06);">Seniors &amp; Aging</td><td style="padding:5px 8px;color:#58585a;border-bottom:1px solid rgba(35,31,32,.06);">Dementia Support NW · Whatcom Council on Aging · Palliative Care Institute · Lummi Island Health &amp; Wellness · Christian Health Care Center · Allied Arts</td></tr>
+      <tr style="background:#fafaf8;"><td style="padding:5px 8px;font-weight:600;color:#6c8a8b;vertical-align:top;border-bottom:1px solid rgba(35,31,32,.06);">Basic Needs</td><td style="padding:5px 8px;color:#58585a;border-bottom:1px solid rgba(35,31,32,.06);">Whatcom Clubhouse · A Watered Garden · Twin Sisters Mobile Market · Ferndale Community Services · Catholic Community Services</td></tr>
+      <tr><td style="padding:5px 8px;font-weight:600;color:#8b2a2a;vertical-align:top;">Opioid Epidemic</td><td style="padding:5px 8px;color:#58585a;">Recovery Café · Cascade Medical Advantage</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ROI CHART -->
+<div class="sh"><span class="stag stag-t">The Investment Case</span><div class="st">Prevention Pays, What the Data Shows About Returns</div></div>
+
+<div class="cg">
+  <div class="cc">
+    <div class="cct">Heckman Equation · Perry Preschool · RAND</div>
+    <div class="cctt">Return on Investment by Intervention Stage</div>
+    <div class="ccs">Earlier investment produces higher returns, per dollar invested, per year</div>
+    <div class="cw h250"><canvas id="ch-roi"></canvas></div>
+    <p class="src">Sources: Heckman Equation (birth-to-5); RAND Corporation early childhood research; Perry Preschool longitudinal study; WSU Progress Report (diversion).</p>
+  </div>
+  <div class="cc">
+    <div class="cct">ACE Research · WSU Progress Report 2023</div>
+    <div class="cctt">Recidivism Trend, Whatcom County, WSU Analysis</div>
+    <div class="ccs">1-year recidivism in Whatcom County per WSU 2023: 35% (2015 cohort) → 18% (2019 cohort)</div>
+    <div class="cw h250"><canvas id="ch-recid"></canvas></div>
+    <p class="src">Source: WSU Washington Rural Jails Network Progress Report 2023. 1-year recidivism by booking year cohort.</p>
+  </div>
+</div>
+
+<div class="rt teal">
+  <span class="rt-label">The Connection to the Jail Debate</span>
+  Whatcom County's current planning cycle involves decisions about both justice facility capacity (addressed in the Pasquo forecast and STV/EP&A analyses) and upstream behavioral health investment (addressed in the Interlocal Agreement (ILA) and Implementation Plan). The research summarized on this page, on early childhood investment, ACEs, and recidivism trends, is part of the evidence base that policymakers and community members can draw on in evaluating those decisions. Chuckanut Health Foundation's role includes both direct programming across the lifespan and participation in the governance structures (including as Incarceration Prevention and Reduction Task Force (IPRTF) co-chair) that shape how the sales tax revenue is allocated.
+</div>
+
+</main>
+
+<footer style="background:var(--chf-teal-dk);color:var(--chf-teal-lt);padding:22px 36px;font-size:.72rem;line-height:1.7;margin-top:20px;">
+  <div style="max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+    <div><strong style="color:#fff;">Sources:</strong> Heckman Equation (heckmanequation.org); Perry Preschool Project longitudinal data; CDC ACE Study; WSU Washington Rural Jails Network Progress Report 2023; HYS 2023 Whatcom County Grade 10; Whatcom County Homelessness Report July 2025; All Hands Whatcom impact documentation; Chuckanut Health Foundation program records.</div>
+    <div><strong style="color:#fff;">About Chuckanut Health Foundation:</strong> Chuckanut Health Foundation invests experience and resources to strengthen and advance individual and community health in Whatcom County. "We invest right here, right now for a healthier tomorrow." All Chuckanut strategic initiatives are done in collaboration with people with lived experience, especially those from communities historically excluded from civic spaces. <em>Chuckanut Health Foundation, April 2026. Chuckanut Health Foundation's Executive Director serves as co-chair of the IPRTF referenced in the justice planning process, this disclosure is provided so readers can weigh that connection in assessing the framing of this dashboard.</em></div>
+  </div>
+  <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(208,223,224,.2);color:rgba(208,223,224,.5);font-size:.65rem;">
+    Investing today for a healthier tomorrow. · chuckanuthealthfoundation.org
+  </div>
+</footer>
+
+<script>
+Chart.defaults.font.family = "'Nunito Sans', Helvetica, Arial, sans-serif";
+Chart.defaults.color = '#58585a';
+const T='#6c8a8b', O='#96a821', A='#d1963c', N='#58585a', Tdk='#4a6364', Odk='#758246';
+
+// ROI chart
+new Chart(document.getElementById('ch-roi'),{
+  type:'bar',
+  data:{
+    labels:['Birth to 5\n(Heckman)','Preschool\n(Perry)','K-12\nQuality Ed','Teen\nMentorship','Adult\nJob Training','Diversion\nPrograms','Incarceration'],
+    datasets:[{
+      data:[13,7,5,4,2.5,3,-0.5],
+      backgroundColor:[O,O,T,T,A,A,N+'88'],
+      borderRadius:4
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>c.raw>0?`$${c.raw} return per $1 invested`:'Net negative return'}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:9}}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10},callback:v=>v>0?'$'+v:'$'+v},
+        title:{display:true,text:'Approx. return per $1 invested',font:{size:10}}}
+    }
+  }
+});
+
+// Recidivism chart
+new Chart(document.getElementById('ch-recid'),{
+  type:'line',
+  data:{
+    labels:['2015','2016','2017','2018','2019','2020','2021'],
+    datasets:[
+      {label:'1-year recidivism',data:[35,32,28,24,18,18,null],borderColor:Tdk,backgroundColor:'transparent',tension:.4,pointRadius:5,borderWidth:2.5},
+      {label:'2-year recidivism',data:[43,40,36,31,23,null,null],borderColor:A,backgroundColor:'transparent',tension:.4,pointRadius:5,borderWidth:2,borderDash:[5,3]}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10}}}},
+    scales:{
+      x:{grid:{display:false}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10},callback:v=>v+'%'},
+        title:{display:true,text:'% re-entering jail within period',font:{size:10}}}
+    }
+  }
+});
+</script>
+<div style="background:#f6f2ea;border-top:2px solid #d1963c;padding:14px 36px;font-size:.72rem;color:#58585a;line-height:1.7;text-align:center;">
+  <strong style="color:#231f20;">⚠ Beta Project</strong>, This data initiative is under active development. Figures, methodology, and content are subject to revision. If you notice an error, have additional data, or want to flag an omission, please email <a href="mailto:info@chuckanuthealthfoundation.org" style="color:#c07c18;font-weight:600;">info@chuckanuthealthfoundation.org</a>. We are grateful for corrections.
+</div>
+</body>
+</html>

@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crime Rates & NIBRS Data, Whatcom County | Chuckanut Health Foundation</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* ── Chuckanut Health Foundation BRAND COLORS ── */
+  --chf-teal:#6c8a8b;
+  --chf-teal-dk:#4a6364;
+  --chf-teal-lt:#d0dfe0;
+  --chf-olive:#96a821;
+  --chf-olive-dk:#758246;
+  --chf-amber:#d1963c;
+  --chf-near-black:#231f20;
+  --chf-dark-gray:#58585a;
+  --chf-mid-gray:#939598;
+  /* Brand color mappings for existing variables */
+  --forest:#4a6364;
+  --moss:#758246;
+  --sage:#96a821;
+  --fern:#d0dfe0;
+  --mist:#e8f0e8;
+  --amber:#d1963c;
+  --amber-lt:#f0c878;
+  --copper:#8a5a10;
+  --navy:#231f20;
+  --slate:#58585a;
+  --sky:#6c8a8b;
+  --forest: #1a3a2a;
+  --moss: #2d5a3d;
+  --sage: #5a8a6a;
+  --fern: #8ab89a;
+  --mist: #c8ddd0;
+  --cream: #f5f0e8;
+  --paper: #faf8f3;
+  --ink: #1c1c1c;
+  --steel: #4a5568;
+  --copper: #c07830;
+  --amber: #e8a840;
+  --rose: #c05050;
+  --sky: #3a7a9a;
+  --plum: #6a3a6a;
+  --border: rgba(26,58,42,0.12);
+  --shadow: 0 2px 20px rgba(26,58,42,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Source Sans 3', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+
+/* HEADER */
+.header { background: var(--forest); color: white; padding: 0; position: sticky; top: 0; z-index: 200; border-bottom: 3px solid var(--copper); }
+.header-inner { max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.header-brand { display: flex; align-items: center; gap: 12px; }
+.header-logo { width: 36px; height: 36px; background: var(--copper); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 16px; color: white; }
+.header-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--mist); line-height: 1.2; }
+.header-title span { display: block; font-size: 0.65rem; font-family: 'Source Sans 3', sans-serif; color: var(--fern); letter-spacing: 0.1em; text-transform: uppercase; }
+.header-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-btn { background: transparent; border: 1px solid rgba(200,221,208,0.25); color: var(--mist); padding: 5px 13px; border-radius: 3px; font-family: 'Source Sans 3', sans-serif; font-size: 0.75rem; font-weight: 500; cursor: pointer; transition: all 0.18s; letter-spacing: 0.04em; }
+.nav-btn:hover, .nav-btn.active { background: var(--moss); border-color: var(--fern); color: white; }
+
+/* HERO */
+.hero { background: linear-gradient(135deg, #0f2218 0%, var(--forest) 50%, var(--moss) 100%); color: white; padding: 48px 32px 44px; }
+.hero-inner { max-width: 1280px; margin: 0 auto; }
+.hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); font-weight: 600; margin-bottom: 10px; }
+.hero-heading { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.12; color: white; margin-bottom: 14px; }
+.hero-heading em { color: var(--amber); font-style: italic; }
+.hero-sub { max-width: 720px; color: var(--mist); font-size: 1rem; line-height: 1.7; font-weight: 300; }
+.hero-stats { display: flex; gap: 28px; margin-top: 32px; flex-wrap: wrap; }
+.hero-stat { border-left: 3px solid var(--copper); padding-left: 14px; }
+.hero-stat-num { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--amber); line-height: 1; }
+.hero-stat-label { font-size: 0.73rem; color: var(--fern); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; margin-top: 3px; }
+
+/* MAIN */
+.main { max-width: 1280px; margin: 0 auto; padding: 40px 32px 80px; }
+.section { display: none; }
+.section.active { display: block; }
+
+/* SECTION HEADER */
+.sec-hdr { border-bottom: 2px solid var(--border); padding-bottom: 18px; margin-bottom: 30px; }
+.sec-eyebrow { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--copper); font-weight: 600; margin-bottom: 5px; }
+.sec-title { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--forest); line-height: 1.2; }
+.sec-desc { color: var(--steel); font-size: 0.9rem; line-height: 1.7; max-width: 800px; margin-top: 9px; }
+
+/* STAT ROW */
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.stat-card { background: white; border: 1px solid var(--border); border-radius: 7px; padding: 18px 20px; box-shadow: var(--shadow); position: relative; overflow: hidden; transition: transform 0.18s; }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--moss); }
+.stat-card.copper::before { background: var(--copper); }
+.stat-card.rose::before { background: var(--rose); }
+.stat-card.sky::before { background: var(--sky); }
+.stat-card.plum::before { background: var(--plum); }
+.stat-card:hover { transform: translateY(-2px); }
+.stat-label { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); font-weight: 600; margin-bottom: 7px; }
+.stat-value { font-family: 'Playfair Display', serif; font-size: 1.85rem; color: var(--forest); line-height: 1; }
+.stat-sub { font-size: 0.76rem; color: var(--steel); margin-top: 4px; }
+.stat-delta { display: inline-block; margin-top: 5px; padding: 2px 7px; border-radius: 3px; font-size: 0.7rem; font-weight: 600; }
+.delta-up { background: rgba(192,80,80,0.1); color: var(--rose); }
+.delta-down { background: rgba(45,90,61,0.1); color: var(--moss); }
+.delta-flat { background: rgba(74,85,104,0.08); color: var(--steel); }
+
+/* CHART CARDS */
+.chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 28px; }
+.chart-grid.single { grid-template-columns: 1fr; }
+.chart-grid.thirds { grid-template-columns: 1fr 1fr 1fr; }
+@media (max-width: 860px) { .chart-grid, .chart-grid.thirds { grid-template-columns: 1fr; } }
+.chart-card { background: white; border: 1px solid var(--border); border-radius: 7px; padding: 22px; box-shadow: var(--shadow); }
+.chart-card-title { font-family: 'Playfair Display', serif; font-size: 1.02rem; color: var(--forest); margin-bottom: 4px; }
+.chart-card-sub { font-size: 0.76rem; color: var(--steel); margin-bottom: 16px; }
+.chart-wrap { position: relative; height: 260px; }
+.chart-wrap.tall { height: 340px; }
+.chart-wrap.xl { height: 420px; }
+.source-note { font-size: 0.7rem; color: #aaa; margin-top: 10px; font-style: italic; }
+
+/* CALLOUT */
+.callout { background: rgba(26,58,42,0.04); border-left: 4px solid var(--moss); border-radius: 0 6px 6px 0; padding: 14px 18px; margin-bottom: 22px; font-size: 0.87rem; color: var(--steel); line-height: 1.65; }
+.callout strong { color: var(--forest); }
+.callout.amber { border-left-color: var(--copper); }
+.callout.rose { border-left-color: var(--rose); }
+.callout.sky { border-left-color: var(--sky); }
+
+/* NIBRS EXPLAINER */
+.nibrs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.nibrs-card { background: white; border: 1px solid var(--border); border-radius: 7px; padding: 20px 22px; box-shadow: var(--shadow); }
+.nibrs-card-icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; margin-bottom: 12px; }
+.nibrs-card-icon.persons { background: rgba(192,80,80,0.12); }
+.nibrs-card-icon.property { background: rgba(58,122,154,0.12); }
+.nibrs-card-icon.society { background: rgba(106,58,106,0.12); }
+.nibrs-card-title { font-weight: 600; font-size: 0.92rem; color: var(--forest); margin-bottom: 6px; }
+.nibrs-card-desc { font-size: 0.82rem; color: var(--steel); line-height: 1.6; }
+.nibrs-card-offenses { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px; }
+.offense-tag { background: var(--cream); border: 1px solid var(--border); border-radius: 3px; padding: 2px 8px; font-size: 0.7rem; color: var(--steel); }
+
+/* CITY TABLE */
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.data-table th { text-align: left; padding: 10px 14px; background: var(--forest); color: white; font-weight: 500; font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; }
+.data-table th:first-child { border-radius: 5px 0 0 0; }
+.data-table th:last-child { border-radius: 0 5px 0 0; }
+.data-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--cream); }
+.data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.rate-bar { display: inline-block; height: 7px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+
+/* TOGGLE */
+.toggle-row { display: flex; gap: 7px; margin-bottom: 18px; flex-wrap: wrap; }
+.tog-btn { background: white; border: 1.5px solid var(--border); color: var(--steel); padding: 5px 14px; border-radius: 20px; font-size: 0.77rem; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+.tog-btn.active { background: var(--forest); border-color: var(--forest); color: white; }
+
+/* COMPARISON SECTION */
+.compare-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 22px; }
+@media (max-width: 700px) { .compare-pair { grid-template-columns: 1fr; } }
+
+/* KEY FINDING BANNER */
+.finding-banner { background: var(--forest); color: white; border-radius: 7px; padding: 22px 26px; margin-bottom: 22px; }
+.finding-banner-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); font-weight: 600; margin-bottom: 8px; }
+.finding-banner-text { font-family: 'Playfair Display', serif; font-size: 1.25rem; line-height: 1.4; color: white; }
+.finding-banner-text em { color: var(--amber); font-style: italic; }
+.finding-banner-sub { font-size: 0.84rem; color: var(--mist); margin-top: 10px; line-height: 1.6; font-weight: 300; }
+
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+@media (max-width: 600px) {
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .main { padding: 24px 16px 60px; }
+  .hero { padding: 28px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" style="font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fern,#8ab89a);text-decoration:none;padding:5px 12px;border:1px solid rgba(138,184,154,.3);border-radius:2px;flex-shrink:0;">&larr; All Dashboards</a>
+    <div class="header-brand">
+      <div class="header-logo" style="display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:22px;height:18px;display:block;"><path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/><line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/><path d="M5 26.5 Q10 25 16 26.5 Q22 28 28 26.5" stroke="white" stroke-width=".8" fill="none" opacity=".35"/></svg></div>
+      <div class="header-title">
+        <span>Chuckanut Health Foundation</span>
+        Crime Rates & NIBRS Data, Whatcom County
+      </div>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-btn active" onclick="showSec('nibrs')">What is NIBRS?</button>
+      <button class="nav-btn" onclick="showSec('statewide')">Statewide Trends</button>
+      <button class="nav-btn" onclick="showSec('whatcom')">Whatcom Detail</button>
+      <button class="nav-btn" onclick="showSec('cities')">City Comparison</button>
+      <button class="nav-btn" onclick="showSec('key')">Key Finding</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Washington State NIBRS Data · 2020–2024 · WASPC Crime in Washington 2024 Annual Report</div>
+    <h1 class="hero-heading">Whatcom County crime rates and<br><em>jail bookings, 2020–2025.</em></h1>
+    <p class="hero-sub">
+      Washington State's 2024 crime data, drawn from the National Incident-Based Reporting System (NIBRS) -
+      shows that reported crimes in Whatcom County declined across nearly every major category between 2023 and 2024,
+      even as jail bookings increased by 21%. Understanding what NIBRS measures, and what it doesn't, is
+      essential to an honest public conversation about incarceration and public safety.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">−11.3%</div>
+        <div class="hero-stat-label">Bellingham total crime 2023→2024</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">−18.7%</div>
+        <div class="hero-stat-label">Whatcom SO total crime 2023→2024</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">−36%</div>
+        <div class="hero-stat-label">Statewide theft offenses since 2022</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">+21%</div>
+        <div class="hero-stat-label">Whatcom jail bookings 2024→2025</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+
+<!-- ========== NIBRS EXPLAINER ========== -->
+<div id="sec-nibrs" class="section active">
+  <div class="sec-hdr">
+    <div class="sec-eyebrow">Module 1, Understanding the Data</div>
+    <h2 class="sec-title">What Is NIBRS, and Why Does It Matter?</h2>
+    <p class="sec-desc">
+      NIBRS, the National Incident-Based Reporting System, is the modern standard for crime data collection in the United States.
+      Washington State reports through NIBRS via the Washington Association of Sheriffs and Police Chiefs (WASPC).
+      Understanding how NIBRS works is essential to reading crime data accurately, and to understanding the difference
+      between crime trends and incarceration trends.
+    </p>
+  </div>
+
+  <div class="finding-banner">
+    <div class="finding-banner-label">The core distinction</div>
+    <div class="finding-banner-text">
+      NIBRS measures <em>reported crimes</em>, not arrests, not bookings, not incarceration.
+    </div>
+    <div class="finding-banner-sub">
+      A person can be booked into jail without a NIBRS crime being reported. Conversely, many reported crimes result
+      in no arrest. The gap between crime trends and booking trends is not a contradiction, it is a signal about
+      how policy shapes incarceration independently of crime levels.
+    </div>
+  </div>
+
+  <div class="nibrs-grid">
+    <div class="nibrs-card">
+      <div class="nibrs-card-icon persons">🔴</div>
+      <div class="nibrs-card-title">Group A: Crimes Against Persons</div>
+      <div class="nibrs-card-desc">
+        Offenses where people are the direct target of criminal acts. Measured by number of <strong>victims</strong>, not incidents.
+        This is the category most closely tied to public safety as most people understand it.
+      </div>
+      <div class="nibrs-card-offenses">
+        <span class="offense-tag">Murder</span>
+        <span class="offense-tag">Rape</span>
+        <span class="offense-tag">Aggravated Assault</span>
+        <span class="offense-tag">Simple Assault</span>
+        <span class="offense-tag">Intimidation</span>
+        <span class="offense-tag">Robbery</span>
+        <span class="offense-tag">Kidnapping</span>
+        <span class="offense-tag">Sex Offenses</span>
+        <span class="offense-tag">Human Trafficking</span>
+        <span class="offense-tag">No-Contact Order Viol.</span>
+      </div>
+    </div>
+    <div class="nibrs-card">
+      <div class="nibrs-card-icon property">🔵</div>
+      <div class="nibrs-card-title">Group A: Crimes Against Property</div>
+      <div class="nibrs-card-desc">
+        Offenses where property is the primary target. Measured by number of <strong>offenses</strong>.
+        This is the largest category in Washington State by volume, driven heavily by larceny/theft.
+      </div>
+      <div class="nibrs-card-offenses">
+        <span class="offense-tag">Burglary</span>
+        <span class="offense-tag">Larceny/Theft</span>
+        <span class="offense-tag">Motor Vehicle Theft</span>
+        <span class="offense-tag">Arson</span>
+        <span class="offense-tag">Destruction of Property</span>
+        <span class="offense-tag">Fraud</span>
+        <span class="offense-tag">Counterfeiting</span>
+        <span class="offense-tag">Embezzlement</span>
+        <span class="offense-tag">Stolen Property</span>
+        <span class="offense-tag">Extortion</span>
+      </div>
+    </div>
+    <div class="nibrs-card">
+      <div class="nibrs-card-icon society">🟣</div>
+      <div class="nibrs-card-title">Group A: Crimes Against Society</div>
+      <div class="nibrs-card-desc">
+        Offenses against the social order or public welfare where there may be no direct victim. This category includes
+        drug violations, making it particularly relevant to interpreting booking trends after Washington's SB 5536.
+      </div>
+      <div class="nibrs-card-offenses">
+        <span class="offense-tag">Drug/Narcotic Violations</span>
+        <span class="offense-tag">Drug Equipment Violations</span>
+        <span class="offense-tag">Weapon Law Violations</span>
+        <span class="offense-tag">Prostitution</span>
+        <span class="offense-tag">Pornography</span>
+        <span class="offense-tag">Gambling</span>
+        <span class="offense-tag">Animal Cruelty</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout amber">
+    <strong>Group B offenses</strong> are lower-level offenses tracked by arrest only, not by incident report. These include
+    DUI, disorderly conduct, trespass, liquor law violations, and curfew violations. In Whatcom County, DUI is a dominant
+    booking category, but it appears in <em>both</em> NIBRS Group B (tracked by arrest) and in jail booking data.
+    This is one of many ways crime data and booking data can diverge.
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-card-title">How a Crime Becomes a NIBRS Record</div>
+      <div class="chart-card-sub">The path from incident to data, and where bookings diverge</div>
+      <div style="padding: 12px 0;">
+        <div style="display:flex; flex-direction:column; gap:0;">
+          <div id="flow-step" style="--i:1" class="flow-box">
+            <div class="flow-num">1</div>
+            <div class="flow-text"><strong>Incident occurs</strong><br><span>A crime takes place or is alleged</span></div>
+          </div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-box">
+            <div class="flow-num">2</div>
+            <div class="flow-text"><strong>Agency responds &amp; reports</strong><br><span>Law enforcement submits an incident report to NIBRS, <em>only if the agency participates</em></span></div>
+          </div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-box">
+            <div class="flow-num" style="background:var(--copper)">3</div>
+            <div class="flow-text"><strong>Possible arrest</strong><br><span>Suspect may or may not be arrested. An arrest can happen even without a NIBRS crime report (e.g., warrant arrests, Department of Corrections (DOC) detainers).</span></div>
+          </div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-box">
+            <div class="flow-num" style="background:var(--rose)">4</div>
+            <div class="flow-text"><strong>Possible booking</strong><br><span>Arrest may result in a jail booking, or not, for cite-and-release. A booking is NOT the same as a crime being reported.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">What NIBRS Counts, vs. What It Misses</div>
+      <div class="chart-card-sub">Limitations every reader should understand</div>
+      <div style="padding:8px 0; display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <div style="min-width:28px; width:28px; height:28px; background:rgba(192,80,80,0.12); border-radius:50%; display:flex;align-items:center;justify-content:center; font-size:14px;">⚠</div>
+          <div style="font-size:0.84rem; color:var(--steel); line-height:1.6;">
+            <strong style="color:var(--forest);">Only reported crimes are counted.</strong> Many crimes, especially domestic violence, sexual assault, and drug use, go unreported. NIBRS captures what agencies receive, not what occurs.
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <div style="min-width:28px; width:28px; height:28px; background:rgba(192,80,80,0.12); border-radius:50%; display:flex;align-items:center;justify-content:center; font-size:14px;">⚠</div>
+          <div style="font-size:0.84rem; color:var(--steel); line-height:1.6;">
+            <strong style="color:var(--forest);">Only participating agencies are included.</strong> In 2024, 198 WA agencies reported two consecutive years. Lummi Nation tribal police data may be counted separately or differently.
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <div style="min-width:28px; width:28px; height:28px; background:rgba(58,122,154,0.12); border-radius:50%; display:flex;align-items:center;justify-content:center; font-size:14px;">ℹ</div>
+          <div style="font-size:0.84rem; color:var(--steel); line-height:1.6;">
+            <strong style="color:var(--forest);">Warrant arrests are not NIBRS crime reports.</strong> Failure to Appear (FTA) warrant bookings (1,241 in 2025) do not appear in NIBRS crime statistics because they involve enforcement of prior court orders rather than new reported incidents.
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <div style="min-width:28px; width:28px; height:28px; background:rgba(58,122,154,0.12); border-radius:50%; display:flex;align-items:center;justify-content:center; font-size:14px;">ℹ</div>
+          <div style="font-size:0.84rem; color:var(--steel); line-height:1.6;">
+            <strong style="color:var(--forest);">DOC detainer bookings are NOT a crime report.</strong> The 237 DOC detainer bookings in 2025 reflect state supervision policy, not new crimes committed or reported in Whatcom County.
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; align-items:flex-start;">
+          <div style="min-width:28px; width:28px; height:28px; background:rgba(45,90,61,0.12); border-radius:50%; display:flex;align-items:center;justify-content:center; font-size:14px;">✓</div>
+          <div style="font-size:0.84rem; color:var(--steel); line-height:1.6;">
+            <strong style="color:var(--forest);">Crime rates are population-adjusted.</strong> NIBRS data is expressed as offenses per 1,000 residents, allowing apples-to-apples comparison across jurisdictions of different sizes.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout sky">
+    <strong>Washington State transitioned fully to NIBRS in 2021</strong>, replacing the older UCR (Uniform Crime Reporting)
+    summary system. NIBRS is more detailed, capturing incident-level data including victim/offender relationships, location,
+    weapon type, and circumstances, but it also means pre-2021 data may not be directly comparable across all offense
+    categories. The 2024 WASPC report uses consistent NIBRS methodology for 2020–2024.
+  </div>
+</div>
+
+<!-- ========== STATEWIDE TRENDS ========== -->
+<div id="sec-statewide" class="section">
+  <div class="sec-hdr">
+    <div class="sec-eyebrow">Module 2, Washington State Context</div>
+    <h2 class="sec-title">Statewide Crime Trends, 2020–2024</h2>
+    <p class="sec-desc">
+      Washington State crime data from NIBRS shows that most major offense categories peaked in 2021–2022 and have declined
+      significantly since. This statewide context matters for interpreting Whatcom County trends: local crime is declining
+      as part of a broader statewide pattern, not rising.
+    </p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-label">2024 Total Group A Offenses</div>
+      <div class="stat-value">446,544</div>
+      <div class="stat-sub">198 agencies reporting · WA State</div>
+    </div>
+    <div class="stat-card copper">
+      <div class="stat-label">Crime Rate per 1,000 (WA)</div>
+      <div class="stat-value">56.21</div>
+      <div class="stat-sub">All Group A offenses · 2024</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Violent Crime Rate (WA)</div>
+      <div class="stat-value">3.64</div>
+      <div class="stat-sub">Per 1,000 · 2024</div>
+      <span class="stat-delta delta-down">▼ down from 2023</span>
+    </div>
+    <div class="stat-card sky">
+      <div class="stat-label">Theft Offenses (WA)</div>
+      <div class="stat-value">139,130</div>
+      <div class="stat-sub">2024 · down 36% since 2022 peak</div>
+      <span class="stat-delta delta-down">▼ 36% since 2022</span>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Motor Vehicle Theft (WA)</div>
+      <div class="stat-value">34,294</div>
+      <div class="stat-sub">2024 · down from 52,770 in 2023</div>
+      <span class="stat-delta delta-down">▼ 35% from 2023</span>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-card-title">WA Assault Offenses, 2020–2024</div>
+      <div class="chart-card-sub">Simple assault, aggravated assault, intimidation, statewide NIBRS</div>
+      <div class="chart-wrap">
+        <canvas id="chart-assault-state"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">WA Property Crime Trends, 2020–2024</div>
+      <div class="chart-card-sub">Theft, motor vehicle theft, destruction of property, statewide NIBRS</div>
+      <div class="chart-wrap">
+        <canvas id="chart-property-state"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Key statewide pattern:</strong> After peaking in 2021–2022, nearly every major property crime category in Washington
+    declined substantially by 2024. Theft offenses fell from 181,122 (2022) to 139,130 (2024), a 23% decline.
+    Motor vehicle theft fell from 52,770 (2022) to 34,294 (2024), a 35% decline. Destruction of property followed
+    the same pattern. Violent crime (assault, robbery) also declined from its 2023 levels.
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-card-title">WA Violent Crime Offenses, 2020–2024</div>
+      <div class="chart-card-sub">Robbery and murder, note different scales</div>
+      <div class="chart-wrap">
+        <canvas id="chart-violent-state"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">WA Violent Crime 2-Year Comparison</div>
+      <div class="chart-card-sub">198 agencies reporting consecutive years · 2023 vs 2024</div>
+      <div class="chart-wrap">
+        <canvas id="chart-violent-compare"></canvas>
+      </div>
+    </div>
+  </div>
+  <p class="source-note" style="margin-bottom:24px;">Source: WASPC Crime in Washington 2024 Annual Report (NIBRS). Washington Association of Sheriffs and Police Chiefs.</p>
+</div>
+
+<!-- ========== WHATCOM DETAIL ========== -->
+<div id="sec-whatcom" class="section">
+  <div class="sec-hdr">
+    <div class="sec-eyebrow">Module 3, Whatcom County Deep Dive</div>
+    <h2 class="sec-title">Crime by Offense Type: Whatcom County Jurisdictions</h2>
+    <p class="sec-desc">
+      The 2024 NIBRS data provides detailed offense-level statistics for each Whatcom County law enforcement agency.
+      Two jurisdictions account for the vast majority of reported crime: Bellingham PD (pop. 97,270) and the Whatcom County
+      Sheriff's Office (pop. 94,465, serving unincorporated areas). Both showed significant declines in 2024.
+    </p>
+  </div>
+
+  <div class="toggle-row">
+    <button class="tog-btn active" onclick="setAgency('BPD', this)">Bellingham PD</button>
+    <button class="tog-btn" onclick="setAgency('WCSO', this)">Whatcom Co. Sheriff</button>
+    <button class="tog-btn" onclick="setAgency('FPD', this)">Ferndale PD</button>
+    <button class="tog-btn" onclick="setAgency('LPD', this)">Lynden PD</button>
+    <button class="tog-btn" onclick="setAgency('BLN', this)">Blaine PD</button>
+  </div>
+
+  <!-- Bellingham -->
+  <div id="agency-BPD" class="agency-panel">
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-label">Population (2024)</div>
+        <div class="stat-value">97,270</div>
+        <div class="stat-sub">Bellingham city</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Offenses 2024</div>
+        <div class="stat-value">8,297</div>
+        <div class="stat-sub">Group A offenses</div>
+        <span class="stat-delta delta-down">▼ 11.3% from 2023</span>
+      </div>
+      <div class="stat-card copper">
+        <div class="stat-label">Crime Rate per 1,000</div>
+        <div class="stat-value">85.3</div>
+        <div class="stat-sub">Bellingham 2024</div>
+      </div>
+      <div class="stat-card sky">
+        <div class="stat-label">Clearance Rate</div>
+        <div class="stat-value">33.3%</div>
+        <div class="stat-sub">Offenses cleared 2024</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Arrests</div>
+        <div class="stat-value">2,215</div>
+        <div class="stat-sub">Group A · 2024</div>
+      </div>
+      <div class="stat-card rose">
+        <div class="stat-label">Domestic Violence (DV)-Related Offenses</div>
+        <div class="stat-value">913</div>
+        <div class="stat-sub">Of all Group A offenses</div>
+      </div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-card-title">Bellingham PD, Crimes Against Persons</div>
+        <div class="chart-card-sub">2023 vs 2024 · selected offense types</div>
+        <div class="chart-wrap">
+          <canvas id="chart-bpd-persons"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">Bellingham PD, Crimes Against Property</div>
+        <div class="chart-card-sub">2023 vs 2024 · selected offense types</div>
+        <div class="chart-wrap">
+          <canvas id="chart-bpd-property"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>Notable in Bellingham:</strong> Larceny/theft fell 36% (3,483 → 3,286 offenses, then a further revision).
+      Burglary fell 26%. Destruction of property fell 33%. Aggravated assault rose 12.4%, the only significant
+      persons category to increase. Drug/narcotic violations rose 90%, consistent with SB 5536 effects.
+      Violation of no-contact orders rose 87%, reflecting both increased enforcement and case backlogs.
+    </div>
+  </div>
+
+  <!-- WCSO -->
+  <div id="agency-WCSO" class="agency-panel" style="display:none;">
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-label">Population (2024)</div>
+        <div class="stat-value">94,465</div>
+        <div class="stat-sub">Unincorporated Whatcom Co.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Offenses 2024</div>
+        <div class="stat-value">1,850</div>
+        <div class="stat-sub">Group A offenses</div>
+        <span class="stat-delta delta-down">▼ 18.7% from 2023</span>
+      </div>
+      <div class="stat-card copper">
+        <div class="stat-label">Crime Rate per 1,000</div>
+        <div class="stat-value">19.6</div>
+        <div class="stat-sub">Whatcom County Sheriff&#39;s Office (WCSO) jurisdiction 2024</div>
+      </div>
+      <div class="stat-card sky">
+        <div class="stat-label">Clearance Rate</div>
+        <div class="stat-value">33.8%</div>
+        <div class="stat-sub">Offenses cleared 2024</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Arrests</div>
+        <div class="stat-value">467</div>
+        <div class="stat-sub">Group A · 2024</div>
+      </div>
+      <div class="stat-card rose">
+        <div class="stat-label">DV-Related Offenses</div>
+        <div class="stat-value">400</div>
+        <div class="stat-sub">Of all Group A offenses</div>
+      </div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <div class="chart-card-title">WCSO, Crimes Against Persons, 2023 vs 2024</div>
+        <div class="chart-card-sub">Unincorporated Whatcom County</div>
+        <div class="chart-wrap">
+          <canvas id="chart-wcso-persons"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">WCSO, Crimes Against Property, 2023 vs 2024</div>
+        <div class="chart-card-sub">Unincorporated Whatcom County</div>
+        <div class="chart-wrap">
+          <canvas id="chart-wcso-property"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>Notable in unincorporated Whatcom County:</strong> Total offenses fell nearly 19%, a substantial reduction.
+      Larceny/theft fell 36.2%. Motor vehicle theft fell 36.7%. Burglary fell 21.3%.
+      Simple assault fell 8.8%. Aggravated assault fell 16.2%. Drug/narcotic violations rose 33.7%.
+      The WCSO jurisdiction showed broad-based crime reduction across virtually all major categories.
+    </div>
+  </div>
+
+  <!-- Ferndale -->
+  <div id="agency-FPD" class="agency-panel" style="display:none;">
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-label">Population (2024)</div>
+        <div class="stat-value">16,430</div>
+        <div class="stat-sub">City of Ferndale</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Offenses 2024</div>
+        <div class="stat-value">548</div>
+        <div class="stat-sub">Group A offenses</div>
+        <span class="stat-delta delta-down">▼ 12.0% from 2023</span>
+      </div>
+      <div class="stat-card copper">
+        <div class="stat-label">Crime Rate per 1,000</div>
+        <div class="stat-value">33.4</div>
+        <div class="stat-sub">Ferndale 2024</div>
+      </div>
+      <div class="stat-card sky">
+        <div class="stat-label">Clearance Rate</div>
+        <div class="stat-value">40.5%</div>
+        <div class="stat-sub">Offenses cleared 2024</div>
+      </div>
+    </div>
+    <div class="chart-grid single">
+      <div class="chart-card">
+        <div class="chart-card-title">Ferndale PD, Key Offense Categories, 2023 vs 2024</div>
+        <div class="chart-card-sub">All Group A offense categories with reported activity</div>
+        <div class="chart-wrap tall">
+          <canvas id="chart-fpd-all"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>Notable in Ferndale:</strong> Total offenses fell 12% despite population growth. Destruction of property fell 39%.
+      Robbery fell 71%. Counterfeiting fell 38%. Aggravated assault fell 38%. Drug violations were zero in 2024 -
+      notable given statewide SB 5536 enforcement trends.
+    </div>
+  </div>
+
+  <!-- Lynden -->
+  <div id="agency-LPD" class="agency-panel" style="display:none;">
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-label">Population (2024)</div>
+        <div class="stat-value">16,710</div>
+        <div class="stat-sub">City of Lynden</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Offenses 2024</div>
+        <div class="stat-value">539</div>
+        <div class="stat-sub">Group A offenses</div>
+        <span class="stat-delta delta-down">▼ 15.8% from 2023</span>
+      </div>
+      <div class="stat-card copper">
+        <div class="stat-label">Crime Rate per 1,000</div>
+        <div class="stat-value">32.3</div>
+        <div class="stat-sub">Lynden 2024</div>
+      </div>
+      <div class="stat-card sky">
+        <div class="stat-label">Clearance Rate</div>
+        <div class="stat-value">31.0%</div>
+        <div class="stat-sub">Offenses cleared 2024</div>
+      </div>
+    </div>
+    <div class="chart-grid single">
+      <div class="chart-card">
+        <div class="chart-card-title">Lynden PD, Key Offense Categories, 2023 vs 2024</div>
+        <div class="chart-card-sub">All Group A offense categories with reported activity</div>
+        <div class="chart-wrap tall">
+          <canvas id="chart-lpd-all"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>Notable in Lynden:</strong> Total offenses fell 15.8%. Simple assault fell 35%. Robbery, motor vehicle theft, and
+      arson all fell significantly. Fraud nearly doubled (17 → 37), consistent with statewide fraud trends.
+    </div>
+  </div>
+
+  <!-- Blaine -->
+  <div id="agency-BLN" class="agency-panel" style="display:none;">
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-label">Population (2024)</div>
+        <div class="stat-value">6,480</div>
+        <div class="stat-sub">City of Blaine</div>
+      </div>
+      <div class="stat-card rose">
+        <div class="stat-label">Total Offenses 2024</div>
+        <div class="stat-value">364</div>
+        <div class="stat-sub">Group A offenses</div>
+        <span class="stat-delta delta-up">▲ 2.8% from 2023</span>
+      </div>
+      <div class="stat-card copper">
+        <div class="stat-label">Crime Rate per 1,000</div>
+        <div class="stat-value">56.2</div>
+        <div class="stat-sub">Blaine 2024 · highest in county</div>
+      </div>
+      <div class="stat-card sky">
+        <div class="stat-label">Clearance Rate</div>
+        <div class="stat-value">41.5%</div>
+        <div class="stat-sub">Offenses cleared 2024</div>
+      </div>
+    </div>
+    <div class="callout rose">
+      <strong>Blaine context:</strong> Blaine's high crime rate per 1,000 (56.2) reflects its border location and commercial
+      corridor, consistent with higher theft, larceny, and property crime rates near international crossing points.
+      Burglary rose 90% (21 → 40) in 2024, and larceny rose 37%. These are property crime patterns typical of
+      border communities, not indicators of increased violent crime in the residential community.
+    </div>
+  </div>
+</div>
+
+<!-- ========== CITY COMPARISON ========== -->
+<div id="sec-cities" class="section">
+  <div class="sec-hdr">
+    <div class="sec-eyebrow">Module 4, City-by-City Comparison</div>
+    <h2 class="sec-title">Crime Rates Across Whatcom County Jurisdictions</h2>
+    <p class="sec-desc">
+      Crime rates per 1,000 residents allow direct comparison across jurisdictions of different sizes. These numbers
+      come from official 2024 NIBRS submissions and reflect only Group A reported offenses for each jurisdiction.
+    </p>
+  </div>
+
+  <div class="chart-grid single">
+    <div class="chart-card">
+      <div class="chart-card-title">2024 Crime Rate per 1,000 Residents, Whatcom County Agencies</div>
+      <div class="chart-card-sub">Group A NIBRS offenses · WA State rate: 56.21 per 1,000</div>
+      <div class="chart-wrap tall">
+        <canvas id="chart-city-rates"></canvas>
+      </div>
+      <p class="source-note">Source: WASPC Crime in Washington 2024. Note: Rates reflect only offenses reported to each specific agency; some jurisdictions may overlap (e.g., WCSO may respond to calls in city limits).</p>
+    </div>
+  </div>
+
+  <div style="overflow-x:auto; margin-bottom:28px;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Agency</th>
+          <th style="text-align:right">Population</th>
+          <th style="text-align:right">2023 Offenses</th>
+          <th style="text-align:right">2024 Offenses</th>
+          <th style="text-align:right">Change</th>
+          <th style="text-align:right">Rate/1,000</th>
+          <th style="text-align:right">Clearance %</th>
+          <th style="text-align:right">DV Offenses</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Bellingham PD</td>
+          <td class="num">97,270</td>
+          <td class="num">9,351</td>
+          <td class="num"><strong>8,297</strong></td>
+          <td class="num" style="color:var(--moss); font-weight:600;">−11.3%</td>
+          <td class="num"><span class="rate-bar" style="width:90px;background:var(--rose);opacity:0.7;"></span>85.3</td>
+          <td class="num">33.3%</td>
+          <td class="num">913</td>
+        </tr>
+        <tr>
+          <td>Whatcom Co. SO</td>
+          <td class="num">94,465</td>
+          <td class="num">2,276</td>
+          <td class="num"><strong>1,850</strong></td>
+          <td class="num" style="color:var(--moss); font-weight:600;">−18.7%</td>
+          <td class="num"><span class="rate-bar" style="width:21px;background:var(--sky);opacity:0.8;"></span>19.6</td>
+          <td class="num">33.8%</td>
+          <td class="num">400</td>
+        </tr>
+        <tr>
+          <td>Blaine PD</td>
+          <td class="num">6,480</td>
+          <td class="num">354</td>
+          <td class="num"><strong>364</strong></td>
+          <td class="num" style="color:var(--rose); font-weight:600;">+2.8%</td>
+          <td class="num"><span class="rate-bar" style="width:60px;background:var(--copper);opacity:0.8;"></span>56.2</td>
+          <td class="num">41.5%</td>
+          <td class="num">69</td>
+        </tr>
+        <tr>
+          <td>Everson PD</td>
+          <td class="num">4,810</td>
+          <td class="num">68</td>
+          <td class="num"><strong>79</strong></td>
+          <td class="num" style="color:var(--rose); font-weight:600;">+16.2%</td>
+          <td class="num"><span class="rate-bar" style="width:17px;background:var(--sage);opacity:0.8;"></span>16.4</td>
+          <td class="num">17.7%</td>
+          <td class="num">15</td>
+        </tr>
+        <tr>
+          <td>Ferndale PD</td>
+          <td class="num">16,430</td>
+          <td class="num">623</td>
+          <td class="num"><strong>548</strong></td>
+          <td class="num" style="color:var(--moss); font-weight:600;">−12.0%</td>
+          <td class="num"><span class="rate-bar" style="width:35px;background:var(--sage);opacity:0.8;"></span>33.4</td>
+          <td class="num">40.5%</td>
+          <td class="num">91</td>
+        </tr>
+        <tr>
+          <td>Lynden PD</td>
+          <td class="num">16,710</td>
+          <td class="num">640</td>
+          <td class="num"><strong>539</strong></td>
+          <td class="num" style="color:var(--moss); font-weight:600;">−15.8%</td>
+          <td class="num"><span class="rate-bar" style="width:34px;background:var(--sage);opacity:0.8;"></span>32.3</td>
+          <td class="num">31.0%</td>
+          <td class="num">89</td>
+        </tr>
+        <tr>
+          <td>Sumas PD</td>
+          <td class="num">1,835</td>
+          <td class="num">8</td>
+          <td class="num"><strong>24</strong></td>
+          <td class="num" style="color:var(--rose); font-weight:600;">+200%</td>
+          <td class="num"><span class="rate-bar" style="width:14px;background:var(--fern);opacity:0.8;"></span>13.1</td>
+          <td class="num">50.0%</td>
+          <td class="num">7</td>
+        </tr>
+        <tr>
+          <td>WWU Police</td>
+          <td class="num">-</td>
+          <td class="num">327</td>
+          <td class="num"><strong>350</strong></td>
+          <td class="num" style="color:var(--rose); font-weight:600;">+7.0%</td>
+          <td class="num">-</td>
+          <td class="num">4.3%</td>
+          <td class="num">6</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout amber">
+    <strong>Reading rate differences:</strong> Bellingham's high rate (85.3 per 1,000) reflects both its urban concentration
+    and the fact that Bellingham serves as the regional hub, drawing in commercial activity, transient populations, and
+    service utilization from across the county. The WCSO's low rate (19.6) reflects the predominantly rural, lower-density
+    character of unincorporated Whatcom County. These rates are not directly comparable as indicators of "safety" without
+    accounting for daytime population, service area, and reporting practices.
+  </div>
+</div>
+
+<!-- ========== KEY FINDING ========== -->
+<div id="sec-key" class="section">
+  <div class="sec-hdr">
+    <div class="sec-eyebrow">Module 5, Trends in Context</div>
+    <h2 class="sec-title">The Divergence: Crime Down, Bookings Up</h2>
+    <p class="sec-desc">
+      This section presents the crime trend data and booking data together so readers can examine the divergence directly. Three specific categories, warrant bookings, DOC detainer bookings, and drug possession charges following SB 5536, account for the majority of the 2023–2025 booking increase. NIBRS-reported crimes over the same period declined in major Whatcom County jurisdictions.
+    </p>
+  </div>
+
+  <div class="finding-banner">
+    <div class="finding-banner-label">The key divergence</div>
+    <div class="finding-banner-text">
+      Whatcom County's 2023–2025 booking increase occurred while NIBRS-reported crimes declined
+      in the major Whatcom County jurisdictions.
+    </div>
+    <div class="finding-banner-sub">
+      Three categories account for most of the booking increase: warrant accumulation (FTA bookings), DOC detainer bookings following state supervision policy changes, and drug possession charges following SB 5536. NIBRS crime reports declined over the same period. What these patterns mean for facility sizing and program investment is a question the planning process addresses with this data as one input.
+    </div>
+  </div>
+
+  <div class="compare-pair">
+    <div class="chart-card">
+      <div class="chart-card-title">Whatcom County Crime Trend (NIBRS)</div>
+      <div class="chart-card-sub">Total Group A offenses, Bellingham PD + WCSO combined · 2023→2024</div>
+      <div class="chart-wrap">
+        <canvas id="chart-crime-vs-book-crime"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Whatcom County Jail Bookings</div>
+      <div class="chart-card-sub">Unique deduplicated bookings · 2023→2025</div>
+      <div class="chart-wrap">
+        <canvas id="chart-crime-vs-book-book"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-grid single">
+    <div class="chart-card">
+      <div class="chart-card-title">What Explains the Booking Surge? Attributing the 2023→2025 Increase</div>
+      <div class="chart-card-sub">Change in booking counts by primary arrest category · 2023→2025</div>
+      <div class="chart-wrap tall">
+        <canvas id="chart-surge-attrib"></canvas>
+      </div>
+      <p class="source-note">Source: WCSO Public Booking Data 2023–2025. Analysis: Chuckanut Health Foundation. Three categories, FTA warrant accumulation, DOC detainer bookings following state supervision policy changes, and SB 5536 drug possession charges, account for approximately 76–83% of the 2023–2025 increase. DUI bookings remained relatively stable over the same period.</p>
+    </div>
+  </div>
+
+  <div class="nibrs-grid">
+    <div class="nibrs-card">
+      <div class="nibrs-card-icon persons">🔴</div>
+      <div class="nibrs-card-title">Violent Felony Bookings: Below 2019 Levels</div>
+      <div class="nibrs-card-desc">
+        Per Washington State University (WSU) analysis and WCSO data, violent felony bookings in Whatcom County remain below pre-pandemic 2019 levels.
+        The booking surge is not a violent crime phenomenon. NIBRS aggravated assault in Bellingham rose 12% in 2024,
+        but from a lower base, and the county's total serious violent felony booking count was minimal relative to
+        the overall surge.
+      </div>
+    </div>
+    <div class="nibrs-card">
+      <div class="nibrs-card-icon property">🔵</div>
+      <div class="nibrs-card-title">Property Crime: Down, Not Up</div>
+      <div class="nibrs-card-desc">
+        Larceny/theft fell 36% in Bellingham between 2023 and 2024. Motor vehicle theft fell 37%. Burglary fell 26%.
+        These are the crime categories most associated with community safety concerns. Their decline over this period is relevant context for understanding the relationship between crime trends and booking trends.
+      </div>
+    </div>
+    <div class="nibrs-card">
+      <div class="nibrs-card-icon society">🟣</div>
+      <div class="nibrs-card-title">Drug Charges: SB 5536 and the Booking Trend</div>
+      <div class="nibrs-card-desc">
+        Drug/narcotic violations in Bellingham rose 90% in 2024, and drug-related bookings rose sharply in 2025.
+        This reflects Washington's SB 5536 (2023), which re-criminalized drug possession after the Blake decision.
+        This reflects a statutory change, SB 5536 restored criminal penalties that had been removed by the Blake decision, rather than an underlying shift in community drug use patterns.
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Methodological note on combining data sources:</strong> NIBRS crime data and WCSO booking data measure
+    different things and cannot be directly combined into a single rate. NIBRS measures reported offenses per
+    1,000 residents. Booking data counts jail admissions, which includes non-crime categories (warrants, DOC holds,
+    Electronic Home Detention (EHD) check-ins). The comparison above is directional, illustrating the divergence in trend, and should not
+    be interpreted as a precise numerical relationship between crimes and bookings.
+  </div>
+</div>
+
+</main>
+
+<footer style="background:#1a3a2a;color:#c8d8c8;padding:20px 36px;font-size:.72rem;line-height:1.7;margin-top:0;">
+  <div style="max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+    <div><strong style="color:#fff;">Data Sources:</strong> WASPC Crime in Washington 2024 Annual Report (Washington State NIBRS data); WCSO Public Booking Data 2023–2025 (Chuckanut Health Foundation analysis, deduplicated on BookingNumber, EHD excluded). NIBRS data reflects offenses reported to participating agencies; it does not capture unreported crimes or warrant/administrative bookings.</div>
+    <div><strong style="color:#fff;">Methodology note:</strong> NIBRS crime rates and WCSO booking counts measure different things and are presented for directional comparison only, not as a precise numerical relationship. Booking counts use the Arrest Origin column. <em>Chuckanut Health Foundation, April 2026. Chuckanut Health Foundation's Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF), this disclosure is provided so readers can weigh that connection in assessing the framing of this dashboard.</em></div>
+  </div>
+</footer>
+
+<style>
+.flow-box { display: flex; gap: 14px; align-items: flex-start; padding: 12px 14px; background: var(--cream); border-radius: 6px; margin: 2px 0; }
+.flow-num { min-width: 28px; width: 28px; height: 28px; border-radius: 50%; background: var(--moss); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; margin-top: 2px; }
+.flow-text { font-size: 0.84rem; color: var(--steel); line-height: 1.5; }
+.flow-text strong { color: var(--forest); display: block; margin-bottom: 2px; }
+.flow-arrow { text-align: center; color: var(--fern); font-size: 1.2rem; padding: 2px 0; }
+</style>
+
+<script>
+Chart.defaults.font.family = "'Source Sans 3', sans-serif";
+Chart.defaults.color = '#4a5568';
+const FOREST='#1a3a2a', MOSS='#2d5a3d', SAGE='#5a8a6a', FERN='#8ab89a';
+const COPPER='#c07830', AMBER='#e8a840', ROSE='#c05050', SKY='#3a7a9a';
+
+function showSec(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function setAgency(id, btn) {
+  document.querySelectorAll('.tog-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.agency-panel').forEach(p => p.style.display = 'none');
+  btn.classList.add('active');
+  document.getElementById('agency-' + id).style.display = 'block';
+}
+
+function bar(id, labels, datasets, opts={}) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  return new Chart(ctx.getContext('2d'), {
+    type: 'bar',
+    data: { labels, datasets },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+        y: { grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { font: { size: 11 } } }
+      }, ...opts
+    }
+  });
+}
+
+function line(id, labels, datasets, opts={}) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  return new Chart(ctx.getContext('2d'), {
+    type: 'line',
+    data: { labels, datasets },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: 'rgba(0,0,0,0.05)' } }
+      }, ...opts
+    }
+  });
+}
+
+window.addEventListener('load', () => {
+
+  // STATEWIDE ASSAULT
+  bar('chart-assault-state',
+    ['2020','2021','2022','2023','2024'],
+    [
+      { label: 'Simple Assault', data: [46851, 47264, 50389, 51304, 51398], backgroundColor: `${ROSE}99`, borderRadius: 2 },
+      { label: 'Aggravated Assault', data: [15163, 17589, 19965, 19073, 18064], backgroundColor: `${COPPER}99`, borderRadius: 2 },
+      { label: 'Intimidation', data: [12990, 13695, 14255, 14346, 14183], backgroundColor: `${SAGE}99`, borderRadius: 2 }
+    ]
+  );
+
+  // STATEWIDE PROPERTY
+  bar('chart-property-state',
+    ['2020','2021','2022','2023','2024'],
+    [
+      { label: 'Larceny/Theft', data: [153460, 168321, 181122, 146646, 139130], backgroundColor: `${SKY}99`, borderRadius: 2 },
+      { label: 'Destruction of Property', data: [69414, 79048, 86977, 80625, 66685], backgroundColor: `${COPPER}99`, borderRadius: 2 },
+      { label: 'Motor Vehicle Theft', data: [28139, 35750, 49611, 52770, 34294], backgroundColor: `${ROSE}99`, borderRadius: 2 }
+    ]
+  );
+
+  // STATEWIDE VIOLENT
+  bar('chart-violent-state',
+    ['2020','2021','2022','2023','2024'],
+    [
+      { label: 'Robbery', data: [5277, 5814, 6861, 6515, 5493], backgroundColor: `${ROSE}bb`, borderRadius: 2 },
+      { label: 'Murder', data: [400, 384, null, null, null], backgroundColor: `${FOREST}99`, borderRadius: 2 }
+    ]
+  );
+
+  // VIOLENT COMPARE 2023 vs 2024
+  bar('chart-violent-compare',
+    ['Aggravated Assault','Simple Assault','Robbery','Intimidation','Murder/Manslaughter'],
+    [
+      { label: '2023', data: [19073, 51304, 6515, 14346, null], backgroundColor: `${SAGE}99`, borderRadius: 2 },
+      { label: '2024', data: [18064, 51398, 5493, 14183, null], backgroundColor: `${FOREST}bb`, borderRadius: 2 }
+    ]
+  );
+
+  // BPD PERSONS
+  bar('chart-bpd-persons',
+    ['Aggravated Assault','Simple Assault','Intimidation','No-Contact Viol.','Robbery','Rape'],
+    [
+      { label: '2023', data: [217, 603, 235, 177, 96, 13], backgroundColor: `${SAGE}99`, borderRadius: 2 },
+      { label: '2024', data: [244, 573, 262, 331, 75, 20], backgroundColor: `${ROSE}bb`, borderRadius: 2 }
+    ]
+  );
+
+  // BPD PROPERTY
+  bar('chart-bpd-property',
+    ['Larceny/Theft','Dest. of Property','Burglary','Fraud','Motor Veh. Theft','Drug Violations'],
+    [
+      { label: '2023', data: [3483, 2869, 670, 185, 251, 151], backgroundColor: `${SAGE}99`, borderRadius: 2 },
+      { label: '2024', data: [3286, 1911, 494, 241, 159, 287], backgroundColor: `${SKY}bb`, borderRadius: 2 }
+    ]
+  );
+
+  // WCSO PERSONS
+  bar('chart-wcso-persons',
+    ['Aggravated Assault','Simple Assault','Intimidation','No-Contact Viol.','Robbery'],
+    [
+      { label: '2023', data: [105, 239, 131, 237, 7], backgroundColor: `${SAGE}99`, borderRadius: 2 },
+      { label: '2024', data: [88, 218, 93, 204, 2], backgroundColor: `${MOSS}bb`, borderRadius: 2 }
+    ]
+  );
+
+  // WCSO PROPERTY
+  bar('chart-wcso-property',
+    ['Larceny/Theft','Dest. of Property','Burglary','Motor Veh. Theft','Fraud','Drug Violations'],
+    [
+      { label: '2023', data: [511, 267, 207, 90, 179, 104], backgroundColor: `${SAGE}99`, borderRadius: 2 },
+      { label: '2024', data: [326, 175, 163, 57, 180, 139], backgroundColor: `${SKY}bb`, borderRadius: 2 }
+    ]
+  );
+
+  // FERNDALE ALL
+  bar('chart-fpd-all',
+    ['Larceny/Theft','Dest. of Property','No-Contact Viol.','Simple Assault','Burglary','Fraud','Aggravated Assault','Counterfeiting','Motor Veh. Theft'],
+    [
+      { label: '2023', data: [255, 128, 21, 61, 20, 13, 21, 24, 15], backgroundColor: `${SAGE}99`, borderRadius: 2 },
+      { label: '2024', data: [230, 78, 35, 69, 33, 9, 13, 15, 12], backgroundColor: `${SKY}bb`, borderRadius: 2 }
+    ],
+    { indexAxis: 'y' }
+  );
+
+  // LYNDEN ALL
+  bar('chart-lpd-all',
+    ['Larceny/Theft','Dest. of Property','Simple Assault','No-Contact Viol.','Intimidation','Burglary','Aggravated Assault','Fraud'],
+    [
+      { label: '2023', data: [222, 84, 126, 26, 44, 21, 19, 17], backgroundColor: `${SAGE}99`, borderRadius: 2 },
+      { label: '2024', data: [182, 76, 82, 20, 32, 19, 22, 37], backgroundColor: `${COPPER}bb`, borderRadius: 2 }
+    ],
+    { indexAxis: 'y' }
+  );
+
+  // CITY RATES
+  bar('chart-city-rates',
+    ['Bellingham PD\n(pop 97k)','Blaine PD\n(pop 6.5k)','Ferndale PD\n(pop 16k)','Lynden PD\n(pop 17k)','WA State Avg','WCSO\n(pop 94k)','Everson PD\n(pop 4.8k)','Sumas PD\n(pop 1.8k)'],
+    [{
+      label: 'Crime rate per 1,000 · 2024',
+      data: [85.3, 56.2, 33.4, 32.3, 56.21, 19.6, 16.4, 13.1],
+      backgroundColor: [ROSE, COPPER, SAGE, SAGE, `${SKY}aa`, MOSS, FERN, FERN].map(c => c+'cc'),
+      borderRadius: 4
+    }],
+    {
+      plugins: {
+        legend: { display: false },
+        annotation: {}
+      }
+    }
+  );
+
+  // CRIME VS BOOKING, CRIME
+  bar('chart-crime-vs-book-crime',
+    ['2023 Total','2024 Total'],
+    [{
+      label: 'Bellingham PD + WCSO Group A offenses',
+      data: [9351 + 2276, 8297 + 1850],
+      backgroundColor: [SAGE, MOSS],
+      borderRadius: 4
+    }]
+  );
+
+  // CRIME VS BOOKING, BOOKINGS
+  bar('chart-crime-vs-book-book',
+    ['2023','2024','2025'],
+    [{
+      label: 'Unique jail bookings',
+      data: [3814, 4047, 4880],
+      backgroundColor: [SAGE, COPPER, ROSE],
+      borderRadius: 4
+    }]
+  );
+
+  // SURGE ATTRIBUTION
+  const surgeLabels = ['Warrants\n(policy: FTA accumulation)','DOC Detainers\n(policy: supervision rules)','Drug Possession\n(policy: SB 5536)','DWLS\n(mixed)','DUI Alcohol\n(stable enforcement)','Assault 4th DV\n(crime-driven)', 'No-Contact Order DV\n(crime/enforcement)','All Other\n(mixed)'];
+  const surgeChange = [1241-814, 237-24, 136-35, 234-134, 814-713, 256-285, 176-205, (4880-1241-237-136-234-814-256-176)-(3814-814-24-35-134-713-285-205)];
+  const surgeColors = [COPPER, COPPER, COPPER, `${COPPER}88`, SAGE, ROSE, `${ROSE}88`, `${STEEL}66`].map(c=>c);
+  bar('chart-surge-attrib',
+    surgeLabels,
+    [{
+      label: 'Change in bookings, 2023 to 2025',
+      data: surgeChange,
+      backgroundColor: surgeColors,
+      borderRadius: 3
+    }]
+  );
+
+});
+
+const STEEL = '#4a5568';
+</script>
+<div style="background:#f6f2ea;border-top:2px solid #d1963c;padding:14px 36px;font-size:.72rem;color:#58585a;line-height:1.7;text-align:center;">
+  <strong style="color:#231f20;">⚠ Beta Project</strong>, This data initiative is under active development. Figures, methodology, and content are subject to revision. If you notice an error, have additional data, or want to flag an omission, please email <a href="mailto:info@chuckanuthealthfoundation.org" style="color:#c07c18;font-weight:600;">info@chuckanuthealthfoundation.org</a>. We are grateful for corrections.
+</div>
+</body>
+</html>

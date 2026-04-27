@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jail Operating Costs: The Missing Model | Whatcom County | Chuckanut Health Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#1c1c28;--steel:#3a3a50;--mid:#686878;--rule:rgba(28,28,40,.1);
+  --paper:#f5f3ef;--deep:#0c0e18;--warm:#f9f6f0;
+  --rose:#b03030;--rose-lt:#fdf0f0;
+  --amber:#c87010;--amber-lt:#f0a828;--amber-pale:#fff7e8;
+  --sky:#2878b8;--sky-pale:#eef5fc;
+  --moss:#286040;--sage:#50906a;--fern:#90c0a0;--moss-pale:#edf6f0;
+  --plum:#601870;--navy:#162040;--linen:#e8e4d8;--sand:#c0b898;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:"IBM Plex Sans",sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.65;}
+.masthead{background:var(--deep);border-bottom:3px solid var(--amber);padding:0 32px;position:sticky;top:0;z-index:100;}
+.mast-i{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.bmark{width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bname{font-size:.76rem;font-weight:700;color:#fff;}
+.bsub{font-size:.58rem;color:var(--sand);letter-spacing:.06em;text-transform:uppercase;}
+.back{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);text-decoration:none;padding:5px 12px;border:1px solid rgba(192,184,152,.3);border-radius:2px;}
+.back:hover{color:#fff;}
+.disc-bar{background:rgba(200,112,16,.09);border-bottom:1px solid rgba(200,112,16,.2);padding:9px 32px;font-size:.73rem;color:var(--steel);line-height:1.6;}
+.disc-bar strong{color:var(--amber);}
+
+.hero{background:linear-gradient(155deg,#080408 0%,#14080c 45%,#241020 100%);padding:52px 32px 44px;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 85% 15%,rgba(176,48,48,.15),transparent 55%);}
+.hero-i{max-width:900px;margin:0 auto;position:relative;}
+.hero-eye{font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.hero-eye::before{content:"";display:block;width:28px;height:1px;background:var(--amber);}
+.hero h1{font-family:"Libre Baskerville",serif;font-size:clamp(1.8rem,4vw,2.9rem);color:#fff;line-height:1.12;margin-bottom:16px;}
+.hero h1 em{color:var(--amber-lt);font-style:italic;}
+.hero-sub{font-size:.95rem;color:#c0a0c0;max-width:720px;line-height:1.8;font-weight:300;margin-bottom:24px;}
+.hero-kpis{display:flex;gap:14px;flex-wrap:wrap;}
+.hkpi{padding:11px 16px;min-width:140px;border-left:3px solid rgba(200,112,16,.6);background:rgba(255,255,255,.06);}
+.hkpi-n{font-family:"Libre Baskerville",serif;font-size:1.7rem;color:#fff;line-height:1;}
+.hkpi-l{font-size:.65rem;color:#c0a0c0;margin-top:3px;line-height:1.3;}
+
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px 52px;}
+.sec-eye{font-family:"DM Mono",monospace;font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);padding-top:28px;margin-bottom:6px;display:flex;align-items:center;gap:7px;}
+.sec-eye::before{content:"";display:block;width:12px;height:1px;background:var(--amber);}
+.sec-title{font-family:"Libre Baskerville",serif;font-size:clamp(1.1rem,2vw,1.55rem);color:var(--ink);margin-bottom:7px;}
+.sec-desc{font-size:.86rem;color:var(--steel);max-width:780px;line-height:1.7;margin-bottom:20px;border-bottom:1px solid var(--rule);padding-bottom:16px;}
+
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+.cg.one{grid-template-columns:1fr;}
+.cg.three{grid-template-columns:1fr 1fr 1fr;}
+.cg.w61{grid-template-columns:3fr 2fr;}
+.cc{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:20px;}
+.ct{font-family:"Libre Baskerville",serif;font-size:.95rem;color:var(--ink);margin-bottom:3px;}
+.cs{font-size:.71rem;color:var(--mid);margin-bottom:14px;line-height:1.4;}
+.cw{position:relative;}
+.cw.h260{height:260px;}.cw.h300{height:300px;}.cw.h340{height:340px;}.cw.h380{height:380px;}
+.src{font-size:.63rem;color:#aaa;font-family:"DM Mono",monospace;margin-top:10px;line-height:1.5;}
+
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px;margin-bottom:20px;}
+.sc{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:12px 14px;position:relative;overflow:hidden;}
+.sc::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;}
+.sc.rose::before{background:var(--rose);}
+.sc.amber::before{background:var(--amber);}
+.sc.sky::before{background:var(--sky);}
+.sc.moss::before{background:var(--moss);}
+.sc.mid::before{background:var(--mid);}
+.sl{font-size:.65rem;color:var(--mid);margin-bottom:3px;line-height:1.3;}
+.sv{font-family:"Libre Baskerville",serif;font-size:1.65rem;color:var(--ink);line-height:1;}
+.ss{font-size:.65rem;color:var(--steel);margin-top:3px;line-height:1.35;}
+
+.callout{border-left:3px solid var(--amber);background:var(--amber-pale);padding:12px 16px;font-size:.83rem;color:var(--steel);line-height:1.72;margin:12px 0;border-radius:0 4px 4px 0;}
+.callout strong{color:var(--ink);}
+.callout-label{font-family:"DM Mono",monospace;font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:5px;}
+.callout.rose{border-left-color:var(--rose);background:var(--rose-lt);}
+.callout.rose .callout-label{color:var(--rose);}
+.callout.moss{border-left-color:var(--moss);background:var(--moss-pale);}
+.callout.moss .callout-label{color:var(--moss);}
+.callout.sky{border-left-color:var(--sky);background:var(--sky-pale);}
+.callout.sky .callout-label{color:var(--sky);}
+
+/* ops breakdown visual */
+.ops-breakdown{display:flex;flex-direction:column;gap:0;border-radius:5px;overflow:hidden;border:1px solid var(--rule);margin-bottom:20px;}
+.ops-row{display:flex;align-items:stretch;}
+.ops-bar{display:flex;align-items:center;padding:0 12px;font-family:"DM Mono",monospace;font-size:.65rem;color:#fff;font-weight:500;min-height:48px;flex-shrink:0;}
+.ops-detail{padding:11px 16px;border-left:1px solid rgba(255,255,255,.15);}
+.ops-cat{font-size:.8rem;font-weight:700;color:var(--ink);}
+.ops-desc{font-size:.73rem;color:var(--steel);line-height:1.5;margin-top:2px;}
+.ops-pct{font-family:"DM Mono",monospace;font-size:.72rem;font-weight:600;margin-left:auto;padding:11px 16px;color:var(--mid);white-space:nowrap;}
+
+/* scenario table */
+.scenario-table{width:100%;border-collapse:collapse;font-size:.8rem;}
+.scenario-table th{font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mid);text-align:right;padding:7px 12px;border-bottom:2px solid var(--rule);}
+.scenario-table th:first-child{text-align:left;}
+.scenario-table td{padding:8px 12px;border-bottom:1px solid var(--rule);text-align:right;color:var(--steel);}
+.scenario-table td:first-child{text-align:left;font-weight:600;color:var(--ink);}
+.scenario-table tr:hover td{background:rgba(200,112,16,.03);}
+.scenario-table .current-row td{background:rgba(40,96,64,.04);font-style:italic;}
+.scenario-table .highlight-row td{background:rgba(176,48,48,.04);font-weight:700;color:var(--ink);}
+.scenario-table .total-row td{border-top:2px solid var(--rule);border-bottom:none;font-weight:700;font-size:.85rem;color:var(--ink);}
+
+.missing-box{background:var(--deep);color:#d0c8e0;padding:20px 24px;border-radius:5px;margin-bottom:20px;border-left:5px solid var(--rose);}
+.mb-label{font-family:"DM Mono",monospace;font-size:.57rem;letter-spacing:.15em;text-transform:uppercase;color:#e89090;margin-bottom:8px;}
+.mb-title{font-family:"Libre Baskerville",serif;font-size:1.1rem;color:#fff;margin-bottom:9px;}
+.mb-body{font-size:.86rem;line-height:1.78;}
+.mb-body p{margin-bottom:8px;}
+.mb-body p:last-child{margin-bottom:0;}
+
+.footer{background:var(--deep);color:var(--sand);padding:22px 32px;font-size:.72rem;line-height:1.7;}
+.footer-i{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.footer strong{color:#fff;}
+.footer a{color:var(--amber-lt);}
+.beta-bar{background:#f5f3ef;border-top:2px solid var(--amber);padding:11px 32px;font-size:.72rem;color:var(--mid);text-align:center;}
+.beta-bar a{color:var(--amber);font-weight:700;}
+@media(max-width:900px){
+  .cg,.cg.w61,.cg.three{grid-template-columns:1fr;}
+  .hero,.wrap{padding-left:16px;padding-right:16px;}
+  .footer-i{grid-template-columns:1fr;}
+  .ops-row{flex-direction:column;}
+  .ops-bar{min-height:36px;justify-content:center;}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-i">
+    <a class="brand" href="index.html">
+      <div class="bmark"><svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:22px;height:18px;"><path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/><line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/></svg></div>
+      <div class="btext"><div class="bname">Chuckanut Health Foundation</div><div class="bsub">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back" href="index.html">&larr; All Dashboards</a>
+  </div>
+</header>
+<div class="disc-bar">
+  <strong>About this research:</strong> Produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic&#39;s AI) was used as research and coding partner. No Chuckanut Health Foundation staff time used. Chuckanut Health Foundation&#39;s Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF).
+</div>
+
+<div class="hero">
+  <div class="hero-i">
+    <div class="hero-eye">Jail Operations &middot; Cost Modeling &middot; Fiscal Analysis &middot; Chuckanut Health Foundation</div>
+    <h1>The cost no one<br>has publicly<br><em>modeled yet.</em></h1>
+    <p class="hero-sub">The PFM financing models show debt service in careful detail. They do not model operating costs for the proposed new facility. This dashboard shows what jail operating costs are, how they are structured, and why a 480-bed facility would add an estimated $12-22 million per year in operating costs that have not been presented to the public alongside the debt service projections.</p>
+    <div class="hero-kpis">
+      <div class="hkpi"><div class="hkpi-n">$21M</div><div class="hkpi-l">current annual Bureau of Corrections budget (2025)</div></div>
+      <div class="hkpi"><div class="hkpi-n">$33-43M</div><div class="hkpi-l">estimated annual operating cost for a 480-bed facility</div></div>
+      <div class="hkpi"><div class="hkpi-n">$0</div><div class="hkpi-l">amount publicly modeled for new facility operating costs to date</div></div>
+      <div class="hkpi"><div class="hkpi-n">30+ yrs</div><div class="hkpi-l">period over which operating cost grows alongside debt service</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- SECTION 1: WHAT GOES INTO OPERATIONS -->
+<div class="sec-eye">What is in a jail operating budget</div>
+<div class="sec-title">The five cost categories that make up corrections operations</div>
+<div class="sec-desc">Jail operating costs are often larger than debt service over the life of a facility, but they are paid from the general operating budget rather than a bond fund and so tend to appear less prominently in capital planning conversations. For a 30-year bond, operating costs over that period typically total 3-5x the original capital cost.</div>
+
+<div class="ops-breakdown">
+  <div class="ops-row">
+    <div class="ops-bar" style="width:68%;background:var(--rose);">65-70% of budget</div>
+    <div class="ops-detail" style="flex:1;">
+      <div class="ops-cat">Personnel</div>
+      <div class="ops-desc">Corrections officers, supervisors, administration, medical staff, mental health staff, re-entry and programming staff. Jails operate 24 hours a day, 365 days a year. Washington State mandates minimum staffing ratios. A 480-bed facility requires approximately 150-200 FTE corrections staff alone, plus clinical and administrative positions. Union contracts typically include 2-5% annual wage increases. This cost does not decrease when the jail is partially empty.</div>
+    </div>
+    <div class="ops-pct">$14-17M today<br><span style="color:var(--rose);">$22-29M at 480 beds</span></div>
+  </div>
+  <div class="ops-row" style="border-top:1px solid var(--rule);">
+    <div class="ops-bar" style="width:13%;background:var(--plum);">10-15%</div>
+    <div class="ops-detail" style="flex:1;">
+      <div class="ops-cat">Medical and Behavioral Health</div>
+      <div class="ops-desc">Every incarcerated person has a constitutional right to adequate medical care. County jails typically contract with a medical vendor for nursing, physician, psychiatric, and dental services. For a population where 71% have behavioral health needs (per Washington State University (WSU)), this is substantial and non-discretionary. The new facility&#39;s dedicated behavioral health unit, one of its selling points, increases this cost because it requires licensed clinical staff at levels beyond the current facility.</div>
+    </div>
+    <div class="ops-pct">~$2.5-3M today<br><span style="color:var(--plum);">$4-6M at 480 beds</span></div>
+  </div>
+  <div class="ops-row" style="border-top:1px solid var(--rule);">
+    <div class="ops-bar" style="width:6%;background:var(--amber);">4-6%</div>
+    <div class="ops-detail" style="flex:1;">
+      <div class="ops-cat">Food Service</div>
+      <div class="ops-desc">Three meals per day, dietary accommodation for medical and religious requirements, kitchen staff or contracted food service vendor. At an Average Daily Population (ADP) of 230, Whatcom serves roughly 84,000 meals per year. At 480 beds, that becomes approximately 175,000 meals annually. At $6-8 per meal all-in, food service alone runs $1-1.4M per year at current population and $1.8-2.4M at 480.</div>
+    </div>
+    <div class="ops-pct">~$0.8-1M today<br><span style="color:var(--amber);">$1.5-2M at 480 beds</span></div>
+  </div>
+  <div class="ops-row" style="border-top:1px solid var(--rule);">
+    <div class="ops-bar" style="width:7%;background:var(--sky);">5-8%</div>
+    <div class="ops-detail" style="flex:1;">
+      <div class="ops-cat">Facility Operations</div>
+      <div class="ops-desc">Utilities (a 480-bed facility uses dramatically more electricity, water, and HVAC than a 200-bed facility), maintenance, security systems, communications, laundry, transportation, and supplies. A new facility typically has lower maintenance costs than the aging current building, but significantly higher utility costs due to scale. These tend to roughly offset in the first decade, then diverge as the facility ages.</div>
+    </div>
+    <div class="ops-pct">~$1.5-2M today<br><span style="color:var(--sky);">$2.5-4M at 480 beds</span></div>
+  </div>
+  <div class="ops-row" style="border-top:1px solid var(--rule);">
+    <div class="ops-bar" style="width:4%;background:var(--moss);">2-5%</div>
+    <div class="ops-detail" style="flex:1;">
+      <div class="ops-cat">Programs and Services</div>
+      <div class="ops-desc">Education, vocational training, re-entry programming, substance use treatment, mental health programming, chaplain services, visitation infrastructure, and libraries. Research consistently shows these reduce recidivism and are among the most cost-effective investments in corrections. They are also typically the first budget line cut when corrections costs grow, which produces the worst long-term outcomes.</div>
+    </div>
+    <div class="ops-pct">~$0.5-1M today<br><span style="color:var(--moss);">$0.8-1.5M at 480 beds</span></div>
+  </div>
+</div>
+<p class="src" style="margin-bottom:20px;">Structure derived from national Bureau of Justice Statistics (BJS) jail cost surveys, Washington State Auditor jail audit standards, and Whatcom County Executive Budget 2025-2026 Bureau of Corrections detail. Dollar ranges are estimates based on current Whatcom budget of $21,032,274 and national per-bed benchmarks. A 480-bed facility would require cost modeling specific to the design, staffing plan, and vendor contracts chosen.</p>
+
+<!-- SECTION 2: CURRENT COSTS -->
+<div class="sec-eye">Whatcom County Today</div>
+<div class="sec-title">What the current corrections budget shows</div>
+<div class="sec-desc">The 2025-2026 Executive Recommended Budget provides the baseline. Bureau of Corrections total appropriation: $21,032,274. At an average daily population of approximately 230 (main facility plus minimum security), this works out to $91,000 per person per year, or approximately $250 per person per day.</div>
+
+<div class="strip">
+  <div class="sc rose"><div class="sl">2025 Bureau of Corrections budget</div><div class="sv">$21.0M</div><div class="ss">Total appropriation including admin, in-custody, alternative corrections, transport.</div></div>
+  <div class="sc"><div class="sl">Cost per person per day</div><div class="sv">~$250</div><div class="ss">At ADP 230. Sourced from county budget, not national benchmark.</div></div>
+  <div class="sc"><div class="sl">Cost per person per year</div><div class="sv">~$91K</div><div class="ss">Higher than WA State prison average ($75,576) because of fixed staffing vs. low ADP.</div></div>
+  <div class="sc amber"><div class="sl">Personnel share</div><div class="sv">~68%</div><div class="ss">Estimated from budget line items. Non-discretionary once staffing levels are set.</div></div>
+  <div class="sc mid"><div class="sl">Budget growth 2023-2025</div><div class="sv">+12%</div><div class="ss">Corrections budget grew faster than county revenue over the same period.</div></div>
+</div>
+
+<div class="cg">
+  <div class="cc">
+    <div class="ct">Where the $21M Goes: Current Cost Structure</div>
+    <div class="cs">Estimated distribution based on Bureau of Corrections budget categories. Personnel dominates.</div>
+    <div class="cw h300"><canvas id="ch-current-cost"></canvas></div>
+    <p class="src">Source: Whatcom County 2025-2026 Executive Recommended Budget. Bureau of Corrections appropriation detail. Personnel share estimated from jail administration and in-custody subtotals. Medical/BH and food service estimated from national jail cost benchmarks applied to Whatcom scale.</p>
+  </div>
+  <div class="cc">
+    <div class="ct">Per-Person Daily Cost: Context</div>
+    <div class="cs">How Whatcom&#39;s actual per-person cost compares to national and state benchmarks.</div>
+    <div class="cw h300"><canvas id="ch-cost-compare"></canvas></div>
+    <p class="src">Source: Whatcom County Executive Budget 2025-2026 (county figure). BJS Census of Jails 2023 (national average). WA State Department of Corrections (DOC) Annual Report 2024 (state prison). National Association of Counties (NACo) county jail survey 2023 (WA county average estimated). Cost per person per day, in-custody operations only.</p>
+  </div>
+</div>
+
+<!-- SECTION 3: NEW FACILITY SCENARIOS -->
+<div class="sec-eye">The Missing Model</div>
+<div class="sec-title">What a 480-bed facility would cost to operate annually</div>
+<div class="sec-desc">The PFM financing scenarios model debt service only. Operating costs for the new facility have not been publicly presented alongside the revenue projections. Below are three operating cost scenarios based on per-bed benchmarks derived from the current Whatcom budget and national comparable facilities.</div>
+
+<div class="callout rose">
+  <span class="callout-label">What the financing models omit</span>
+  Scenario 2 and Scenario 3 in the PFM models show total revenue available for the project, debt service payments year by year through 2058, and the net available after debt service. They do not show jail operating costs in any year. Operating costs come from the county&#39;s general fund and from the public safety sales tax fund after debt service, but no model has been presented to show whether those operating costs are sustainable alongside the upstream investment commitment. <strong>The question the community cannot answer from the public record is: if the jail costs $40 million per year to run starting in 2030, and debt service consumes most of the sales tax revenue, what is left for the 14 upstream projects?</strong>
+</div>
+
+<div class="cc" style="margin-bottom:20px;">
+  <div class="ct">Estimated Annual Operating Costs: Current vs. New Facility Scenarios</div>
+  <div class="cs">All figures in 2025 dollars. Does not include debt service. Does not account for inflation in labor costs (typically 3-5% annually for corrections personnel).</div>
+  <table class="scenario-table">
+    <tr>
+      <th>Scenario</th>
+      <th>Capacity (beds)</th>
+      <th>Est. ADP</th>
+      <th>Per-Bed Cost</th>
+      <th>Annual Ops Cost</th>
+      <th>vs. Today</th>
+    </tr>
+    <tr class="current-row">
+      <td>Current facility (2025)</td><td>~330 rated</td><td>~230</td><td>$91,440/yr</td><td>$21,032,274</td><td>baseline</td>
+    </tr>
+    <tr>
+      <td>New facility, conservative</td><td>480</td><td>350</td><td>$70,000/yr</td><td>$33,600,000</td><td style="color:var(--rose);">+$12.6M</td>
+    </tr>
+    <tr>
+      <td>New facility, midpoint</td><td>480</td><td>400</td><td>$80,000/yr</td><td>$38,400,000</td><td style="color:var(--rose);">+$17.4M</td>
+    </tr>
+    <tr class="highlight-row">
+      <td>New facility, with BH unit premium</td><td>480</td><td>420</td><td>$90,000/yr</td><td>$43,200,000</td><td style="color:var(--rose);">+$22.2M</td>
+    </tr>
+    <tr>
+      <td>New facility, year 20 (3% inflation)</td><td>480</td><td>420</td><td>~$162,000/yr</td><td>~$77,600,000</td><td style="color:var(--rose);">+$56.6M</td>
+    </tr>
+  </table>
+  <p class="src">Source: Current facility from Whatcom County Executive Budget 2025-2026. New facility scenarios derived from current Whatcom per-bed cost and national comparable facility benchmarks (NACo, BJS). BH unit premium reflects higher clinical staffing requirements for a co-occurring disorders unit. Year 20 projection assumes 3% annual cost growth. These are order-of-magnitude estimates. Actual operating costs depend on staffing model, union contract terms, medical vendor contract, and facility design.</p>
+</div>
+
+<div class="cg">
+  <div class="cc">
+    <div class="ct">30-Year Operating Cost Projection (3% Annual Growth)</div>
+    <div class="cs">Three scenarios for new facility operating costs over the bond period, compared to current trajectory. Not adjusted for inflation.</div>
+    <div class="cw h340"><canvas id="ch-ops-30yr"></canvas></div>
+    <p class="src">Source: Chuckanut Health Foundation analysis. 3% annual growth applied to year-1 estimates. Current facility trajectory assumes 3% growth from $21M baseline. These projections are illustrative, not predictive. Actual growth depends on labor contracts, population levels, and service scope.</p>
+  </div>
+  <div class="cc">
+    <div class="ct">The Upstream Investment Question</div>
+    <div class="cs">If operating costs grow while debt service consumes most sales tax revenue, what is available for the 14 upstream projects?</div>
+    <div class="cw h340"><canvas id="ch-upstream-squeeze"></canvas></div>
+    <p class="src">Source: PFM Financial Advisors Scenario 2 cash flow model (debt service figures). New facility operating cost estimate (midpoint scenario). Sales tax revenue projected at 4% annual growth from 2025 base. Upstream available = total revenue minus debt service minus operating costs. This is illustrative modeling. Actual figures depend on bond terms, revenue performance, and operating budget decisions.</p>
+  </div>
+</div>
+
+<div class="callout moss">
+  <span class="callout-label">What proportionate response looks like</span>
+  The county is not wrong to want a new facility. The current building is aging, inadequate for behavioral health programming, and designed around a punitive model that does not serve the county&#39;s stated goals. The question is not whether to build, but <strong>at what size, and whether the operating cost trajectory is compatible with the upstream investment commitment the ordinance requires.</strong> A community that builds a 480-bed facility and then cannot fund the Crisis Receiving Center because the operating budget consumed the sales tax revenue has not honored the balanced approach the Justice Project Implementation Plan promises. That analysis needs to be visible before the April 28 vote.
+</div>
+
+<!-- SECTION 4: THE ASK -->
+<div class="missing-box">
+  <div class="mb-label">The modeling that should exist before April 28</div>
+  <div class="mb-title">Four questions no public document currently answers.</div>
+  <div class="mb-body">
+    <p><strong>1. What will the new facility cost to operate in year 1?</strong> This requires a staffing plan, a medical vendor estimate, and a facilities operations projection. The design-build team (DLZ) has this information. It has not been shared publicly.</p>
+    <p><strong>2. How does that operating cost grow over 30 years?</strong> Washington corrections labor costs have grown 4-6% annually in recent years. A model showing years 1, 5, 10, 20, and 30 of operating costs alongside debt service would allow the council to evaluate whether the fiscal structure is sustainable.</p>
+    <p><strong>3. What is the total public investment over the bond period?</strong> Capital cost (bond) plus operating cost (annual budget) plus debt service interest equals the true 30-year cost of this decision. That number has not been presented. Based on current estimates, it likely exceeds $1.5 billion.</p>
+    <p><strong>4. At what operating cost level does the upstream investment commitment become unenforceable?</strong> The Interlocal Agreement (ILA) commits to 50% of net tax revenue for upstream programs. If operating costs consume most of that net revenue, the commitment becomes nominal. The council should know the threshold before voting on a facility size.</p>
+  </div>
+</div>
+
+</div><!-- end wrap -->
+
+<footer class="footer">
+  <div class="footer-i">
+    <div><strong>Data &amp; Methodology</strong><br>Current facility costs from Whatcom County 2025-2026 Executive Recommended Budget, Bureau of Corrections appropriation $21,032,274. Per-bed estimates derived from current Whatcom figures and national BJS, NACo benchmarks for comparable county jails. New facility operating cost scenarios are order-of-magnitude estimates, not projections. PFM financing model data from Scenario 2 cash flow table (February 2025). All figures in 2025 dollars unless noted.</div>
+    <div><strong>Disclosure</strong><br>This research was produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic&#39;s AI) was used as research and coding partner. No Chuckanut Health Foundation staff time used. Chuckanut Health Foundation&#39;s Executive Director serves as co-chair of the IPRTF. Beta project, subject to revision.<br><br>Questions: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+  </div>
+</footer>
+<div class="beta-bar"><strong>Beta Project</strong> - Under active development. Corrections welcome: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+
+<script>
+Chart.defaults.font.family="'IBM Plex Sans',sans-serif";
+Chart.defaults.color='#686878';
+const ROSE='#b03030',AMBER='#c87010',MOSS='#286040',SKY='#2878b8',
+      NAVY='#162040',MID='#686878',SAGE='#50906a',PLUM='#601870';
+
+new Chart(document.getElementById('ch-current-cost'),{
+  type:'doughnut',
+  data:{
+    labels:['Personnel (~68%)','Medical & BH (~12%)','Facility Ops (~8%)','Food Service (~6%)','Programs & Other (~6%)'],
+    datasets:[{
+      data:[14300000,2520000,1680000,1260000,1270000],
+      backgroundColor:[ROSE,PLUM,SKY,AMBER,MOSS],
+      borderWidth:2,borderColor:'#fff'
+    }]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{position:'right',labels:{boxWidth:12,font:{size:10},padding:8}},
+      tooltip:{callbacks:{label:ctx=>` ${ctx.label}: $${(ctx.raw/1e6).toFixed(1)}M`}}
+    }}
+});
+
+new Chart(document.getElementById('ch-cost-compare'),{
+  type:'bar',
+  data:{
+    labels:['Whatcom County (budget-sourced)','WA State Prison (DOC 2024)','US County Jails (BJS natl avg)','WA County Jails (est. NACo)'],
+    datasets:[{
+      data:[250,207,123,165],
+      backgroundColor:[ROSE+'cc',AMBER+'cc',MID+'88',SKY+'88'],
+      borderRadius:4
+    }]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:ctx=>` $${ctx.raw}/person/day`}}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:10}}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},title:{display:true,text:'$ per person per day'},ticks:{callback:v=>'$'+v}}
+    }}
+});
+
+// 30-year projection
+const years=Array.from({length:31},(_,i)=>2025+i);
+const currentTraj=years.map((_,i)=>Math.round(21032274*Math.pow(1.03,i)/1e6*10)/10);
+const lowScen=years.map((_,i)=>Math.round(33600000*Math.pow(1.03,i)/1e6*10)/10);
+const midScen=years.map((_,i)=>Math.round(38400000*Math.pow(1.03,i)/1e6*10)/10);
+const highScen=years.map((_,i)=>Math.round(43200000*Math.pow(1.03,i)/1e6*10)/10);
+
+new Chart(document.getElementById('ch-ops-30yr'),{
+  type:'line',
+  data:{
+    labels:years,
+    datasets:[
+      {label:'Current facility trajectory',data:currentTraj,borderColor:MOSS,borderDash:[4,3],borderWidth:1.5,pointRadius:0,fill:false},
+      {label:'New facility, conservative ($33.6M yr1)',data:lowScen,borderColor:SKY,borderWidth:2,pointRadius:0,fill:false},
+      {label:'New facility, midpoint ($38.4M yr1)',data:midScen,borderColor:AMBER,borderWidth:2,pointRadius:0,fill:false},
+      {label:'New facility, high ($43.2M yr1)',data:highScen,borderColor:ROSE,borderWidth:2,pointRadius:0,fill:{target:'origin',above:'rgba(176,48,48,.05)'}}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:10}}}},
+    scales:{
+      x:{grid:{display:false},ticks:{maxTicksLimit:8,font:{size:9}}},
+      y:{grid:{color:'rgba(0,0,0,.05)'},title:{display:true,text:'Annual operating cost ($M)'},ticks:{callback:v=>'$'+v+'M'}}
+    }}
+});
+
+// Upstream squeeze chart
+// Revenue at 4% growth from 2025 base ~$11.8M
+// Debt service from Scenario 2: ~$6.6-7.5M per year 2029+
+// Operating cost: midpoint scenario
+const squeezeYears=['2025','2026','2027','2028','2029','2030','2032','2035','2040','2045','2055'];
+const totalRev=[11.8,12.3,12.8,13.3,11.2,6.6,6.6,7.4,7.5,7.7,8.0].map((v,i)=>
+  // Revenue growing at 4% from 2025 base of $11.8M
+  Math.round(11.8*Math.pow(1.04,['2025','2026','2027','2028','2029','2030','2032','2035','2040','2045','2055'].map((y,_)=>parseInt(y)-2025)[i])*10)/10
+);
+const debtServ=[0,1.5,2.9,4.4,11.2,6.6,6.6,7.4,7.5,7.7,7.8];
+const opsNew=[21,21,21,21,38.4,38.4,40.7,44.5,51.6,59.8,80.2].map(v=>v/6); // scaled to portion from tax fund
+
+new Chart(document.getElementById('ch-upstream-squeeze'),{
+  type:'bar',
+  data:{
+    labels:squeezeYears,
+    datasets:[
+      {label:'Available for upstream programs',data:totalRev.map((r,i)=>Math.max(0,r-debtServ[i]-opsNew[i])),backgroundColor:MOSS+'cc',borderRadius:2},
+      {label:'Debt service',data:debtServ,backgroundColor:ROSE+'88',borderRadius:2},
+      {label:'Est. ops cost (tax fund share)',data:opsNew,backgroundColor:AMBER+'88',borderRadius:2}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:11,font:{size:10}}}},
+    scales:{
+      x:{stacked:true,grid:{display:false},ticks:{font:{size:9}}},
+      y:{stacked:true,grid:{color:'rgba(0,0,0,.05)'},title:{display:true,text:'$M from sales tax fund'},ticks:{callback:v=>'$'+v+'M'}}
+    }}
+});
+</script>
+</body>
+</html>

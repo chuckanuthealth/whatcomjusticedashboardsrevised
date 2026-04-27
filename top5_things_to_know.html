@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top 5 Things to Know | Whatcom County Jail Planning | Chuckanut Health Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#1a1a24;--steel:#383848;--mid:#686878;--rule:rgba(26,26,36,.1);
+  --paper:#f6f4ef;--cream:#fdfbf6;--deep:#0e1018;
+  --forest:#1a3a28;--moss:#2a5a3a;--sage:#4a8a5a;--fern:#8ab89a;
+  --amber:#c87010;--amber-lt:#f0a020;--amber-pale:#fff8ec;
+  --rose:#a83028;--sky:#1a6080;--mist:#e8f0f4;
+  --linen:#e8e4d8;--sand:#c0b898;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:"Source Sans 3",sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.65;}
+
+.masthead{background:var(--deep);border-bottom:3px solid var(--amber);padding:0 32px;position:sticky;top:0;z-index:100;}
+.mast-i{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.bmark{width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bname{font-size:.76rem;font-weight:700;color:#fff;}
+.bsub{font-size:.58rem;color:var(--sand);letter-spacing:.06em;text-transform:uppercase;}
+.back{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);text-decoration:none;padding:5px 12px;border:1px solid rgba(192,184,152,.3);border-radius:2px;}
+.back:hover{color:#fff;}
+
+.disc-bar{background:rgba(200,112,16,.1);border-bottom:1px solid rgba(200,112,16,.2);padding:9px 32px;font-size:.73rem;color:var(--steel);line-height:1.6;}
+.disc-bar strong{color:var(--amber);}
+
+.hero{background:linear-gradient(155deg,#060808 0%,#0e1410 45%,var(--forest) 100%);padding:56px 32px 48px;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 85% 15%,rgba(42,90,58,.2),transparent 55%);}
+.hero-i{max-width:800px;margin:0 auto;position:relative;}
+.hero-eye{font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.hero-eye::before{content:"";display:block;width:28px;height:1px;background:var(--amber);}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(2rem,5vw,3.6rem);color:#fff;line-height:1.1;margin-bottom:16px;}
+.hero h1 em{color:var(--amber-lt);font-style:italic;}
+.hero-sub{font-size:.97rem;color:var(--fern);max-width:660px;line-height:1.8;font-weight:300;margin-bottom:28px;}
+.hero-context{display:flex;gap:20px;flex-wrap:wrap;}
+.hc{padding:12px 18px;border-left:3px solid rgba(200,112,16,.5);background:rgba(255,255,255,.05);}
+.hc-label{font-family:"DM Mono",monospace;font-size:.57rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:3px;}
+.hc-val{font-size:.88rem;color:#fff;line-height:1.4;}
+
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px 60px;}
+
+/* Card numbering strip */
+.progress-bar{display:flex;gap:0;max-width:1100px;margin:0 auto;border-bottom:1px solid var(--rule);background:#fff;}
+.pb-item{flex:1;padding:14px 12px;text-align:center;cursor:pointer;border-bottom:3px solid transparent;transition:border-color .15s;text-decoration:none;display:block;}
+.pb-item:hover{border-bottom-color:var(--fern);}
+.pb-item.active{border-bottom-color:var(--amber);}
+.pb-num{font-family:"Playfair Display",serif;font-size:1.4rem;color:var(--linen);line-height:1;}
+.pb-label{font-family:"DM Mono",monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-top:2px;}
+.pb-item.active .pb-num{color:var(--amber);}
+.pb-item.active .pb-label{color:var(--ink);}
+
+/* The five cards */
+.card-section{padding:40px 0 0;}
+
+.thing-card{background:#fff;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:40px;position:relative;}
+.thing-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;}
+.tc-1::before{background:var(--forest);}
+.tc-2::before{background:var(--amber);}
+.tc-3::before{background:var(--sky);}
+.tc-4::before{background:var(--rose);}
+.tc-5::before{background:var(--moss);}
+
+.thing-top{padding:28px 32px 24px 38px;border-bottom:1px solid var(--rule);}
+.thing-num{font-family:"DM Mono",monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mid);margin-bottom:8px;}
+.thing-headline{font-family:"Playfair Display",serif;font-size:clamp(1.4rem,2.5vw,2rem);color:var(--ink);line-height:1.2;margin-bottom:10px;}
+.thing-lede{font-size:.97rem;color:var(--steel);line-height:1.75;max-width:750px;}
+
+.thing-body{padding:24px 32px 28px 38px;}
+
+/* Stat callouts */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px;}
+.stat-box{text-align:center;padding:16px 12px;border-radius:4px;background:var(--paper);}
+.stat-n{font-family:"Playfair Display",serif;font-size:2.2rem;line-height:1;color:var(--ink);}
+.stat-l{font-size:.7rem;color:var(--mid);margin-top:4px;line-height:1.35;}
+.stat-box.highlight{background:var(--forest);color:#fff;}
+.stat-box.highlight .stat-n{color:var(--fern);}
+.stat-box.highlight .stat-l{color:rgba(255,255,255,.65);}
+.stat-box.warn{background:rgba(168,48,40,.06);}
+.stat-box.warn .stat-n{color:var(--rose);}
+.stat-box.amber{background:var(--amber-pale);}
+.stat-box.amber .stat-n{color:var(--amber);}
+
+/* Bar charts inline */
+.bar-list{display:flex;flex-direction:column;gap:9px;margin-bottom:20px;}
+.bar-row{display:flex;align-items:center;gap:10px;}
+.bar-label{font-size:.78rem;color:var(--steel);min-width:180px;text-align:right;flex-shrink:0;}
+.bar-track{flex:1;background:var(--linen);border-radius:2px;overflow:hidden;height:26px;}
+.bar-fill{height:100%;border-radius:2px;display:flex;align-items:center;padding:0 10px;font-size:.72rem;font-weight:600;color:#fff;white-space:nowrap;}
+.bar-note{font-size:.7rem;color:var(--mid);min-width:70px;flex-shrink:0;}
+
+/* Callout box */
+.callout{border-left:3px solid var(--amber);background:var(--amber-pale);padding:13px 16px;font-size:.85rem;color:var(--steel);line-height:1.7;margin-top:16px;border-radius:0 4px 4px 0;}
+.callout strong{color:var(--ink);}
+.callout-label{font-family:"DM Mono",monospace;font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:5px;}
+.callout.rose{border-left-color:var(--rose);background:rgba(168,48,40,.05);}
+.callout.rose .callout-label{color:var(--rose);}
+.callout.sky{border-left-color:var(--sky);background:rgba(26,96,128,.05);}
+.callout.sky .callout-label{color:var(--sky);}
+.callout.forest{border-left-color:var(--forest);background:rgba(26,58,40,.05);}
+.callout.forest .callout-label{color:var(--moss);}
+
+/* What it means */
+.what-it-means{background:var(--deep);color:var(--fern);padding:18px 22px;border-radius:4px;margin-top:18px;}
+.wim-label{font-family:"DM Mono",monospace;font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-lt);margin-bottom:8px;}
+.wim-text{font-size:.88rem;line-height:1.75;color:#d8e8d8;}
+
+/* Separator */
+.thing-sep{text-align:center;padding:8px 0;font-family:"DM Mono",monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--linen);}
+
+/* Footer */
+.footer{background:var(--deep);color:var(--sand);padding:22px 32px;font-size:.72rem;line-height:1.7;}
+.footer-i{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.footer strong{color:#fff;}
+.footer a{color:var(--amber-lt);}
+.beta-bar{background:#f6f4ef;border-top:2px solid var(--amber);padding:11px 32px;font-size:.72rem;color:var(--mid);text-align:center;}
+.beta-bar a{color:var(--amber);font-weight:700;}
+@media(max-width:700px){
+  .hero{padding:36px 16px 32px;}
+  .wrap{padding:0 16px 40px;}
+  .thing-top,.thing-body{padding-left:22px;padding-right:18px;}
+  .bar-label{min-width:120px;font-size:.7rem;}
+  .footer-i{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mast-i">
+    <a class="brand" href="index.html">
+      <div class="bmark"><svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:22px;height:18px;"><path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/><line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/></svg></div>
+      <div class="btext"><div class="bname">Chuckanut Health Foundation</div><div class="bsub">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back" href="index.html">&larr; All Dashboards</a>
+  </div>
+</header>
+
+<div class="disc-bar">
+  <strong>About this research:</strong> Produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic&#39;s AI) was used as a research and coding partner throughout. No Chuckanut Health Foundation staff time used. Chuckanut Health Foundation&#39;s Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF).
+</div>
+
+<div class="hero">
+  <div class="hero-i">
+    <div class="hero-eye">Whatcom County Jail Planning &middot; April 2026 &middot; Chuckanut Health Foundation</div>
+    <h1>Five things to know<br>before the<br><em>April 28 decision.</em></h1>
+    <p class="hero-sub">The County Council is being asked to commit to a facility size on April 28, 2026. There is a lot of data in circulation. These are the five findings from the public booking record that matter most for that decision.</p>
+    <div class="hero-context">
+      <div class="hc"><div class="hc-label">Data window</div><div class="hc-val">2023, 2024 &amp; 2025 booking data</div></div>
+      <div class="hc"><div class="hc-label">Total bookings analyzed</div><div class="hc-val">12,332 across three years</div></div>
+      <div class="hc"><div class="hc-label">Decision deadline</div><div class="hc-val">April 28, 2026</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- progress strip -->
+<nav class="progress-bar">
+  <a class="pb-item active" href="#t1"><div class="pb-num">1</div><div class="pb-label">Bookings vs. crime</div></a>
+  <a class="pb-item" href="#t2"><div class="pb-num">2</div><div class="pb-label">What drove the surge</div></a>
+  <a class="pb-item" href="#t3"><div class="pb-num">3</div><div class="pb-label">Who comes back</div></a>
+  <a class="pb-item" href="#t4"><div class="pb-num">4</div><div class="pb-label">Short stays vs. long</div></a>
+  <a class="pb-item" href="#t5"><div class="pb-num">5</div><div class="pb-label">The missing analysis</div></a>
+</nav>
+
+<div class="wrap">
+<div class="card-section">
+
+<!-- ═══ THING 1 ═══ -->
+<div class="thing-card tc-1" id="t1">
+  <div class="thing-top">
+    <div class="thing-num">Thing 1 of 5</div>
+    <div class="thing-headline">Bookings went up 28%. Crime did not.</div>
+    <p class="thing-lede">Between 2023 and 2025, jail bookings in Whatcom County rose from 3,695 to 4,743, a 28% increase over two years. Over the same period, Washington State NIBRS data shows reported crimes in Whatcom County jurisdictions held flat or declined. Violent felony bookings specifically went down, from 360 to 300.</p>
+  </div>
+  <div class="thing-body">
+    <div class="stat-row">
+      <div class="stat-box"><div class="stat-n">3,695</div><div class="stat-l">total bookings, 2023</div></div>
+      <div class="stat-box highlight"><div class="stat-n">4,743</div><div class="stat-l">total bookings, 2025</div></div>
+      <div class="stat-box"><div class="stat-n">+28%</div><div class="stat-l">two-year increase in bookings</div></div>
+      <div class="stat-box warn"><div class="stat-n">360 &rarr; 300</div><div class="stat-l">violent felony bookings, 2023 to 2025 (down 17%)</div></div>
+    </div>
+    <div class="callout forest">
+      <span class="callout-label">What the NIBRS data shows</span>
+      Washington uses the National Incident-Based Reporting System (NIBRS) to track reported crimes. Whatcom County NIBRS data for 2023-2024 shows property crime rates declining in Bellingham and stable or declining across the county. The booking increase is not explained by a corresponding rise in reported criminal incidents.
+    </div>
+    <div class="what-it-means">
+      <div class="wim-label">Why this matters for the jail decision</div>
+      <div class="wim-text">A facility sized to accommodate a booking surge should understand what is driving that surge. If the increase reflects policy changes (booking restrictions, supervision policy, warrant enforcement) rather than underlying crime trends, then the surge may be modifiable through policy without requiring additional permanent capacity. Building permanent beds to house a policy-driven population increase locks in costs for 30+ years.</div>
+    </div>
+  </div>
+</div>
+
+<div class="thing-sep">&#9670; &#9670; &#9670;</div>
+
+<!-- ═══ THING 2 ═══ -->
+<div class="thing-card tc-2" id="t2">
+  <div class="thing-top">
+    <div class="thing-num">Thing 2 of 5</div>
+    <div class="thing-headline">Three categories explain most of the increase. None of them is violent crime.</div>
+    <p class="thing-lede">The 2023-to-2025 booking surge is concentrated in three categories: warrant-only bookings, Department of Corrections (DOC) detainers, and drug charges. All three are driven by specific policy decisions, not by an increase in criminal behavior in the community.</p>
+  </div>
+  <div class="thing-body">
+    <div class="bar-list">
+      <div class="bar-row">
+        <div class="bar-label">Warrant-only bookings</div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--forest);">2023: 756 &nbsp;&rarr;&nbsp; 2025: 1,213</div></div>
+        <div class="bar-note">+60%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">DOC Detainers</div>
+        <div class="bar-track"><div class="bar-fill" style="width:96%;background:var(--amber);">2023: 32 &nbsp;&rarr;&nbsp; 2025: 240</div></div>
+        <div class="bar-note">+650%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Drug charges (any)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--sky);">2023: 97 &nbsp;&rarr;&nbsp; 2025: 326</div></div>
+        <div class="bar-note">+236%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">DUI bookings</div>
+        <div class="bar-track"><div class="bar-fill" style="width:30%;background:var(--mid);">2023: 1,113 &nbsp;&rarr;&nbsp; 2025: 1,322</div></div>
+        <div class="bar-note">+19% (stable)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Domestic Violence (DV) order violations</div>
+        <div class="bar-track"><div class="bar-fill" style="width:10%;background:var(--mid);">2023: 318 &nbsp;&rarr;&nbsp; 2025: 327</div></div>
+        <div class="bar-note">+3% (flat)</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="callout-label">What each category means</span>
+      <strong>Warrant-only bookings</strong> jumped when booking restrictions were loosened in February 2025, allowing law enforcement to execute more outstanding warrants. The number of warrants issued did not necessarily increase. <strong>DOC Detainers</strong> are state Department of Corrections holds, not new local crimes. Their 650% jump reflects state supervision policy changes. <strong>Drug charges</strong> increased following SB 5536 (2023), which re-criminalized simple possession after the Blake decision.
+    </div>
+    <div class="what-it-means">
+      <div class="wim-label">Why this matters for the jail decision</div>
+      <div class="wim-text">A facility sized to accommodate this surge should be able to answer: are these booking categories permanent or reversible? DOC detainer volumes are set by state supervision policy, not by the county. Drug charge volumes depend on how prosecutors charge and whether treatment alternatives exist. Warrant volumes depend on booking restriction policy. None of these categories require a larger permanent facility if the upstream policy conditions change.</div>
+    </div>
+  </div>
+</div>
+
+<div class="thing-sep">&#9670; &#9670; &#9670;</div>
+
+<!-- ═══ THING 3 ═══ -->
+<div class="thing-card tc-3" id="t3">
+  <div class="thing-top">
+    <div class="thing-num">Thing 3 of 5</div>
+    <div class="thing-headline">78% of people are booked once. 22% account for 42% of all bookings.</div>
+    <p class="thing-lede">Most people who contact the Whatcom County jail do not return in the same year. In 2025, 78% of individuals were booked exactly once. But 772 individuals, just 22% of the total, were booked two or more times. Those 772 people generated 1,996 bookings, 42% of the year&#39;s total.</p>
+  </div>
+  <div class="thing-body">
+    <div class="stat-row">
+      <div class="stat-box highlight"><div class="stat-n">78%</div><div class="stat-l">of 2025 individuals booked exactly once</div></div>
+      <div class="stat-box"><div class="stat-n">772</div><div class="stat-l">individuals with 2+ bookings in 2025 (22%)</div></div>
+      <div class="stat-box amber"><div class="stat-n">42%</div><div class="stat-l">of all 2025 bookings generated by that 22%</div></div>
+      <div class="stat-box"><div class="stat-n">274</div><div class="stat-l">individuals with 3+ bookings in 2025</div></div>
+    </div>
+    <div class="callout sky">
+      <span class="callout-label">What the concentration means</span>
+      The "revolving door" narrative is real but describes a specific and identifiable population, not the majority of people who contact the jail. The top 10% of individuals by booking frequency account for 24% of all bookings. This concentration means that targeted intervention with a relatively small group could have an outsized effect on total booking volume and therefore on average daily population.
+    </div>
+    <div class="callout sky" style="margin-top:10px;">
+      <span class="callout-label">What the data shows about who returns</span>
+      The top return charges within 2025 are DUI (7.2%), DOC Detainer (7.1%), drug possession (5.1%), Assault 4th (4.7%), and DV protection order violations (4.7%). DUI recidivism, state supervision cycling, and DV order violations are the three largest categories of repeat contact. These all have known intervention pathways.
+    </div>
+    <div class="what-it-means">
+      <div class="wim-label">Why this matters for the jail decision</div>
+      <div class="wim-text">A facility sized to today&#39;s population should account for who is actually driving bed need. The high-frequency booking group is also the highest-average-length-of-stay group, meaning they contribute disproportionately to average daily population. Effective intervention with this population, through treatment, housing, DV programs, or DUI court, could reduce bed need more than proportionally. A facility plan that does not include a strategy for this group is incomplete.</div>
+    </div>
+  </div>
+</div>
+
+<div class="thing-sep">&#9670; &#9670; &#9670;</div>
+
+<!-- ═══ THING 4 ═══ -->
+<div class="thing-card tc-4" id="t4">
+  <div class="thing-top">
+    <div class="thing-num">Thing 4 of 5</div>
+    <div class="thing-headline">Most stays are very short. A small share of long stays drive the bed count.</div>
+    <p class="thing-lede">The median length of stay in 2025 was 2 days. More than one in four bookings was a same-day release. But 14% of bookings lasted 30 days or longer. Those long-stay bookings, not the large volume of brief contacts, are what determine how many beds the facility needs on any given day.</p>
+  </div>
+  <div class="thing-body">
+    <div class="stat-row">
+      <div class="stat-box"><div class="stat-n">2 days</div><div class="stat-l">median length of stay, 2025</div></div>
+      <div class="stat-box highlight"><div class="stat-n">25.6%</div><div class="stat-l">of 2025 bookings were same-day releases</div></div>
+      <div class="stat-box warn"><div class="stat-n">14%</div><div class="stat-l">of 2025 bookings lasted 30+ days</div></div>
+      <div class="stat-box amber"><div class="stat-n">15.3 days</div><div class="stat-l">mean stay in 2025 (pulled up by long stays)</div></div>
+    </div>
+    <div class="bar-list" style="margin-top:8px;">
+      <div class="bar-row">
+        <div class="bar-label">Same-day (0 days)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:25.6%;background:var(--fern);min-width:60px;">25.6%</div></div>
+        <div class="bar-note">1,153 bks</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">1-3 days</div>
+        <div class="bar-track"><div class="bar-fill" style="width:38%;background:var(--sage);min-width:60px;">~38%</div></div>
+        <div class="bar-note">est. ~1,700</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">4-29 days</div>
+        <div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--amber);">~22%</div></div>
+        <div class="bar-note">est. ~1,000</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">30+ days</div>
+        <div class="bar-track"><div class="bar-fill" style="width:14%;background:var(--rose);">14%</div></div>
+        <div class="bar-note">632 bookings</div>
+      </div>
+    </div>
+    <div class="callout rose">
+      <span class="callout-label">The ADP math</span>
+      Average Daily Population (ADP) is what determines bed need. ADP is driven almost entirely by long-stay bookings. A person held for 1 day contributes 1/365th of one bed to ADP. A person held for 90 days contributes 90/365ths of one bed. The 14% of bookings lasting 30+ days contribute the majority of the jail&#39;s daily bed demand. Understanding who is in that 14%, and why, matters more for facility sizing than the overall booking count.
+    </div>
+    <div class="what-it-means">
+      <div class="wim-label">Why this matters for the jail decision</div>
+      <div class="wim-text">Counting bookings and counting beds are different problems. 4,743 bookings does not mean 4,743 beds needed. Bed need depends on how long people stay. The 71% of the jail population with behavioral health needs, documented by Washington State University (WSU), are concentrated in the long-stay group. Behavioral health capacity, case processing speed, pretrial services, and treatment alternatives all affect how long people stay. These are leverage points for reducing bed need that are not captured in a raw booking count.</div>
+    </div>
+  </div>
+</div>
+
+<div class="thing-sep">&#9670; &#9670; &#9670;</div>
+
+<!-- ═══ THING 5 ═══ -->
+<div class="thing-card tc-5" id="t5">
+  <div class="thing-top">
+    <div class="thing-num">Thing 5 of 5</div>
+    <div class="thing-headline">The county is being asked to commit before the diversion analysis is complete.</div>
+    <p class="thing-lede">The STV/EP&amp;A Behavioral Health Campus report includes an Attachment B: a diversion impact analysis that would show how much the proposed upstream investments could reduce jail bed demand. As of April 2026, Attachment B has not been published. The April 28 County Council deadline asks for a facility size commitment without that analysis in hand.</p>
+  </div>
+  <div class="thing-body">
+    <div class="stat-row">
+      <div class="stat-box warn"><div class="stat-n">Unpublished</div><div class="stat-l">Attachment B, STV/EP&amp;A BH Campus report (diversion impact analysis)</div></div>
+      <div class="stat-box"><div class="stat-n">April 28</div><div class="stat-l">County Council deadline for facility size commitment</div></div>
+      <div class="stat-box amber"><div class="stat-n">$200M+</div><div class="stat-l">capital commitment under consideration</div></div>
+      <div class="stat-box"><div class="stat-n">30+ years</div><div class="stat-l">estimated useful life of the facility</div></div>
+    </div>
+    <div class="callout rose">
+      <span class="callout-label">What Attachment B would tell us</span>
+      The STV/EP&amp;A report recommended a Crisis Receiving Center and a Co-Occurring Disorders inpatient facility as first-build priorities on the Behavioral Health Campus at 2000 Division Street. Attachment B was intended to quantify how much those investments would reduce jail population. Without it, the county is committing to a facility size based on a projected bed need that does not account for the impact of the upstream investments the same plan recommends.
+    </div>
+    <div class="callout rose" style="margin-top:10px;">
+      <span class="callout-label">The sequencing problem</span>
+      The Pasquo forecast (March 2026) projects an adjusted 2030 bed need of 422 beds, not the 480 figure used in all public scenarios. The 58-bed gap between 422 and 480 represents roughly $24-30M in capital cost at current per-bed estimates. Building to 480 without the diversion analysis means potentially building and paying for beds that the behavioral health investments were designed to prevent needing.
+    </div>
+    <div class="what-it-means">
+      <div class="wim-label">The question the community should be asking</div>
+      <div class="wim-text">The ordinance establishing the public safety sales tax (Ordinance 2023-039) already contains an expansion trigger: if utilization exceeds 85% for 8 of 12 months, the county is committed to expanding. Building a smaller facility and relying on that trigger if demand materializes is a real option. The question is not whether the county can build a larger facility, it is whether the county should commit to that size before understanding how much the behavioral health investments it is also funding would reduce the need.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end card-section -->
+</div><!-- end wrap -->
+
+<footer class="footer">
+  <div class="footer-i">
+    <div><strong>Data Sources</strong><br>Whatcom County Sheriff&#39;s Office (WCSO) Public Booking Data 2023-2025 (deduplicated, Electronic Home Detention (EHD) excluded). WASPC Crime in Washington 2024 (NIBRS). Pasquo Jail Population Forecast Analysis, March 2026. STV/EP&amp;A Behavioral Health Campus Report. Ordinance 2023-039. All figures derived from publicly available primary sources.</div>
+    <div><strong>Disclosure</strong><br>This research was produced by Heather Flaherty, Chuckanut Health Foundation Executive Director, working independently on evenings and weekends. Claude (Anthropic&#39;s AI) was used as research and coding partner. No Chuckanut Health Foundation staff time used. Chuckanut Health Foundation&#39;s Executive Director serves as co-chair of the IPRTF. Beta project, subject to revision.<br><br>Questions or corrections: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+  </div>
+</footer>
+<div class="beta-bar"><strong>Beta Project</strong> - Active development. Errors or omissions: <a href="mailto:info@chuckanuthealthfoundation.org">info@chuckanuthealthfoundation.org</a></div>
+
+<script>
+// Highlight progress bar item on scroll
+const items = document.querySelectorAll(".pb-item");
+const sections = document.querySelectorAll(".thing-card");
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      items.forEach(i => i.classList.remove("active"));
+      const id = e.target.id;
+      const match = document.querySelector(".pb-item[href='#" + id + "']");
+      if (match) match.classList.add("active");
+    }
+  });
+}, { rootMargin: "-20% 0px -65% 0px" });
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recidivism, Who Returns, Why, and What It Means | Chuckanut Health Foundation</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chf-teal:#6c8a8b;--chf-teal-dk:#4a6364;--chf-teal-lt:#d0dfe0;
+  --chf-olive:#96a821;--chf-olive-dk:#758246;--chf-olive-lt:#dce8a0;
+  --chf-amber:#d1963c;--chf-amber-lt:#f0cfa0;
+  --chf-near-black:#231f20;--chf-dark-gray:#58585a;--chf-mid-gray:#939598;
+  --rose:#8b2a2a;--paper:#f9f8f4;--cream:#f0ece2;--rule:rgba(35,31,32,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito Sans',Helvetica,Arial,sans-serif;background:var(--paper);color:var(--chf-near-black);line-height:1.65;font-size:15px;}
+
+/* MASTHEAD */
+.masthead{background:var(--chf-teal-dk);border-bottom:3px solid var(--chf-amber);position:sticky;top:0;z-index:100;}
+.mi{max-width:1360px;margin:0 auto;padding:12px 36px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.bm{width:38px;height:38px;border-radius:50%;background:var(--chf-amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bname{font-size:.95rem;font-weight:800;color:#fff;line-height:1.1;}
+.bsub{font-size:.6rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--chf-teal-lt);}
+.back{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chf-teal-lt);text-decoration:none;padding:5px 13px;border:1px solid rgba(208,223,224,.35);border-radius:2px;}
+.back:hover{color:#fff;}
+
+/* KEY TAKEAWAYS */
+.key-takeaways{background:#fff;border:2px solid var(--chf-teal);border-radius:6px;margin:20px auto 0;max-width:1360px;overflow:hidden;}
+.kt-header{background:var(--chf-teal-dk);padding:14px 24px;display:flex;align-items:center;gap:14px;cursor:pointer;user-select:none;}
+.kt-label{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--chf-amber-lt);flex-shrink:0;}
+.kt-title{font-size:.95rem;font-weight:700;color:#fff;flex:1;}
+.kt-toggle{font-size:.7rem;color:rgba(255,255,255,.7);flex-shrink:0;}
+.kt-points{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));border-top:1px solid rgba(0,0,0,.06);}
+.kt-point{display:flex;gap:14px;padding:16px 20px;border-right:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.06);align-items:flex-start;}
+.kt-num{width:26px;height:26px;border-radius:50%;background:var(--chf-teal);color:#fff;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.kt-heading{font-size:.87rem;font-weight:700;color:var(--chf-near-black);margin-bottom:4px;line-height:1.3;}
+.kt-body{font-size:.79rem;color:var(--chf-dark-gray);line-height:1.65;}
+.kt-footer{padding:10px 20px;font-size:.72rem;color:#999;border-top:1px solid rgba(0,0,0,.06);font-style:italic;}
+
+/* HERO */
+.hero{background:linear-gradient(150deg,#0a0f0a 0%,#1a2a1a 35%,var(--chf-teal-dk) 100%);padding:52px 36px 42px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 80% 20%,rgba(150,168,33,.15),transparent 60%);}
+.hi{max-width:1360px;margin:0 auto;position:relative;}
+.eye{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--chf-amber);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.eye::before{content:'';display:inline-block;width:20px;height:1px;background:var(--chf-amber);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3.2vw,2.8rem);line-height:1.15;color:#fff;font-weight:900;max-width:860px;margin-bottom:14px;}
+.hero h1 em{color:var(--chf-amber-lt);font-style:italic;}
+.hero-deck{color:var(--chf-teal-lt);font-size:.95rem;max-width:720px;line-height:1.78;margin-bottom:26px;}
+.hero-sts{display:flex;gap:0;flex-wrap:wrap;max-width:960px;border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden;}
+.hs{flex:1;min-width:130px;padding:13px 16px;border-right:1px solid rgba(255,255,255,.08);}
+.hs:last-child{border-right:none;}
+.hn{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;line-height:1;color:var(--chf-amber);}
+.hl{font-size:.57rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--chf-teal-lt);margin-top:3px;}
+
+/* LAYOUT */
+.wrap{max-width:1360px;margin:0 auto;padding:0 36px 60px;}
+.sh{display:flex;align-items:center;gap:14px;padding:28px 0 18px;border-bottom:2px solid var(--rule);margin-bottom:22px;}
+.stag{font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:4px 11px;border-radius:2px;}
+.stag-t{background:rgba(108,138,139,.1);color:var(--chf-teal-dk);border:1px solid rgba(108,138,139,.25);}
+.stag-o{background:rgba(150,168,33,.1);color:var(--chf-olive-dk);border:1px solid rgba(150,168,33,.25);}
+.stag-a{background:rgba(209,150,60,.12);color:#8a5a10;border:1px solid rgba(209,150,60,.3);}
+.stag-r{background:rgba(139,42,42,.08);color:var(--rose);border:1px solid rgba(139,42,42,.2);}
+.stag-s{background:rgba(88,88,90,.07);color:var(--chf-dark-gray);border:1px solid rgba(88,88,90,.2);}
+.st{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;}
+
+.rt{background:var(--cream);border-left:4px solid var(--chf-amber);padding:14px 18px;margin-bottom:20px;border-radius:0 4px 4px 0;font-size:.87rem;color:var(--chf-dark-gray);line-height:1.7;}
+.rt strong{color:var(--chf-near-black);}
+.rt-label{font-size:.57rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--chf-amber);display:block;margin-bottom:5px;}
+.rt.olive{border-left-color:var(--chf-olive);}.rt.olive .rt-label{color:var(--chf-olive-dk);}
+.rt.teal{border-left-color:var(--chf-teal);}.rt.teal .rt-label{color:var(--chf-teal-dk);}
+
+/* STAT GRID */
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:11px;margin-bottom:20px;}
+.sc{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:14px 16px;box-shadow:0 1px 5px rgba(0,0,0,.04);position:relative;overflow:hidden;}
+.sc::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;}
+.sc.t::before{background:var(--chf-teal);}
+.sc.o::before{background:var(--chf-olive);}
+.sc.a::before{background:var(--chf-amber);}
+.sc.r::before{background:var(--rose);}
+.sc.s::before{background:var(--chf-mid-gray);}
+.scl{font-size:.58rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--chf-mid-gray);margin-bottom:6px;}
+.scv{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:900;line-height:1;color:var(--chf-near-black);}
+.scv.g{color:var(--chf-olive-dk);}
+.scv.r{color:var(--rose);}
+.scv.a{color:#8a5a10;}
+.scs{font-size:.77rem;color:var(--chf-dark-gray);margin-top:3px;line-height:1.45;}
+
+/* CHART GRID */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.cg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:20px;}
+@media(max-width:860px){.cg,.cg3{grid-template-columns:1fr;}}
+.cc{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:18px 20px;box-shadow:0 1px 5px rgba(0,0,0,.04);}
+.cct{font-size:.57rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--chf-amber);margin-bottom:2px;}
+.cctt{font-family:'Playfair Display',serif;font-size:1rem;color:var(--chf-near-black);margin-bottom:2px;}
+.ccs{font-size:.75rem;color:var(--chf-dark-gray);margin-bottom:12px;}
+.cw{position:relative;}.h260{height:260px;}.h300{height:300px;}.h340{height:340px;}.h380{height:380px;}
+.src{font-size:.63rem;color:#bbb;margin-top:7px;font-style:italic;}
+
+/* AGENCY TABLE */
+.agency-table{width:100%;border-collapse:collapse;font-size:.83rem;background:#fff;border-radius:5px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.06);margin-bottom:20px;}
+.agency-table th{background:var(--chf-teal-dk);color:#fff;padding:10px 14px;text-align:left;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
+.agency-table td{padding:10px 14px;border-bottom:1px solid var(--rule);color:var(--chf-dark-gray);}
+.agency-table tr:last-child td{border-bottom:none;}
+.agency-table tr:hover td{background:rgba(108,138,139,.04);}
+.rate-bar{display:flex;align-items:center;gap:8px;}
+.rb{height:8px;border-radius:4px;background:var(--chf-teal);min-width:2px;}
+.rate-val{font-weight:700;color:var(--chf-near-black);font-size:.85rem;white-space:nowrap;}
+
+/* CHARGE TABLE */
+.charge-table{width:100%;border-collapse:collapse;font-size:.82rem;background:#fff;border-radius:5px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.06);margin-bottom:20px;}
+.charge-table th{background:var(--chf-olive-dk);color:#fff;padding:9px 14px;text-align:left;font-size:.63rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
+.charge-table td{padding:9px 14px;border-bottom:1px solid var(--rule);color:var(--chf-dark-gray);}
+.charge-table tr:last-child td{border-bottom:none;}
+.charge-cat{display:inline-block;padding:2px 8px;border-radius:2px;font-size:.63rem;font-weight:700;}
+.cat-w{background:rgba(88,88,90,.1);color:var(--chf-dark-gray);}
+.cat-bh{background:rgba(108,138,139,.1);color:var(--chf-teal-dk);}
+.cat-dv{background:rgba(139,42,42,.08);color:var(--rose);}
+.cat-p{background:rgba(209,150,60,.1);color:#8a5a10;}
+
+/* OPPORTUNITY CALLOUT */
+.opportunity{background:linear-gradient(140deg,#0c1808,#1a2810,var(--chf-olive-dk));border-radius:6px;padding:28px 32px;margin-bottom:22px;color:#fff;position:relative;overflow:hidden;}
+.opportunity::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:rgba(150,168,33,.07);}
+.opp-label{font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--chf-olive-lt);margin-bottom:8px;}
+.opp-title{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--chf-olive-lt);margin-bottom:14px;line-height:1.3;}
+.opp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+@media(max-width:760px){.opp-grid{grid-template-columns:1fr;}}
+.opp-cell{background:rgba(255,255,255,.07);border-radius:4px;padding:13px 15px;}
+.opp-cell-label{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--chf-olive-lt);margin-bottom:5px;}
+.opp-cell-text{font-size:.8rem;color:rgba(220,232,160,.85);line-height:1.6;}
+
+/* CONCENTRATION VIZ */
+.conc-bar{height:36px;border-radius:4px;overflow:hidden;display:flex;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,.1);}
+.cb-seg{display:flex;align-items:center;justify-content:center;font-size:.67rem;font-weight:700;color:#fff;transition:opacity .15s;}
+.cb-seg:hover{opacity:.85;}
+
+/* Washington State University (WSU) timeline */
+.wsu-timeline{display:grid;grid-template-columns:repeat(7,1fr);gap:0;border:1px solid var(--rule);border-radius:5px;overflow:hidden;margin-bottom:16px;background:#fff;}
+.wt-cell{padding:14px 10px;text-align:center;border-right:1px solid var(--rule);}
+.wt-cell:last-child{border-right:none;}
+.wt-year{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--chf-mid-gray);margin-bottom:6px;}
+.wt-val{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;line-height:1;}
+.wt-sub{font-size:.65rem;color:var(--chf-dark-gray);margin-top:3px;}
+.wt-dot{width:8px;height:8px;border-radius:50%;margin:6px auto 0;}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mi">
+    <a class="brand" href="index.html">
+      <div class="bm"><svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:24px;height:20px;display:block;"><path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/><line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".55"/><path d="M5 26.5 Q10 25 16 26.5 Q22 28 28 26.5" stroke="white" stroke-width=".8" fill="none" opacity=".35"/></svg></div>
+      <div><div class="bname">Chuckanut Health Foundation</div><div class="bsub">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back" href="index.html">← All Dashboards</a>
+  </div>
+</header>
+
+<div class="key-takeaways">
+  <div class="kt-header" onclick="var c=document.getElementById('kt-c');c.style.display=c.style.display==='none'?'block':'none';this.querySelector('.kt-toggle').textContent=c.style.display==='none'?'▼ Show':'▲ Hide'">
+    <div class="kt-label">📋 Start Here</div>
+    <div class="kt-title">What this analysis shows about recidivism in Whatcom County</div>
+    <div class="kt-toggle">▲ Hide</div>
+  </div>
+  <div id="kt-c">
+    <div class="kt-points">
+      <div class="kt-point"><div class="kt-num">1</div><div><div class="kt-heading">About 78–80% of people who are booked in a given year are not booked again that year.</div><div class="kt-body">The within-year return rate has been stable at roughly 18–22% across 2023–2025. The majority of people who contact the jail do not cycle back, at least not within the same year.</div></div></div>
+      <div class="kt-point"><div class="kt-num">2</div><div><div class="kt-heading">WSU documented a drop from 35% to 18% 1-year recidivism between 2015 and 2019.</div><div class="kt-body">WSU's 2023 Progress Report documented that 1-year recidivism fell from 35% in 2015 to 18% by 2019. That period also saw expanding diversion programs including Law Enforcement Assisted Diversion (LEAD), Ground-Level Response and Coordinated Engagement (GRACE), and mental health court. The data does not isolate what proportion of the change is attributable to specific programs; multiple factors were in play. The post-2021 period has not yet been studied with equivalent methodology.</div></div></div>
+      <div class="kt-point"><div class="kt-num">3</div><div><div class="kt-heading">The top charges for returning individuals include warrants, administrative holds, drug possession, Domestic Violence (DV)-related offenses, and assault categories.</div><div class="kt-body">The top primary charges for individuals booked two or more times in 2025 are Warrant (32%), Department of Corrections (DOC) Detainer (8%), Violation of Court Order DV (6%), DWLS (5%), DUI (5%), drug possession (4%), Assault 4th DV (3%), and Burglary 2nd (3%). Assault, DV, and stalking categories together account for about 18% of repeat-contact bookings. The research literature documents associations between several of these charge categories and housing instability, substance use disorder, and court system access barriers.</div></div></div>
+      <div class="kt-point"><div class="kt-num">4</div><div><div class="kt-heading">The top 10% of individuals in 2025 accounted for approximately 24% of bookings.</div><div class="kt-body">This is a moderate concentration, not extreme. It means the jail population is not primarily driven by a small number of very high-frequency individuals, and that planning should address a broader population rather than focusing exclusively on the highest-frequency contacts.</div></div></div>
+    </div>
+    <div class="kt-footer">Data sources: Whatcom County Sheriff&#39;s Office (WCSO) Public Booking CSV 2019, 2023–2025 (Chuckanut Health Foundation analysis); WSU Washington Rural Jails Network Progress Report 2023. Within-year recidivism defined as an individual booked more than once in the same calendar year. Cross-year recidivism defined as appearing in booking data in both years. Note: 2019 and 2023+ data use different NameID systems; cross-year comparisons between 2019 and later years are not reliable at the individual level.</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hi">
+    <div class="eye">Recidivism Analysis · Whatcom County · 2015–2025</div>
+    <h1>Who returns to the jail,<br>what charges bring them back,<br>and <em>what the data shows.</em></h1>
+    <p class="hero-deck">Recidivism data, who returns to the jail, how often, on what charges, and from which jurisdictions, is a core input into corrections planning. This dashboard presents within-year and cross-year return rates from the WCSO booking data for 2019 and 2023–2025, alongside WSU's analysis of longer-term recidivism trends from 2015 to 2021.</p>
+    <div class="hero-sts">
+      <div class="hs"><div class="hn">78.1%</div><div class="hl">of 2025 individuals not booked again that year</div></div>
+      <div class="hs"><div class="hn">35%→18%</div><div class="hl">1-yr recidivism 2015→2019 as diversion expanded</div></div>
+      <div class="hs"><div class="hn">24.4%</div><div class="hl">of bookings driven by top 10% of individuals</div></div>
+      <div class="hs"><div class="hn">27%</div><div class="hl">of people booked in 2024 returned in 2025</div></div>
+      <div class="hs"><div class="hn">Warrants</div><div class="hl">#1 charge among people booked 3+ times, 2025</div></div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- ══ WITHIN-YEAR RECIDIVISM ══ -->
+<div class="sh" style="margin-top:8px;"><span class="stag stag-t">Within-Year Recidivism</span><div class="st">Annual Return Rates, What the Data Shows</div></div>
+
+<div class="rt">
+  <span class="rt-label">How to Read This</span>
+  Within-year recidivism counts individuals booked more than once in the same calendar year. It is the most conservative measure, it understates true recidivism because some individuals who appear once in a given year will return the following year. Cross-year data is shown separately. Neither measure counts re-offense; both measure re-booking, which includes warrant holds, administrative detainers, and new charges alike.
+</div>
+
+<div class="sg">
+  <div class="sc t"><div class="scl">Booked once only, 2019</div><div class="scv a">72.7%</div><div class="scs">3,095 of 4,260 individuals · pre-diversion-peak</div></div>
+  <div class="sc t"><div class="scl">Booked once only, 2023</div><div class="scv g">79.9%</div><div class="scs">2,287 of 2,863 individuals</div></div>
+  <div class="sc t"><div class="scl">Booked once only, 2024</div><div class="scv g">81.7%</div><div class="scs">2,501 of 3,061 individuals · lowest return rate in data</div></div>
+  <div class="sc t"><div class="scl">Booked once only, 2025</div><div class="scv g">78.1%</div><div class="scs">2,748 of 3,520 individuals</div></div>
+  <div class="sc a"><div class="scl">Booked 2+ times, 2025</div><div class="scv a">21.9%</div><div class="scs">772 individuals returned within the year</div></div>
+  <div class="sc a"><div class="scl">Booked 3+ times, 2025</div><div class="scv">7.8%</div><div class="scs">274 individuals · up from 6% in 2023-24</div></div>
+  <div class="sc r"><div class="scl">Booked 5+ times, 2025</div><div class="scv r">46</div><div class="scs">individuals · 1.3% of all individuals booked</div></div>
+  <div class="sc s"><div class="scl">Max bookings, one person 2025</div><div class="scv">9</div><div class="scs">No individual reached 10+ bookings in 2025</div></div>
+</div>
+
+<div class="cg">
+  <div class="cc">
+    <div class="cct">WCSO Booking Data 2019, 2023–2025 · Chuckanut Health Foundation analysis</div>
+    <div class="cctt">Within-Year Return Rate Across Available Years</div>
+    <div class="ccs">Booked once, 2–3 times, and 3+ times as share of all individuals that year</div>
+    <div class="cw h300"><canvas id="ch-annual"></canvas></div>
+    <p class="src">Source: WCSO Public Booking Data. Note: 2019 used different booking type classifications; figures are comparable but not identical to 2023+ methodology.</p>
+  </div>
+  <div class="cc">
+    <div class="cct">WCSO Booking Data 2025 · Chuckanut Health Foundation analysis</div>
+    <div class="cctt">Distribution of Booking Frequency, 2025</div>
+    <div class="ccs">How many people were booked how many times, the full distribution</div>
+    <div class="cw h300"><canvas id="ch-dist"></canvas></div>
+    <p class="src">Source: WCSO Public Booking Data 2025. Chuckanut Health Foundation analysis.</p>
+  </div>
+</div>
+
+<!-- ══ WSU HISTORICAL TREND ══ -->
+<div class="sh"><span class="stag stag-o">Historical Trend 2015–2021</span><div class="st">What Happened When Diversion Expanded, The WSU Record</div></div>
+
+<div class="rt olive">
+  <span class="rt-label">WSU Historical Context</span>
+  Between 2015 and 2019, Whatcom County's one-year recidivism rate fell nearly in half, from 35% to 18%. That period coincides with the expansion of LEAD, GRACE, mental health court, drug court, and re-entry support programs. This is not a correlation in need of a causal story; the WSU Washington Rural Jails Network documented this relationship directly. It is the most compelling evidence available that investment in the conditions driving repeated justice contact produces measurable reductions in that contact.
+</div>
+
+<div class="wsu-timeline">
+  <div class="wt-cell">
+    <div class="wt-year">2015</div>
+    <div class="wt-val" style="color:var(--rose);">35%</div>
+    <div class="wt-sub">1-year recidivism</div>
+    <div class="wt-dot" style="background:var(--rose);"></div>
+  </div>
+  <div class="wt-cell">
+    <div class="wt-year">2016</div>
+    <div class="wt-val" style="color:#a04030;">32%</div>
+    <div class="wt-sub">1-year recidivism</div>
+    <div class="wt-dot" style="background:#a04030;"></div>
+  </div>
+  <div class="wt-cell">
+    <div class="wt-year">2017</div>
+    <div class="wt-val" style="color:#8a6020;">28%</div>
+    <div class="wt-sub">1-year recidivism</div>
+    <div class="wt-dot" style="background:#8a6020;"></div>
+  </div>
+  <div class="wt-cell">
+    <div class="wt-year">2018</div>
+    <div class="wt-val" style="color:#8a6020;">24%</div>
+    <div class="wt-sub">1-year recidivism</div>
+    <div class="wt-dot" style="background:#8a6020;"></div>
+  </div>
+  <div class="wt-cell" style="background:rgba(150,168,33,.06);">
+    <div class="wt-year">2019</div>
+    <div class="wt-val" style="color:var(--chf-olive-dk);">18%</div>
+    <div class="wt-sub">peak diversion investment</div>
+    <div class="wt-dot" style="background:var(--chf-olive-dk);"></div>
+  </div>
+  <div class="wt-cell">
+    <div class="wt-year">2020</div>
+    <div class="wt-val" style="color:var(--chf-olive-dk);">18%</div>
+    <div class="wt-sub">held (pandemic year)</div>
+    <div class="wt-dot" style="background:var(--chf-olive-dk);"></div>
+  </div>
+  <div class="wt-cell" style="background:rgba(88,88,90,.04);">
+    <div class="wt-year">2021</div>
+    <div class="wt-val" style="color:var(--chf-mid-gray);">-</div>
+    <div class="wt-sub">incomplete window</div>
+    <div class="wt-dot" style="background:var(--chf-mid-gray);"></div>
+  </div>
+</div>
+
+<div class="cg">
+  <div class="cc">
+    <div class="cct">WSU Washington Rural Jails Network · Progress Report 2023</div>
+    <div class="cctt">1-Year &amp; 2-Year Recidivism by Booking Cohort, 2015 to 2021</div>
+    <div class="ccs">Each bar is the cohort of people first booked that year, % who returned within 1 or 2 years</div>
+    <div class="cw h300"><canvas id="ch-wsu"></canvas></div>
+    <p class="src">Source: WSU Washington Rural Jails Network Progress Report 2023, Appendix A. 2021 data incomplete, observation window only ~18 months at time of report.</p>
+  </div>
+  <div class="cc">
+    <div class="cct">WCSO Data 2023–2025 · Chuckanut Health Foundation analysis</div>
+    <div class="cctt">Cross-Year Return Rates, Do People Booked Last Year Return?</div>
+    <div class="ccs">Of people booked in year one, what share appeared in subsequent year's booking data</div>
+    <div class="cw h300"><canvas id="ch-cross"></canvas></div>
+    <p class="src">Source: WCSO Public Booking Data 2023–2025. Chuckanut Health Foundation analysis. Cross-year comparison uses NameID match, individuals who changed identifiers between years may not be captured.</p>
+  </div>
+</div>
+
+<div class="rt teal">
+  <span class="rt-label">The Post-2021 Gap</span>
+  The WSU data ends in 2021. The 2022–2025 period includes the post-SB 5536 drug charge surge, the DOC detainer increase, and the Failure to Appear (FTA) warrant accumulation, all of which disproportionately affect the behavioral health population with the highest rate of repeated contact. The within-year return rates in our 2023–2025 data (18–22%) are consistent with the post-2019 improvement holding in part, but we do not yet have a peer-reviewed study of whether the surge in bookings has been accompanied by a resurgence in recidivism rates. <strong>That analysis is one of the most important things the county could commission right now.</strong>
+</div>
+
+<!-- ══ BOOKING CONCENTRATION ══ -->
+<div class="sh"><span class="stag stag-a">Booking Concentration</span><div class="st">How Many People Are Driving How Many Bookings</div></div>
+
+<div class="rt">
+  <span class="rt-label">Why Concentration Matters for Planning</span>
+  If bookings were perfectly distributed, every person booked exactly once, there would be no concentration at all and recidivism would be zero. In practice, some individuals are booked many times. Understanding how concentrated that pattern is tells planners whether the primary challenge is a small number of very high-frequency individuals (requiring intensive case management), a moderately distributed pattern (requiring broad system investment), or something in between. Whatcom County's 2025 data shows <strong>moderate concentration</strong>, not the extreme pattern sometimes assumed.
+</div>
+
+<!-- Concentration bar visualization -->
+<div class="cc" style="margin-bottom:20px;">
+  <div class="cct">WCSO 2025 · Chuckanut Health Foundation analysis</div>
+  <div class="cctt">Booking Concentration, Who Drives the Total</div>
+  <div class="ccs">Share of all 2025 bookings accounted for by each percentile group of individuals</div>
+  <div style="padding:10px 0 4px;">
+    <div style="font-size:.7rem;color:var(--chf-dark-gray);margin-bottom:6px;">Top 1% of individuals (35 people)</div>
+    <div class="conc-bar">
+      <div class="cb-seg" style="width:4.2%;background:var(--rose);min-width:40px;">4.2%</div>
+      <div class="cb-seg" style="width:95.8%;background:rgba(88,88,90,.1);color:var(--chf-mid-gray);">95.8%, all other individuals</div>
+    </div>
+    <div style="font-size:.7rem;color:var(--chf-dark-gray);margin-top:12px;margin-bottom:6px;">Top 5% of individuals (176 people)</div>
+    <div class="conc-bar">
+      <div class="cb-seg" style="width:14.9%;background:#c06030;min-width:50px;">14.9%</div>
+      <div class="cb-seg" style="width:85.1%;background:rgba(88,88,90,.1);color:var(--chf-mid-gray);">85.1%</div>
+    </div>
+    <div style="font-size:.7rem;color:var(--chf-dark-gray);margin-top:12px;margin-bottom:6px;">Top 10% of individuals (352 people)</div>
+    <div class="conc-bar">
+      <div class="cb-seg" style="width:24.4%;background:var(--chf-amber);min-width:50px;">24.4%</div>
+      <div class="cb-seg" style="width:75.6%;background:rgba(88,88,90,.1);color:var(--chf-mid-gray);">75.6%</div>
+    </div>
+    <div style="font-size:.7rem;color:var(--chf-dark-gray);margin-top:12px;margin-bottom:6px;">Top 20% of individuals (704 people)</div>
+    <div class="conc-bar">
+      <div class="cb-seg" style="width:39.2%;background:var(--chf-teal);min-width:60px;">39.2%</div>
+      <div class="cb-seg" style="width:60.8%;background:rgba(88,88,90,.1);color:var(--chf-mid-gray);">60.8%</div>
+    </div>
+    <div style="font-size:.7rem;color:var(--chf-dark-gray);margin-top:12px;margin-bottom:6px;">Remaining 80% of individuals (2,816 people)</div>
+    <div class="conc-bar">
+      <div class="cb-seg" style="width:60.8%;background:rgba(108,138,139,.25);color:var(--chf-dark-gray);min-width:60px;">60.8% of bookings</div>
+      <div class="cb-seg" style="width:39.2%;background:rgba(88,88,90,.07);color:var(--chf-mid-gray);">-</div>
+    </div>
+  </div>
+  <p class="src">Source: WCSO Public Booking Data 2025. Chuckanut Health Foundation analysis. Percentile based on share of 3,520 unique individuals. Note: "moderate concentration", for comparison, research on high-utilizer populations in other systems often shows top 5% accounting for 30–50% of contacts.</p>
+</div>
+
+<!-- ══ WHO RETURNS ══ -->
+<div class="sh"><span class="stag stag-r">Charge Profile, People Booked Repeatedly</span><div class="st">Who Returns, and What They're Charged With</div></div>
+
+<div class="rt">
+  <span class="rt-label">The Key Analytical Point</span>
+  The charge profile of individuals booked 3 or more times in 2025 is led by warrants and administrative court holds (Warrant 32%, DOC Detainer 8%, In From Court 4%), followed by DV-related offenses (Violation Court Order DV 6%, Assault 4th DV 3%), DWLS (5%), DUI (5%), and drug possession (4%). Assault, DV, and related categories together account for approximately 18% of repeat-contact bookings. Burglary 2nd accounts for about 3%. This is the actual composition of the repeat-contact population, it spans administrative holds, behavioral-health-associated charges, DV enforcement, and property crime.
+</div>
+
+<div class="cg">
+  <div class="cc">
+    <div class="cct">WCSO 2025 · Chuckanut Health Foundation analysis · Individuals Booked 3+ Times</div>
+    <div class="cctt">Top Charges, People Booked 3+ Times in 2025</div>
+    <div class="ccs">All charge rows for the 274 individuals booked 3 or more times in 2025</div>
+    <div class="cw h340"><canvas id="ch-charges"></canvas></div>
+    <p class="src">Source: WCSO Public Booking Data 2025. All ArrestType entries for individuals with 3+ BookingNumbers that year.</p>
+  </div>
+  <div class="cc">
+    <div class="cct">WCSO 2025 · Chuckanut Health Foundation analysis</div>
+    <div class="cctt">Within-Year Return Rate by Arresting Agency</div>
+    <div class="ccs">Share of individuals first booked by each agency who returned within 2025</div>
+    <div class="cw h340"><canvas id="ch-agency"></canvas></div>
+    <p class="src">Source: WCSO 2025. Primary agency = agency of first booking in 2025 for that individual. Agencies with fewer than 20 individuals excluded.</p>
+  </div>
+</div>
+
+<!-- ══ AGENCY TABLE ══ -->
+<div class="sh"><span class="stag stag-s">Agency Breakdown</span><div class="st">Return Rates by Arresting Jurisdiction, 2025</div></div>
+
+<div class="rt">
+  <span class="rt-label">Interpreting Agency Return Rates</span>
+  Return rates vary by agency partly because of differences in the populations each agency books, DOC detainer bookings have the highest return rate because they disproportionately involve individuals with complex behavioral health histories cycling through supervision. Washington State Patrol (WSP)'s lower return rate reflects a booking population that skews toward traffic and one-time DUI contacts. These rates are not measures of each agency's effectiveness; they reflect the populations each agency encounters.
+</div>
+
+<table class="agency-table">
+  <thead>
+    <tr>
+      <th>Agency</th>
+      <th>Total Individuals 2025</th>
+      <th>Returned within 2025</th>
+      <th>Within-Year Return Rate</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>DOC (Detainer)</strong></td>
+      <td>47</td>
+      <td>19</td>
+      <td><div class="rate-bar"><div class="rb" style="width:81px;background:var(--rose);"></div><span class="rate-val" style="color:var(--rose);">40.4%</span></div></td>
+      <td style="font-size:.75rem;">Reflects BH population cycling through supervision</td>
+    </tr>
+    <tr>
+      <td><strong>Lummi PD</strong></td>
+      <td>224</td>
+      <td>62</td>
+      <td><div class="rate-bar"><div class="rb" style="width:55px;background:#c06030;"></div><span class="rate-val" style="color:#8a5010;">27.7%</span></div></td>
+      <td style="font-size:.75rem;">Warrant-dominant; resource gaps in housing and BH treatment</td>
+    </tr>
+    <tr>
+      <td><strong>BPD</strong></td>
+      <td>1,521</td>
+      <td>379</td>
+      <td><div class="rate-bar"><div class="rb" style="width:50px;background:var(--chf-amber);"></div><span class="rate-val" style="color:#8a5010;">24.9%</span></div></td>
+      <td style="font-size:.75rem;">Largest volume; includes full population spectrum</td>
+    </tr>
+    <tr>
+      <td><strong>Blaine PD</strong></td>
+      <td>101</td>
+      <td>22</td>
+      <td><div class="rate-bar"><div class="rb" style="width:44px;background:var(--chf-amber);"></div><span class="rate-val" style="color:#8a5010;">21.8%</span></div></td>
+      <td style="font-size:.75rem;">Border corridor; fugitive warrant share</td>
+    </tr>
+    <tr>
+      <td><strong>Ferndale PD</strong></td>
+      <td>124</td>
+      <td>26</td>
+      <td><div class="rate-bar"><div class="rb" style="width:42px;background:var(--chf-teal);"></div><span class="rate-val">21.0%</span></div></td>
+      <td style="font-size:.75rem;"></td>
+    </tr>
+    <tr>
+      <td><strong>WCSO</strong></td>
+      <td>957</td>
+      <td>178</td>
+      <td><div class="rate-bar"><div class="rb" style="width:37px;background:var(--chf-teal);"></div><span class="rate-val">18.6%</span></div></td>
+      <td style="font-size:.75rem;">Unincorporated county population</td>
+    </tr>
+    <tr>
+      <td><strong>Lynden PD</strong></td>
+      <td>99</td>
+      <td>18</td>
+      <td><div class="rate-bar"><div class="rb" style="width:36px;background:var(--chf-teal);"></div><span class="rate-val">18.2%</span></div></td>
+      <td style="font-size:.75rem;">DUI-dominant; lower hardship rate tracks lower return rate</td>
+    </tr>
+    <tr>
+      <td><strong>WSP</strong></td>
+      <td>322</td>
+      <td>47</td>
+      <td><div class="rate-bar"><div class="rb" style="width:29px;background:var(--chf-olive);"></div><span class="rate-val" style="color:var(--chf-olive-dk);">14.6%</span></div></td>
+      <td style="font-size:.75rem;">Traffic and highway patrol population; lower repeat rate</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ══ THE OPPORTUNITY ══ -->
+<div class="sh"><span class="stag stag-o">Charge Profiles of Returning Individuals</span><div class="st">Composition of Repeat-Contact Bookings</div></div>
+
+<div class="opportunity">
+  <div class="opp-label">Charge Composition, Returning Individuals</div>
+  <div class="opp-title">Repeat contacts in 2025 cluster into three charge-profile groups, each associated with distinct patterns in the research literature.</div>
+  <div class="opp-grid">
+    <div class="opp-cell">
+      <div class="opp-cell-label">Warrant-Dominant</div>
+      <div class="opp-cell-text">About 55% of warrant bookings had no accompanying new charge. Among returning individuals, warrant accumulation is a common pattern. The research literature on FTA rates links missed appearances to housing instability, lack of transportation, and barriers to court system access. Warrant quashing clinics and court reminder programs have been studied in other jurisdictions.</div>
+    </div>
+    <div class="opp-cell">
+      <div class="opp-cell-label">Drug Possession</div>
+      <div class="opp-cell-text">Drug possession charges constitute a growing share of repeat bookings following SB 5536. The research literature on substance use disorder and recidivism documents that untreated SUD is associated with higher rebooking rates. Medication-Assisted Treatment (MAT) outcomes in corrections-adjacent settings are documented in multiple published studies.</div>
+    </div>
+    <div class="opp-cell">
+      <div class="opp-cell-label">Housing-Instability-Associated</div>
+      <div class="opp-cell-text">The 2022 Whatcom County stakeholder survey found 73% of surveyed jail inmates were homeless or couch-surfing. Housing instability is documented in the recidivism literature as associated with higher return rates and lower court appearance rates. The Q4 2025 data shows 796 households on the permanent supportive housing waitlist.</div>
+    </div>
+  </div>
+</div>
+
+<div class="rt olive">
+  <span class="rt-label">Planning Implications</span>
+  The recidivism data shows within-year return rates of roughly 20% across 2023–2025, concentrated in warrant, drug possession, and housing-instability-associated charge categories. The WSU historical trend (35% to 18% from 2015 to 2019) was documented during a period of expanding diversion investment; the methodology used does not isolate individual program effects. The post-2021 period has not been studied with equivalent rigor. How these patterns should inform facility sizing, Interlocal Agreement (ILA) investment commitments, and program funding are questions for the planning process to address with the full range of analytical inputs, of which this recidivism data is one component.
+</div>
+
+</main>
+
+<footer style="background:var(--chf-teal-dk);color:var(--chf-teal-lt);padding:22px 36px;font-size:.72rem;line-height:1.7;">
+  <div style="max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+    <div><strong style="color:#fff;">Data sources:</strong> WCSO Public Booking Data 2019 (xlsx), 2023–2025 (csv). Chuckanut Health Foundation analysis. Electronic Home Detention (EHD) bookings excluded; all counts deduplicated on BookingNumber; within-year recidivism defined as individual appearing in 2+ unique BookingNumbers within same calendar year. WSU Washington Rural Jails Network Progress Report 2023 (2015–2021 recidivism data, Appendix A). 73% homeless figure from 2022 Whatcom County Stakeholder Survey.</div>
+    <div><strong style="color:#fff;">Methodology notes:</strong> 2019 data uses a different NameID system than 2023+ data, cross-year individual-level matching between 2019 and later years is not reliable and is not presented. Agency return rates assign individuals to the agency of their first booking in the calendar year. DOC detainer bookings are classified separately from arresting agencies where distinguishable. <em>Chuckanut Health Foundation, April 2026. Chuckanut Health Foundation's Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF), this disclosure is provided so readers can weigh that connection in assessing the framing of this dashboard.</em></div>
+  </div>
+</footer>
+
+<script>
+Chart.defaults.font.family = "'Nunito Sans', Helvetica, Arial, sans-serif";
+Chart.defaults.color = '#58585a';
+const T='#6c8a8b', O='#96a821', A='#d1963c', R='#8b2a2a', S='#58585a', Tdk='#4a6364', Odk='#758246';
+
+// Annual return rate
+new Chart(document.getElementById('ch-annual'), {
+  type: 'bar',
+  data: {
+    labels: ['2019', '2023', '2024', '2025'],
+    datasets: [
+      { label: 'Booked once only', data: [72.7, 79.9, 81.7, 78.1], backgroundColor: Odk+'cc', borderRadius: 3 },
+      { label: 'Booked 2 times', data: [15.5, 14.1, 12.5, 14.1], backgroundColor: A+'cc', borderRadius: 3 },
+      { label: 'Booked 3+ times', data: [11.8, 6.0, 5.8, 7.8], backgroundColor: R+'cc', borderRadius: 3 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } } },
+    scales: {
+      x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: { stacked: true, max: 100, grid: { color: 'rgba(0,0,0,.05)' },
+           ticks: { font: { size: 10 }, callback: v => v + '%' } }
+    }
+  }
+});
+
+// Distribution 2025
+new Chart(document.getElementById('ch-dist'), {
+  type: 'bar',
+  data: {
+    labels: ['1 booking', '2 bookings', '3 bookings', '4 bookings', '5 bookings', '6+ bookings'],
+    datasets: [{ data: [2748, 498, 167, 61, 23, 23],
+      backgroundColor: [Odk, A, A+'aa', R+'88', R+'bb', R],
+      borderRadius: 4 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: c => c.raw.toLocaleString() + ' individuals' } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      y: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { size: 10 } },
+           title: { display: true, text: 'Number of individuals', font: { size: 10 } } }
+    }
+  }
+});
+
+// WSU historical
+new Chart(document.getElementById('ch-wsu'), {
+  type: 'bar',
+  data: {
+    labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021*'],
+    datasets: [
+      { label: '1-year recidivism', data: [35, 32, 28, 24, 18, 18, null],
+        backgroundColor: [R,R+'cc',A+'cc',A+'88',Odk,Odk,S+'44'], borderRadius: 3 },
+      { label: '2-year recidivism', data: [43, 40, 36, 31, 23, 22, null],
+        backgroundColor: 'transparent', borderColor: S, borderWidth: 1.5,
+        type: 'line', tension: 0.4, pointRadius: 4, pointBackgroundColor: S }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      y: { max: 50, grid: { color: 'rgba(0,0,0,.05)' },
+           ticks: { font: { size: 10 }, callback: v => v + '%' },
+           title: { display: true, text: '% returning within period', font: { size: 10 } } }
+    }
+  }
+});
+
+// Cross-year
+new Chart(document.getElementById('ch-cross'), {
+  type: 'bar',
+  data: {
+    labels: ['2023→2024\n(1 year later)', '2024→2025\n(1 year later)', '2023→2025\n(2 years later)'],
+    datasets: [{
+      label: '% who returned',
+      data: [25.7, 27.3, 22.7],
+      backgroundColor: [A, A+'cc', T],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: c => c.raw + '% returned' } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      y: { max: 40, grid: { color: 'rgba(0,0,0,.05)' },
+           ticks: { font: { size: 10 }, callback: v => v + '%' },
+           title: { display: true, text: '% of year 1 individuals seen in year 2', font: { size: 10 } } }
+    }
+  }
+});
+
+// Charges chart
+new Chart(document.getElementById('ch-charges'), {
+  type: 'bar',
+  data: {
+    labels: ['Warrant', 'In From Court', 'Theft', 'Drug Possession', 'DV Order Viol.', 'DOC Detainer', 'Burglary 2nd', 'DWLS', 'Trespass', 'DUI/Traffic', 'Obstructing', 'Prob./Parole Viol.', 'Assault 4th DV', 'Assault 4th'],
+    datasets: [{
+      data: [1046, 274, 111, 109, 105, 95, 79, 67, 65, 62, 57, 44, 43, 43],
+      backgroundColor: [S,S,T,A,R+'aa',S+'88',Odk,A+'88',T+'88',T,S+'88',S+'88',R+'88',R+'66'],
+      borderRadius: 3
+    }]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { size: 10 } } },
+      y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// Agency chart
+new Chart(document.getElementById('ch-agency'), {
+  type: 'bar',
+  data: {
+    labels: ['DOC', 'Lummi PD', 'BPD', 'Blaine PD', 'Ferndale PD', 'WCSO', 'Lynden PD', 'WSP'],
+    datasets: [{
+      data: [40.4, 27.7, 24.9, 21.8, 21.0, 18.6, 18.2, 14.6],
+      backgroundColor: [R, '#c06030', A, A+'aa', T, T, T+'aa', Odk],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: c => c.raw + '% return rate' } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      y: { max: 50, grid: { color: 'rgba(0,0,0,.05)' },
+           ticks: { font: { size: 10 }, callback: v => v + '%' } }
+    }
+  }
+});
+</script>
+<div style="background:#f6f2ea;border-top:2px solid #d1963c;padding:14px 36px;font-size:.72rem;color:#58585a;line-height:1.7;text-align:center;">
+  <strong style="color:#231f20;">⚠ Beta Project</strong>, This data initiative is under active development. Figures, methodology, and content are subject to revision. If you notice an error, have additional data, or want to flag an omission, please email <a href="mailto:info@chuckanuthealthfoundation.org" style="color:#c07c18;font-weight:600;">info@chuckanuthealthfoundation.org</a>. We are grateful for corrections.
+</div>
+</body>
+</html>

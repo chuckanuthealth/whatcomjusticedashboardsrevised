@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Snapshots, Whatcom County | Chuckanut Health Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --teal:#6c8a8b; --teal-dk:#4a6364; --teal-lt:#d0dfe0;
+  --olive:#96a821; --olive-dk:#758246;
+  --amber:#d1963c; --amber-lt:#f0cfa0;
+  --near-black:#231f20; --dk-gray:#58585a; --mid-gray:#939598;
+  --paper:#f9f8f4; --cream:#f0ece2; --rule:rgba(35,31,32,.09);
+  --rose:#8b2a2a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito Sans',sans-serif;background:var(--paper);color:var(--near-black);line-height:1.6;}
+
+/* MASTHEAD */
+.mast{background:var(--teal-dk);border-bottom:3px solid var(--amber);position:sticky;top:0;z-index:100;}
+.mast-i{max-width:1320px;margin:0 auto;padding:11px 32px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.bmark{width:36px;height:36px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bmark svg{width:22px;height:22px;}
+.bname{font-size:.92rem;font-weight:800;color:#fff;line-height:1.1;}
+.bsub{font-size:.58rem;font-weight:400;letter-spacing:.13em;text-transform:uppercase;color:var(--teal-lt);}
+.back-link{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-lt);text-decoration:none;padding:4px 11px;border:1px solid rgba(208,223,224,.3);border-radius:2px;}
+.back-link:hover{color:#fff;}
+
+/* HERO */
+.hero{background:linear-gradient(148deg,#0e1a0f 0%,var(--olive-dk) 45%,var(--teal-dk) 100%);padding:48px 32px 38px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 60% at 78% 28%,rgba(150,168,33,.22),transparent 65%);}
+.hero-i{max-width:1320px;margin:0 auto;position:relative;}
+.hero-eye{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:9px;display:flex;align-items:center;gap:8px;}
+.hero-eye::before{content:'';display:inline-block;width:18px;height:1px;background:var(--amber);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3.2vw,2.8rem);line-height:1.1;color:#fff;font-weight:900;max-width:780px;margin-bottom:12px;}
+.hero h1 em{color:var(--amber-lt);font-style:italic;}
+.hero-deck{color:var(--teal-lt);font-size:.92rem;max-width:660px;line-height:1.75;margin-bottom:22px;}
+.hero-stats{display:flex;gap:0;flex-wrap:wrap;max-width:820px;border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden;}
+.hs{flex:1;min-width:110px;padding:12px 15px;border-right:1px solid rgba(255,255,255,.08);}
+.hs:last-child{border-right:none;}
+.hs-n{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:900;line-height:1;color:var(--amber);}
+.hs-l{font-size:.56rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-lt);margin-top:3px;}
+
+/* TABS */
+.tab-wrap{max-width:1320px;margin:0 auto;padding:20px 32px 0;}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;}
+.tb{background:transparent;border:1px solid rgba(74,99,100,.35);color:var(--dk-gray);padding:6px 14px;border-radius:3px;font-family:'Nunito Sans',sans-serif;font-size:.72rem;font-weight:700;cursor:pointer;transition:all .15s;letter-spacing:.03em;}
+.tb:hover{background:rgba(74,99,100,.1);border-color:var(--teal);}
+.tb.on{background:var(--teal-dk);border-color:var(--teal-dk);color:#fff;}
+
+/* PANELS */
+.panels{max-width:1320px;margin:0 auto;padding:18px 32px 48px;}
+.panel{display:none;}
+.panel.on{display:block;}
+
+/* PANEL HEADER */
+.p-hdr{display:flex;align-items:flex-start;gap:16px;padding:20px 0 16px;border-bottom:2px solid var(--rule);margin-bottom:20px;}
+.p-badge{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#fff;flex-shrink:0;}
+.p-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--near-black);line-height:1.1;}
+.p-sub{font-size:.8rem;color:var(--dk-gray);margin-top:3px;line-height:1.5;}
+
+/* KPI STRIP */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:18px;}
+.kpi{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;position:relative;overflow:hidden;}
+.kpi::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;}
+.kpi.t::before{background:var(--teal);}
+.kpi.o::before{background:var(--olive);}
+.kpi.a::before{background:var(--amber);}
+.kpi.r::before{background:var(--rose);}
+.kpi-l{font-size:.57rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mid-gray);margin-bottom:4px;}
+.kpi-v{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;line-height:1;color:var(--near-black);}
+.kpi-s{font-size:.72rem;color:var(--dk-gray);margin-top:2px;line-height:1.4;}
+
+/* SECTION HEADERS */
+.sec{font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--teal-dk);margin:20px 0 10px;display:flex;align-items:center;gap:10px;}
+.sec::after{content:'';flex:1;height:1px;background:var(--rule);}
+
+/* CHART GRID */
+.cg2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+@media(max-width:820px){.cg2{grid-template-columns:1fr;}}
+.cc{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:16px 18px;}
+.cc-label{font-size:.57rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:2px;}
+.cc-title{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--near-black);margin-bottom:2px;}
+.cc-sub{font-size:.72rem;color:var(--dk-gray);margin-bottom:10px;}
+.cw{position:relative;}.h240{height:240px;}.h200{height:200px;}
+.src{font-size:.62rem;color:#bbb;margin-top:6px;font-style:italic;}
+
+/* DATA BLOCKS */
+.dblocks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;}
+@media(max-width:900px){.dblocks{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.dblocks{grid-template-columns:1fr;}}
+.db{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:12px 14px;}
+.db.amber-left{border-left:3px solid var(--amber);}
+.db.teal-left{border-left:3px solid var(--teal);}
+.db.olive-left{border-left:3px solid var(--olive);}
+.db-label{font-size:.56rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid-gray);margin-bottom:4px;}
+.db-val{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:900;line-height:1;color:var(--near-black);}
+.db-sub{font-size:.72rem;color:var(--dk-gray);margin-top:3px;line-height:1.45;}
+.db-note{font-size:.66rem;color:var(--rose);margin-top:3px;}
+
+/* CONTEXT CALLOUT */
+.callout{background:var(--cream);border-left:4px solid var(--amber);border-radius:0 4px 4px 0;padding:12px 16px;margin-bottom:16px;font-size:.84rem;color:var(--dk-gray);line-height:1.7;}
+.callout strong{color:var(--near-black);}
+.callout-label{font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:4px;}
+
+/* PLACEHOLDER */
+.ph{background:var(--cream);border:1px dashed var(--mid-gray);border-radius:4px;padding:14px 16px;font-size:.8rem;color:var(--mid-gray);font-style:italic;}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="mast-i">
+    <a class="brand" href="index.html">
+      <div class="bmark">
+        <svg viewBox="0 0 34 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 22 L11 8 L16.5 15.5 L21 6 L31 22 Z" fill="white" opacity=".9"/>
+          <line x1="1" y1="24" x2="33" y2="24" stroke="white" stroke-width="1" opacity=".5"/>
+        </svg>
+      </div>
+      <div><div class="bname">Chuckanut Health Foundation</div><div class="bsub">Community Health &amp; Justice Data</div></div>
+    </a>
+    <a class="back-link" href="index.html">← All Dashboards</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-i">
+    <div class="hero-eye">City Snapshots · Whatcom County · April 2026</div>
+    <h1>Community conditions and justice data<br>for <em>Whatcom County's Interlocal Agreement (ILA) cities.</em></h1>
+    <p class="hero-deck">This dashboard assembles community-condition indicators, economic hardship, early childhood readiness, school outcomes, housing, alongside justice-system data for each of Whatcom County's ILA signatory cities. Readers can examine the indicators for each city and draw their own conclusions about the relationships between them.</p>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-n">7</div><div class="hs-l">ILA signatory cities</div></div>
+      <div class="hs"><div class="hs-n">4,743</div><div class="hs-l">County bookings 2025</div></div>
+      <div class="hs"><div class="hs-n">45%</div><div class="hs-l">County households below Asset Limited, Income Constrained, Employed (ALICE)</div></div>
+      <div class="hs"><div class="hs-n">1,161</div><div class="hs-l">Students homeless 2024–25</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-wrap">
+  <div class="tabs">
+    <button class="tb on"  onclick="show('bellingham',this)">Bellingham</button>
+    <button class="tb"     onclick="show('ferndale',this)">Ferndale</button>
+    <button class="tb"     onclick="show('lynden',this)">Lynden</button>
+    <button class="tb"     onclick="show('blaine',this)">Blaine</button>
+    <button class="tb"     onclick="show('lummi',this)">Lummi Nation</button>
+    <button class="tb"     onclick="show('small',this)">Small Cities</button>
+    <button class="tb"     onclick="show('wcso',this)">Unincorp. County</button>
+  </div>
+</div>
+
+<div class="panels">
+
+  <!-- ═══════════════════════ BELLINGHAM ═══════════════════════ -->
+  <div id="panel-bellingham" class="panel on">
+    <div class="p-hdr">
+      <div class="p-badge" style="background:var(--teal-dk);">B</div>
+      <div>
+        <div class="p-title">Bellingham</div>
+        <div class="p-sub">Regional hub · 97,270 residents · 43.6% of county jail bookings (arrest origin) · highest ALICE rate among major ILA cities</div>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi t"><div class="kpi-l">Population</div><div class="kpi-v">97,270</div><div class="kpi-s">OFM 2024 estimate</div></div>
+      <div class="kpi r"><div class="kpi-l">Below ALICE</div><div class="kpi-v">60%</div><div class="kpi-s">Highest major city in county · WA State avg 37%</div></div>
+      <div class="kpi r"><div class="kpi-l">2025 Bookings</div><div class="kpi-v">2,070</div><div class="kpi-s">43.6% of county total · BPD arrest origin</div></div>
+      <div class="kpi a"><div class="kpi-l">Crime Rate</div><div class="kpi-v">85.3</div><div class="kpi-s">Offenses per 1,000 residents · WASPC 2024</div></div>
+    </div>
+
+    <div class="callout">
+      <span class="callout-label">Context</span>
+      60% of Bellingham households fall below the ALICE threshold, the highest rate among major ILA cities and above the WA State average of 37%. Bellingham's share of county jail bookings (approximately 44% by arrest origin) reflects both its population size (it holds about 38% of the county's incorporated population) and the composition of its booking categories.
+    </div>
+
+    <div class="sec">Booking charges, Bellingham PD, 2025</div>
+    <div class="cg2">
+      <div class="cc">
+        <div class="cc-label">Whatcom County Sheriff&#39;s Office (WCSO) Booking Data 2025 · Chuckanut Health Foundation analysis</div>
+        <div class="cc-title">Top 5 Charge Categories, BPD</div>
+        <div class="cc-sub">2,070 unique bookings (BPD arrest origin) · primary charge per booking</div>
+        <div class="cw h240"><canvas id="ch-bpd-charges"></canvas></div>
+        <p class="src">Source: WCSO Public Booking Data 2025. Deduplicated on BookingNumber.</p>
+      </div>
+      <div class="cc">
+        <div class="cc-label">WASPC National Incident-Based Reporting System (NIBRS) 2024</div>
+        <div class="cc-title">Crime Offenses, BPD, 2023 vs 2024</div>
+        <div class="cc-sub">Total offenses fell 11.3% · bookings rose over same period</div>
+        <div class="cw h240"><canvas id="ch-bpd-crime"></canvas></div>
+        <p class="src">Source: WASPC Crime in Washington 2024.</p>
+      </div>
+    </div>
+
+    <div class="sec">School &amp; community indicators, Bellingham SD</div>
+    <div class="dblocks">
+      <div class="db amber-left">
+        <div class="db-label">WaKIDS K-Readiness · Bellingham SD · 2023–24 · Office of Superintendent of Public Instruction (OSPI)</div>
+        <div class="db-val">65.3%</div>
+        <div class="db-sub">Above WA State avg (52.5%) · district total n=1,400+</div>
+      </div>
+      <div class="db teal-left">
+        <div class="db-label">3rd Grade ELA Proficiency · Bellingham SD · 2023–24</div>
+        <div class="db-val">40.9%</div>
+        <div class="db-sub">Below WA State avg (~47%) · Source: OSPI</div>
+      </div>
+      <div class="db amber-left">
+        <div class="db-label">4-Year Graduation Rate · Bellingham SD · 2023–24</div>
+        <div class="db-val">89.0%</div>
+        <div class="db-sub">↑ 6.0pts above WA State avg (83%) · Source: OSPI</div>
+      </div>
+      <div class="db teal-left">
+        <div class="db-label">School Discipline Rate · Bellingham SD · 2024–25</div>
+        <div class="db-val">8.4%</div>
+        <div class="db-sub">Black students: 28.6%, 3.4× higher than white (8.3%). Hispanic: 14.4%. Largest racial disparity in county.</div>
+        <div class="db-note">Source: OSPI 2024–25</div>
+      </div>
+      <div class="db olive-left">
+        <div class="db-label">Homeless Students · Bellingham SD · 2024–25</div>
+        <div class="db-val">+19%</div>
+        <div class="db-sub">Change vs. prior year · county total 1,161 students (1 in 24)</div>
+      </div>
+      <div class="db amber-left">
+        <div class="db-label">Youth Suicidal Ideation · Whatcom Co. · HYS 2023</div>
+        <div class="db-val">16.1%</div>
+        <div class="db-sub">10th graders who considered attempt · county-wide</div>
+      </div>
+    </div>
+  </div><!-- end panel-bellingham -->
+
+  <!-- ═══════════════════════ FERNDALE ═══════════════════════ -->
+  <div id="panel-ferndale" class="panel">
+    <div class="p-hdr">
+      <div class="p-badge" style="background:var(--olive-dk);">F</div>
+      <div>
+        <div class="p-title">Ferndale</div>
+        <div class="p-sub">Fast-growing industrial city · ~16,430 residents · 160 bookings in 2025 · 3.4% of county total</div>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi t"><div class="kpi-l">Population</div><div class="kpi-v">~16,430</div><div class="kpi-s">OFM 2023 estimate</div></div>
+      <div class="kpi a"><div class="kpi-l">Below ALICE (city)</div><div class="kpi-v">39%</div><div class="kpi-s">Ferndale CCD broader area: 31%</div></div>
+      <div class="kpi r"><div class="kpi-l">2025 Bookings</div><div class="kpi-v">160</div><div class="kpi-s">3.4% of county total · Ferndale PD</div></div>
+      <div class="kpi a"><div class="kpi-l">ILA Contribution 2024</div><div class="kpi-v">$158K</div><div class="kpi-s">Fund 3502 actuals</div></div>
+    </div>
+
+    <div class="callout">
+      <span class="callout-label">Context</span>
+      Ferndale's 3rd grade ELA proficiency rate of 32.6% is the lowest among the ILA city school districts. The Ferndale CCD (broader census area) shows 31% below ALICE, lower than the city's own hardship rate, reflecting differences between the city limits and the surrounding suburban/rural area.
+    </div>
+
+    <div class="sec">Booking charges, Ferndale PD, 2025</div>
+    <div class="cg2">
+      <div class="cc">
+        <div class="cc-label">WCSO Booking Data 2025 · Chuckanut Health Foundation analysis</div>
+        <div class="cc-title">Top 5 Charge Categories, Ferndale PD</div>
+        <div class="cc-sub">160 unique bookings · 2025</div>
+        <div class="cw h240"><canvas id="ch-fpd-charges"></canvas></div>
+        <p class="src">Source: WCSO Public Booking Data 2025.</p>
+      </div>
+      <div class="cc">
+        <div class="cc-label">WASPC NIBRS 2024</div>
+        <div class="cc-title">Crime Offenses, Ferndale PD, 2023 vs 2024</div>
+        <div class="cc-sub">Total offenses fell 12% · 2023→2024</div>
+        <div class="cw h240"><canvas id="ch-fpd-crime"></canvas></div>
+        <p class="src">Source: WASPC Crime in Washington 2024.</p>
+      </div>
+    </div>
+
+    <div class="sec">School &amp; community indicators, Ferndale SD</div>
+    <div class="dblocks">
+      <div class="db amber-left">
+        <div class="db-label">WaKIDS K-Readiness · Ferndale SD · 2023–24 · OSPI</div>
+        <div class="db-val">58.8%</div>
+        <div class="db-sub">Above WA State avg (52.5%) · 2025–26: 60.2%</div>
+      </div>
+      <div class="db teal-left">
+        <div class="db-label">3rd Grade ELA Proficiency · Ferndale SD · 2023–24</div>
+        <div class="db-val">32.6%</div>
+        <div class="db-sub">Lowest of any ILA city district · below WA State avg (~47%)</div>
+        <div class="db-note">Notable gap given moderate ALICE rate</div>
+      </div>
+      <div class="db amber-left">
+        <div class="db-label">4-Year Graduation Rate · Ferndale SD · 2023–24</div>
+        <div class="db-val">85.2%</div>
+        <div class="db-sub">↑ 2.2pts above WA State avg (83%) · Source: OSPI</div>
+      </div>
+      <div class="db teal-left">
+        <div class="db-label">School Discipline Rate · Ferndale SD · 2024–25</div>
+        <div class="db-val">5.1%</div>
+        <div class="db-sub">252 students of 4,941 enrolled. Full racial breakdown not at individual reporting threshold.</div>
+        <div class="db-note">Source: OSPI 2024–25</div>
+      </div>
+      <div class="db olive-left">
+        <div class="db-label">Homeless Students · Ferndale SD · 2024–25</div>
+        <div class="db-val">Not sep. reported</div>
+        <div class="db-sub">County total: 1,161 students (1 in 24) · city-level breakdown not published</div>
+      </div>
+    </div>
+  </div><!-- end panel-ferndale -->
+
+  <!-- ═══════════════════════ LYNDEN ═══════════════════════ -->
+  <div id="panel-lynden" class="panel">
+    <div class="p-hdr">
+      <div class="p-badge" style="background:var(--amber);">L</div>
+      <div>
+        <div class="p-title">Lynden</div>
+        <div class="p-sub">Agricultural community · ~16,710 residents · 152 bookings in 2025 (LPD arrest origin) · lowest ALICE rate of any ILA city</div>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi t"><div class="kpi-l">Population</div><div class="kpi-v">~16,710</div><div class="kpi-s">OFM 2023 estimate</div></div>
+      <div class="kpi o"><div class="kpi-l">Below ALICE</div><div class="kpi-v">30%</div><div class="kpi-s">Lowest major city in county · 15pts below Bellingham</div></div>
+      <div class="kpi t"><div class="kpi-l">2025 Bookings</div><div class="kpi-v">123</div><div class="kpi-s">2.6% of county total · Lynden PD</div></div>
+      <div class="kpi a"><div class="kpi-l">ILA Contribution 2024</div><div class="kpi-v">$227K</div><div class="kpi-s">Fund 3502 actuals</div></div>
+    </div>
+
+    <div class="callout">
+      <span class="callout-label">Context</span>
+      DUI is the top booking charge in Lynden by arrest type. Lynden has the lowest ALICE rate among ILA cities (30%) and the second-lowest booking rate. Hispanic/Latino kindergarteners in Lynden SD had a 29.1% readiness rate in 2025–26, the lowest of any reported subgroup in the county.
+    </div>
+
+    <div class="sec">Booking charges, Lynden PD, 2025</div>
+    <div class="cg2">
+      <div class="cc">
+        <div class="cc-label">WCSO Booking Data 2025 · Chuckanut Health Foundation analysis</div>
+        <div class="cc-title">Top 5 Charge Categories, Lynden PD</div>
+        <div class="cc-sub">123 unique bookings · 2025</div>
+        <div class="cw h240"><canvas id="ch-lpd-charges"></canvas></div>
+        <p class="src">Source: WCSO Public Booking Data 2025.</p>
+      </div>
+      <div class="cc">
+        <div class="cc-label">WASPC NIBRS 2024</div>
+        <div class="cc-title">Crime Offenses, Lynden PD, 2023 vs 2024</div>
+        <div class="cc-sub">Total offenses fell 15.8% · 2023→2024</div>
+        <div class="cw h240"><canvas id="ch-lpd-crime"></canvas></div>
+        <p class="src">Source: WASPC Crime in Washington 2024.</p>
+      </div>
+    </div>
+
+    <div class="sec">School &amp; community indicators, Lynden SD</div>
+    <div class="dblocks">
+      <div class="db amber-left">
+        <div class="db-label">WaKIDS K-Readiness · Lynden SD · 2023–24 · OSPI</div>
+        <div class="db-val">49.2%</div>
+        <div class="db-sub">Below WA State avg (52.5%) · 2025–26: 69.2% (significant jump, verify cohort)</div>
+      </div>
+      <div class="db teal-left">
+        <div class="db-label">3rd Grade ELA Proficiency · Lynden SD · 2023–24</div>
+        <div class="db-val">48.5%</div>
+        <div class="db-sub">Highest of ILA city districts · near WA State avg (~47%) · Source: OSPI</div>
+      </div>
+      <div class="db amber-left">
+        <div class="db-label">4-Year Graduation Rate · Lynden SD · 2023–24</div>
+        <div class="db-val">80.8%</div>
+        <div class="db-sub">↓ 2.2pts below WA State avg (83%) · Source: OSPI</div>
+      </div>
+      <div class="db teal-left">
+        <div class="db-label">School Discipline Rate · Lynden SD · 2024–25</div>
+        <div class="db-val">2.9%</div>
+        <div class="db-sub">Hispanic/Latino: 6.6%, 1.9× higher than white (3.4%). Lowest overall rate among ILA cities.</div>
+        <div class="db-note">Source: OSPI 2024–25</div>
+      </div>
+      <div class="db olive-left">
+        <div class="db-label">Homeless Students · Lynden SD · 2024–25</div>
+        <div class="db-val">+23%</div>
+        <div class="db-sub">Change vs. prior year · county total: 1,161 students (1 in 24)</div>
+      </div>
+    </div>
+  </div><!-- end panel-lynden -->
+
+  <!-- ═══════════════════════ BLAINE ═══════════════════════ -->
+  <div id="panel-blaine" class="panel">
+    <div class="p-hdr">
+      <div class="p-badge" style="background:var(--dk-gray);">B</div>
+      <div>
+        <div class="p-title">Blaine</div>
+        <div class="p-sub">International border city · ~6,500 residents · 137 bookings in 2025 · highest crime rate per 1,000 in county</div>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi t"><div class="kpi-l">Population</div><div class="kpi-v">~6,500</div><div class="kpi-s">OFM 2023 estimate</div></div>
+      <div class="kpi a"><div class="kpi-l">Below ALICE</div><div class="kpi-v">39%</div><div class="kpi-s">ALICE 2025 · city proper</div></div>
+      <div class="kpi r"><div class="kpi-l">2025 Bookings</div><div class="kpi-v">137</div><div class="kpi-s">2.9% of county total · Blaine PD</div></div>
+      <div class="kpi a"><div class="kpi-l">Crime Rate</div><div class="kpi-v">56.2</div><div class="kpi-s">Offenses per 1,000 · highest in county · border corridor</div></div>
+    </div>
+
+    <div class="callout">
+      <span class="callout-label">Context</span>
+      Blaine's NIBRS offense rate is elevated relative to other ILA cities. The city's location at the Canada border is associated with a distinct charge composition, including fugitive warrant and property crime categories. Per capita police spending (~$565/resident) is comparable to Bellingham's.
+    </div>
+
+    <div class="sec">Booking charges, Blaine PD, 2025</div>
+    <div class="cg2">
+      <div class="cc">
+        <div class="cc-label">WCSO Booking Data 2025 · Chuckanut Health Foundation analysis</div>
+        <div class="cc-title">Top 5 Charge Categories, Blaine PD</div>
+        <div class="cc-sub">126 unique bookings (BPD arrest origin, 2025)</div>
+        <div class="cw h240"><canvas id="ch-bln-charges"></canvas></div>
+        <p class="src">Source: WCSO Public Booking Data 2025.</p>
+      </div>
+      <div class="cc">
+        <div class="cc-label">WASPC NIBRS 2024</div>
+        <div class="cc-title">Crime Offenses, Blaine PD, 2023 vs 2024</div>
+        <div class="cc-sub">Blaine offense trend 2023→2024</div>
+        <div class="cw h240"><canvas id="ch-bln-crime"></canvas></div>
+        <p class="src">Source: WASPC Crime in Washington 2024.</p>
+      </div>
+    </div>
+
+    <div class="sec">School &amp; community indicators, Blaine SD</div>
+    <div class="dblocks">
+      <div class="db amber-left">
+        <div class="db-label">WaKIDS K-Readiness · Blaine SD · 2023–24 · OSPI</div>
+        <div class="db-val">61.5%</div>
+        <div class="db-sub">Above WA State avg (52.5%) · 2025–26: 74.3%</div>
+      </div>
+      <div class="db teal-left">
+        <div class="db-label">3rd Grade ELA Proficiency · Blaine SD · 2023–24</div>
+        <div class="db-val">37.9%</div>
+        <div class="db-sub">Below WA State avg (~47%) · Source: OSPI</div>
+      </div>
+      <div class="db amber-left">
+        <div class="db-label">4-Year Graduation Rate · Blaine SD · 2023–24</div>
+        <div class="db-val">87.1%</div>
+        <div class="db-sub">↑ 4.1pts above WA State avg (83%) · Source: OSPI</div>
+      </div>
+      <div class="db teal-left">
+        <div class="db-label">School Discipline Rate · Blaine SD · 2024–25</div>
+        <div class="db-val">Low</div>
+        <div class="db-sub">No student group exceeds 10% reporting threshold. Two or more races: 6.5%. White: below threshold.</div>
+        <div class="db-note">Source: OSPI 2024–25</div>
+      </div>
+    </div>
+  </div><!-- end panel-blaine -->
+
+  <!-- ═══════════════════════ LUMMI ═══════════════════════ -->
+  <div id="panel-lummi" class="panel">
+    <div class="p-hdr">
+      <div class="p-badge" style="background:#5a3060;">L</div>
+      <div>
+        <div class="p-title">Lummi Nation</div>
+        <div class="p-sub">Federally recognized tribal nation · Lummi Reservation CCD · 321 bookings in 2025 · 6.8% of county total</div>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi t"><div class="kpi-l">Below ALICE (CCD)</div><div class="kpi-v">47%</div><div class="kpi-s">Lummi Reservation CCD · second highest in county</div></div>
+      <div class="kpi r"><div class="kpi-l">2025 Bookings</div><div class="kpi-v">321</div><div class="kpi-s">6.8% of county total · Lummi PD</div></div>
+      <div class="kpi a"><div class="kpi-l">Booking trend</div><div class="kpi-v">+14.6%</div><div class="kpi-s">2023→2025: 280 → 321 bookings</div></div>
+      <div class="kpi t"><div class="kpi-l">Within-year return</div><div class="kpi-v">27.7%</div><div class="kpi-s">2nd highest agency return rate · 2025</div></div>
+    </div>
+
+    <div class="callout">
+      <span class="callout-label">Sovereignty &amp; data context</span>
+      Lummi Nation exercises tribal sovereignty over health, education, and justice data. School data here is from OSPI's public reporting; tribal health and behavioral health data is sovereign and is not included. The numbers here reflect what is publicly available through OSPI and the WCSO booking file.
+    </div>
+
+    <div class="sec">Booking charges, Lummi PD, 2025</div>
+    <div class="cg2">
+      <div class="cc">
+        <div class="cc-label">WCSO Booking Data 2025 · Chuckanut Health Foundation analysis</div>
+        <div class="cc-title">Top 5 Charge Categories, Lummi PD</div>
+        <div class="cc-sub">321 unique bookings · 2025</div>
+        <div class="cw h240"><canvas id="ch-lum-charges"></canvas></div>
+        <p class="src">Source: WCSO Public Booking Data 2025.</p>
+      </div>
+      <div class="cc">
+        <div class="cc-label">WCSO Booking Data · Chuckanut Health Foundation analysis</div>
+        <div class="cc-title">Lummi PD Booking Trend</div>
+        <div class="cc-sub">2023–2025 annual booking volume</div>
+        <div class="cw h240"><canvas id="ch-lum-trend"></canvas></div>
+        <p class="src">Source: WCSO Public Booking Data 2023–2025.</p>
+      </div>
+    </div>
+
+    <div class="sec">School indicators, Lummi Nation Tribal School</div>
+    <div class="dblocks">
+      <div class="db amber-left">
+        <div class="db-label">WaKIDS K-Readiness · Lummi Tribal School · 2023–24</div>
+        <div class="db-val">55.2%</div>
+        <div class="db-sub">Above WA State avg (52.5%) · 2025–26: 75.0% (n≈20, small sample, directional only)</div>
+      </div>
+      <div class="db teal-left">
+        <div class="db-label">3rd Grade ELA · Lummi Nation Tribal School</div>
+        <div class="db-val">Suppressed</div>
+        <div class="db-sub">OSPI suppresses data when enrollment below reporting threshold. Small school size, not a data gap.</div>
+      </div>
+      <div class="db amber-left">
+        <div class="db-label">4-Year Graduation Rate · Lummi Nation Tribal School · 2023–24</div>
+        <div class="db-val">63.3%</div>
+        <div class="db-sub">↓ 19.7pts below WA State avg (83%) · lowest in county · Source: OSPI</div>
+        <div class="db-note">Graduation gap is the most acute education disparity in the county</div>
+      </div>
+      <div class="db teal-left">
+        <div class="db-label">School Discipline Rate · Lummi Nation Tribal School · 2024–25</div>
+        <div class="db-val">2.2%</div>
+        <div class="db-sub">American Indian/Alaska Native students, lowest discipline rate of any district in county. Source: OSPI 2024–25</div>
+      </div>
+    </div>
+  </div><!-- end panel-lummi -->
+
+
+  <!-- ═══════════════════════ SMALL CITIES ═══════════════════════ -->
+  <div id="panel-small" class="panel">
+    <div class="p-hdr">
+      <div class="p-badge" style="background:var(--mid-gray);">S</div>
+      <div>
+        <div class="p-title">Small Cities, Everson, Nooksack &amp; Sumas</div>
+        <div class="p-sub">Three small ILA cities · combined ~3,500 residents · 125 bookings in 2025 · 2.6% of county total</div>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi t"><div class="kpi-l">Everson/Nooksack 2025</div><div class="kpi-v">53</div><div class="kpi-s">Everson Nooksack Police · combined agency</div></div>
+      <div class="kpi a"><div class="kpi-l">Sumas 2025</div><div class="kpi-v">28</div><div class="kpi-s">Sumas Police Department</div></div>
+      <div class="kpi t"><div class="kpi-l">Nooksack PD 2025</div><div class="kpi-v">9</div><div class="kpi-s">Nooksack Police Department · separate agency</div></div>
+      <div class="kpi a"><div class="kpi-l">Combined ILA Contribution 2024</div><div class="kpi-v">$78K</div><div class="kpi-s">Everson $35K · Sumas $25K · Nooksack $18K</div></div>
+    </div>
+
+    <div class="callout">
+      <span class="callout-label">Context</span>
+      Cities with fewer than 20,000 residents are not required to follow the Implementation Plan's spending guidance under Section 4 of Ordinance 2023-039. Mt. Baker is a school district, not a municipality, the Mt. Baker area is policed by WCSO. DUI and domestic violence charges are the top booking categories for Everson/Nooksack and Sumas.
+    </div>
+
+    <div class="sec">Booking charges, Everson/Nooksack Police, 2025</div>
+    <div class="cg2">
+      <div class="cc">
+        <div class="cc-label">WCSO Booking Data 2025 · Chuckanut Health Foundation analysis</div>
+        <div class="cc-title">Top 5 Charges, Everson/Nooksack PD</div>
+        <div class="cc-sub">53 bookings · 2025 · Everson Nooksack combined agency</div>
+        <div class="cw h200"><canvas id="ch-evn-charges"></canvas></div>
+        <p class="src">Source: WCSO Public Booking Data 2025.</p>
+      </div>
+      <div class="cc">
+        <div class="cc-label">WCSO Booking Data 2025 · Chuckanut Health Foundation analysis</div>
+        <div class="cc-title">Top 5 Charges, Sumas PD</div>
+        <div class="cc-sub">28 bookings · 2025 · Sumas Police Department</div>
+        <div class="cw h200"><canvas id="ch-sum-charges"></canvas></div>
+        <p class="src">Source: WCSO Public Booking Data 2025.</p>
+      </div>
+    </div>
+
+    <div class="sec">Booking trends, small cities 2023–2025</div>
+    <div class="cc">
+      <div class="cc-label">WCSO Booking Data · Chuckanut Health Foundation analysis</div>
+      <div class="cc-title">Annual Bookings, Everson/Nooksack &amp; Sumas, 2023–2025</div>
+      <div class="cc-sub">Small volumes, individual years subject to variation</div>
+      <div class="cw h200"><canvas id="ch-small-trend"></canvas></div>
+      <p class="src">Source: WCSO Public Booking Data 2023–2025. Deduplicated on BookingNumber.</p>
+    </div>
+
+    <div class="sec">School indicators, Nooksack Valley SD &amp; Meridian SD</div>
+    <div class="dblocks">
+      <div class="db amber-left">
+        <div class="db-label">WaKIDS · Nooksack Valley SD · 2023–24</div>
+        <div class="db-val">48.5%</div>
+        <div class="db-sub">Below WA State avg (52.5%) · 2025–26: 39.6%, notable decline, verify</div>
+      </div>
+      <div class="db teal-left">
+        <div class="db-label">3rd Grade ELA · Nooksack Valley SD · 2023–24</div>
+        <div class="db-val">38.6%</div>
+        <div class="db-sub">Below WA State avg (~47%) · Source: OSPI</div>
+      </div>
+      <div class="db amber-left">
+        <div class="db-label">4-Year Graduation · Nooksack Valley SD · 2023–24</div>
+        <div class="db-val">~91%</div>
+        <div class="db-sub">Above WA State avg (83%) · Source: OSPI</div>
+      </div>
+      <div class="db amber-left">
+        <div class="db-label">WaKIDS · Meridian SD · 2023–24</div>
+        <div class="db-val">48.1%</div>
+        <div class="db-sub">Below WA State avg (52.5%) · serves Bellingham/Ferndale fringe</div>
+      </div>
+      <div class="db teal-left">
+        <div class="db-label">3rd Grade ELA · Meridian SD · 2023–24</div>
+        <div class="db-val">37.1%</div>
+        <div class="db-sub">Below WA State avg (~47%) · Source: OSPI</div>
+      </div>
+      <div class="db olive-left">
+        <div class="db-label">Homeless Students · Nooksack Valley SD · 2024–25</div>
+        <div class="db-val">+49%</div>
+        <div class="db-sub">Largest percentage increase in county · 2nd only to Meridian (+104%)</div>
+        <div class="db-note">Source: OSPI 2024–25 McKinney-Vento</div>
+      </div>
+    </div>
+  </div><!-- end panel-small -->
+
+  <!-- ═══════════════════════ WCSO ═══════════════════════ -->
+  <div id="panel-wcso" class="panel">
+    <div class="p-hdr">
+      <div class="p-badge" style="background:var(--olive-dk);">W</div>
+      <div>
+        <div class="p-title">Unincorporated Whatcom County</div>
+        <div class="p-sub">Served by WCSO · rural and semi-rural areas · 1,232 bookings in 2025 · second-largest booking agency</div>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi t"><div class="kpi-l">2025 Bookings</div><div class="kpi-v">1,232</div><div class="kpi-s">25.4% of county total · WCSO patrol</div></div>
+      <div class="kpi a"><div class="kpi-l">Crime Rate</div><div class="kpi-v">19.6</div><div class="kpi-s">Offenses per 1,000 · significantly lower than Bellingham (85.3)</div></div>
+      <div class="kpi t"><div class="kpi-l">Within-year return</div><div class="kpi-v">18.6%</div><div class="kpi-s">Below county avg return rate · 2025</div></div>
+      <div class="kpi a"><div class="kpi-l">County ALICE avg</div><div class="kpi-v">45%</div><div class="kpi-s">County-wide household hardship · ALICE 2025</div></div>
+    </div>
+
+    <div class="callout">
+      <span class="callout-label">Context</span>
+      WCSO bookings include Department of Corrections (DOC) detainers and supervision violations. WCSO has a proportionally higher share of felony-level and DOC-related charges in its booking mix than BPD, reflecting different jurisdictional contexts: WCSO covers rural and unincorporated areas and handles DOC returns for the county.
+    </div>
+
+    <div class="sec">Booking charges, WCSO, 2025</div>
+    <div class="cg2">
+      <div class="cc">
+        <div class="cc-label">WCSO Booking Data 2025 · Chuckanut Health Foundation analysis</div>
+        <div class="cc-title">Top 5 Charge Categories, WCSO</div>
+        <div class="cc-sub">1,232 unique bookings · 2025 · includes DOC detainers</div>
+        <div class="cw h240"><canvas id="ch-wcso-charges"></canvas></div>
+        <p class="src">Source: WCSO Public Booking Data 2025.</p>
+      </div>
+      <div class="cc">
+        <div class="cc-label">WASPC NIBRS 2024</div>
+        <div class="cc-title">Crime Offenses, WCSO, 2023 vs 2024</div>
+        <div class="cc-sub">Total offenses fell 18.7% · 2023→2024</div>
+        <div class="cw h240"><canvas id="ch-wcso-crime"></canvas></div>
+        <p class="src">Source: WASPC Crime in Washington 2024.</p>
+      </div>
+    </div>
+  </div><!-- end panel-wcso -->
+
+</div><!-- end .panels -->
+
+<footer style="background:var(--teal-dk);color:var(--teal-lt);padding:20px 32px;font-size:.7rem;line-height:1.7;">
+  <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+    <div><strong style="color:#fff;">Data Sources:</strong> WCSO Public Booking Data 2023–2025 (Chuckanut Health Foundation analysis); ALICE 2025 State of ALICE (2023 ACS); WASPC Crime in Washington 2024; WA State Report Card OSPI (WaKIDS, 3rd grade ELA, graduation, discipline 2024–25); OSPI McKinney-Vento student homelessness 2024–25; Whatcom County Homelessness in Whatcom County July 2025; Whatcom County Fund 3502 (ILA 2024 actuals).</div>
+    <div><strong style="color:#fff;">Methodology:</strong> All booking counts deduplicated on BookingNumber. ALICE data uses 2023 ACS 5-year estimates for incorporated places. WaKIDS = % kindergarteners meeting readiness across all six domains. Discipline rate = % students with at least one incident. Graduation = 4-year cohort rate. Bellingham and Blaine booking counts use the Arrest Origin column; Lummi PD, WCSO, and small city counts use Booking Agency (the agencies that both make the arrest and process the booking). These approaches produce the same result for agencies that are their own booking agency. <em>Chuckanut Health Foundation, April 2026. Chuckanut Health Foundation's Executive Director serves as co-chair of the Incarceration Prevention and Reduction Task Force (IPRTF), this disclosure is provided so readers can weigh that connection in assessing the framing of this dashboard.</em></div>
+  </div>
+</footer>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('on'); });
+  document.querySelectorAll('.tb').forEach(function(b) { b.classList.remove('on'); });
+  document.getElementById('panel-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+
+Chart.defaults.font.family = "'Nunito Sans', sans-serif";
+Chart.defaults.color = '#58585a';
+var T='#6c8a8b', O='#96a821', A='#d1963c', S='#58585a', Odk='#758246', Tdk='#4a6364', R='#8b2a2a', P='#5a3060';
+
+function hbar(id, labels, data, colors) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  new Chart(el, {
+    type: 'bar',
+    data: { labels: labels, datasets: [{ data: data, backgroundColor: colors, borderRadius: 3 }] },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { size: 10 } } },
+        y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+      }
+    }
+  });
+}
+
+function vbar2(id, val2023, val2024) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  new Chart(el, {
+    type: 'bar',
+    data: {
+      labels: ['2023', '2024'],
+      datasets: [
+        { label: '2023 Offenses', data: [val2023, null], backgroundColor: S + 'bb', borderRadius: 3 },
+        { label: '2024 Offenses', data: [null, val2024], backgroundColor: T + 'cc', borderRadius: 3 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+        y: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { size: 10 } },
+             min: 0 }
+      }
+    }
+  });
+}
+
+function linechart(id, labels, data, color) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  new Chart(el, {
+    type: 'line',
+    data: { labels: labels, datasets: [{ data: data, borderColor: color, backgroundColor: 'transparent', tension: 0.3, pointRadius: 5, borderWidth: 2.5 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+        y: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { size: 10 } } }
+      }
+    }
+  });
+}
+
+// BPD
+hbar('ch-bpd-charges',
+  ['Warrant', 'DUI/Traffic', 'Assault 4th Domestic Violence (DV)', 'Drug Possession', 'DOC Detainer'],
+  [564, 343, 115, 107, 105],
+  [S, T, R, T, S]);
+vbar2('ch-bpd-crime', 9350, 8297);
+
+// Ferndale PD
+hbar('ch-fpd-charges',
+  ['Warrant', 'Assault 4th DV', 'DUI/Traffic', 'In From Court', 'DV Order Viol.'],
+  [47, 21, 17, 11, 7],
+  [S, R, T, S, R]);
+vbar2('ch-fpd-crime', 610, 537);
+
+// Lynden PD
+hbar('ch-lpd-charges',
+  ['DUI/Traffic', 'Warrant', 'Assault 4th DV', 'DWLS', 'DV Order Viol.'],
+  [23, 18, 17, 8, 8],
+  [T, S, R, A, R]);
+vbar2('ch-lpd-crime', 398, 335);
+
+// Blaine PD
+hbar('ch-bln-charges',
+  ['Warrant', 'DV Order Viol.', 'Assault 4th DV', 'Fugitive Warrant', 'DUI/Traffic'],
+  [25, 18, 11, 10, 8],
+  [S, R, R, S, T]);
+vbar2('ch-bln-crime', 711, 731);
+
+// Lummi PD
+hbar('ch-lum-charges',
+  ['Warrant', 'DUI/Traffic', 'DV Order Viol.', 'Assault 3rd DV', 'Criminal Citation'],
+  [109, 27, 20, 20, 10],
+  [S, T, R, R, A]);
+linechart('ch-lum-trend', ['2023', '2024', '2025'], [280, 294, 321], P);
+
+// Everson/Nooksack
+hbar('ch-evn-charges',
+  ['Warrant', 'DUI/Traffic', 'DWLS', 'DV Order Viol.', 'No Valid License'],
+  [14, 12, 5, 3, 3],
+  [S, T, A, R, A]);
+
+// Sumas
+hbar('ch-sum-charges',
+  ['DUI/Traffic', 'Assault 4th DV', 'DWLS', 'In From Court', 'Warrant'],
+  [5, 5, 4, 2, 2],
+  [T, R, A, S, S]);
+
+// Small cities trend
+new Chart(document.getElementById('ch-small-trend'), {
+  type: 'bar',
+  data: {
+    labels: ['2023', '2024', '2025'],
+    datasets: [
+      { label: 'Everson/Nooksack', data: [62, 45, 53], backgroundColor: S+'bb', borderRadius: 3 },
+      { label: 'Sumas', data: [15, 14, 28], backgroundColor: T+'bb', borderRadius: 3 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      y: { grid: { color: 'rgba(0,0,0,.05)' }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// WCSO
+hbar('ch-wcso-charges',
+  ['Warrant', 'DUI/Traffic', 'Assault 4th DV', 'DWLS', 'In From Court'],
+  [358, 208, 74, 66, 49],
+  [S, T, R, A, S]);
+vbar2('ch-wcso-crime', 2270, 1846);
+</script>
+<div style="background:#f6f2ea;border-top:2px solid #d1963c;padding:14px 36px;font-size:.72rem;color:#58585a;line-height:1.7;text-align:center;">
+  <strong style="color:#231f20;">⚠ Beta Project</strong>, This data initiative is under active development. Figures, methodology, and content are subject to revision. If you notice an error, have additional data, or want to flag an omission, please email <a href="mailto:info@chuckanuthealthfoundation.org" style="color:#c07c18;font-weight:600;">info@chuckanuthealthfoundation.org</a>. We are grateful for corrections.
+</div>
+</body>
+</html>
